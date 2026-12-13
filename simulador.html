@@ -1011,7 +1011,7 @@ dialog.picker::backdrop{background:#2b1a09b8}
       t.rec.hidden = !nota.length;
       var h = '<p><b>' + esc(r.cuello) + '</b></p>';
       if (r.noCorre && r.motivos.length > 1) h += '<ul>' + r.motivos.slice(1).map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul>';
-      if (!r.noCorre) h += '<p>La tarjeta gráfica permite unos ' + r.fpsGrafica + ' FPS y el procesador unos ' + r.fpsProcesador + ' FPS: manda el menor.</p>';
+      if (!r.noCorre && r.cuello.indexOf('podría dar') < 0) h += '<p>La tarjeta gráfica permite unos ' + r.fpsGrafica + ' FPS y el procesador unos ' + r.fpsProcesador + ' FPS: manda el menor.</p>';
       var notas = r.notas.filter(function (n) { return n.indexOf('Tu pantalla') !== 0; });
       if (notas.length) h += '<ul>' + notas.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>';
       h += requisitosJuego(j);
