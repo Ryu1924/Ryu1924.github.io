@@ -23,6 +23,13 @@
  *        nivelDirectX y vulkan13.
  *   3. Guarda el archivo y corre las pruebas: node pruebas/motor.test.js
  *   Los valores de referencia de hoy están en «perfiles», abajo.
+ *
+ * Más piezas (procesadores y gráficas de escritorio, placas, chasis, fuentes, disipadores,
+ * ventiladores, RAM, discos y versiones de tarjetas) están en simulador-piezas/ (ver su
+ * LEEME-DATOS.txt).
+ *
+ * «modeloJuegos»: números del cálculo de FPS, ajustados con FPS publicados por Notebookcheck
+ * (ver «nota» dentro). Se recalculan con las herramientas de BeeSystems (ajuste.py).
  */
 (function (raiz) {
   'use strict';
@@ -492,7 +499,113 @@
       { id: 'estacion-arq', nombre: 'Estación para Revit y Lumion', tipo: 'escritorio', procesador: 'ultra7-265k', grafica: 'rtx5070ti', ramGB: 64, modulos: 2, almacenamiento: 'nvme', pantalla: '4k', hz: 60 },
       { id: 'tope', nombre: 'Tope de gama', tipo: 'escritorio', procesador: 'r7-9850x3d', grafica: 'rtx5090', ramGB: 64, modulos: 2, almacenamiento: 'nvme', pantalla: '4k', hz: 144 }
     ],
-    perfiles: { nota: 'Valores de referencia usados para los índices (fuente y fecha arriba).', PERFIL_CPU_1: 3254, PERFIL_CPU_N: 21489, PERFIL_GPU: 8578 }
+    perfiles: { nota: 'Valores de referencia usados para los índices (fuente y fecha arriba).', PERFIL_CPU_1: 3254, PERFIL_CPU_N: 21489, PERFIL_GPU: 8578 },
+    modeloJuegos: {
+      nota: 'Ajustado con FPS publicados por Notebookcheck (listas del 12 de diciembre de 2026). k = FPS de una gráfica de índice 100 en 1080p por calidad; a = cuánto crecen los FPS con el índice; cpu = FPS que permite un procesador de índice por núcleo 100; resolucion = FPS relativos a 1080p.',
+      arcDedicada: 0.75,
+      arcIntegrada: 0.75,
+      juegos: {
+        cs2: {
+          a: { baja: 0.674, media: 0.727, alta: 0.926, ultra: 0.979 },
+          k: { baja: 203.5, media: 180.3, alta: 139.9, ultra: 112 },
+          cpu: 263,
+          resolucion: { '720p': 1.53, '1080p': 1, '1440p': 0.74, '4k': 0.38 },
+          fuente: 'notebookcheck',
+          puntos: 75
+        },
+        cyberpunk: {
+          a: { baja: 0.943, media: 0.951, alta: 0.981, ultra: 0.944 },
+          k: { baja: 103.5, media: 85.8, alta: 72.7, ultra: 61.3 },
+          cpu: 198,
+          resolucion: { '720p': 1.91, '1080p': 1, '1440p': 0.63, '4k': 0.28 },
+          fuente: 'notebookcheck',
+          puntos: 145
+        },
+        valorant: {
+          a: { baja: 0.553, media: 0.553, alta: 0.553, ultra: 0.553 },
+          k: { baja: 361.1, media: 262.6, alta: 249.2, ultra: 249.2 },
+          cpu: 535,
+          resolucion: { '720p': 1.15, '1080p': 1, '1440p': 0.91, '4k': 0.53 },
+          fuente: 'notebookcheck',
+          puntos: 22
+        },
+        rdr2: {
+          a: { baja: 0.881, media: 0.881, alta: 0.881, ultra: 0.881 },
+          k: { baja: 214.5, media: 107.2, alta: 74.9, ultra: 50.5 },
+          cpu: 119,
+          resolucion: { '720p': 1.34, '1080p': 1, '1440p': 0.81, '4k': 0.54 },
+          fuente: 'notebookcheck',
+          puntos: 40
+        },
+        apex: {
+          a: { baja: 0.935, media: 0.935, alta: 0.935, ultra: 0.935 },
+          k: { baja: 502.9, media: 208.2, alta: 165.7, ultra: 157.4 },
+          cpu: 137,
+          resolucion: { '720p': 1.66, '1080p': 1, '1440p': 0.7, '4k': 0.38 },
+          fuente: 'notebookcheck',
+          puntos: 28
+        },
+        fortnite: {
+          a: { baja: 0.801, media: 0.801, alta: 0.801, ultra: 0.801 },
+          k: { baja: 457.9, media: 243.1, alta: 162.2, ultra: 135 },
+          cpu: 243,
+          resolucion: { '720p': 1.59, '1080p': 1, '1440p': 0.72, '4k': 0.29 },
+          fuente: 'notebookcheck',
+          puntos: 21
+        },
+        gtav: {
+          a: { baja: 0.908, media: 0.908, alta: 0.953, ultra: 1.02 },
+          k: { baja: 536, media: 485.5, alta: 170.8, ultra: 88.5 },
+          cpu: 156,
+          resolucion: { '720p': 1.46, '1080p': 1, '1440p': 0.76, '4k': 0.74 },
+          fuente: 'notebookcheck',
+          puntos: 76
+        },
+        lol: {
+          a: { baja: 0.901, media: 0.901, alta: 0.901, ultra: 0.901 },
+          k: { baja: 3427.6, media: 2930.4, alta: 1720.1, ultra: 1601.2 },
+          cpu: 400,
+          resolucion: { '720p': 1.59, '1080p': 1, '1440p': 0.72, '4k': 0.38 },
+          fuente: 'notebookcheck y propia',
+          puntos: 2,
+          nota: 'Una sola medición publicada (Intel UHD 630); un procesador de índice 100 permite unos 400 FPS.'
+        },
+        fc26: {
+          a: { baja: 0.819, media: 0.819, alta: 0.819, ultra: 0.819 },
+          k: { baja: 191.3, media: 147.9, alta: 110.1, ultra: 102.2 },
+          cpu: 161,
+          resolucion: { '720p': 1.32, '1080p': 1, '1440p': 0.82, '4k': 0.45 },
+          fuente: 'notebookcheck',
+          puntos: 20
+        },
+        warzone: {
+          a: { baja: 0.859, media: 0.844, alta: 0.822, ultra: 1.035 },
+          k: { baja: 130.3, media: 114.8, alta: 85.3, ultra: 25.3 },
+          cpu: 275,
+          resolucion: { '720p': 1.77, '1080p': 1, '1440p': 0.67, '4k': 0.38 },
+          fuente: 'notebookcheck',
+          puntos: 86
+        },
+        minecraft: {
+          a: { baja: 0.901, media: 0.901, alta: 0.901, ultra: 0.901 },
+          k: { baja: 166, media: 141.9, alta: 83.3, ultra: 45.5 },
+          cpu: 250,
+          resolucion: { '720p': 1.59, '1080p': 1, '1440p': 0.72, '4k': 0.38 },
+          fuente: 'propia',
+          nota: 'Sin FPS publicados comparables: la gráfica recomendada por Mojang da 60 FPS en calidad alta.',
+          puntos: 0
+        },
+        roblox: {
+          a: { baja: 0.901, media: 0.901, alta: 0.901, ultra: 0.901 },
+          k: { baja: 1002, media: 856.7, alta: 502.9, ultra: 274.8 },
+          cpu: 240,
+          resolucion: { '720p': 1.59, '1080p': 1, '1440p': 0.72, '4k': 0.38 },
+          fuente: 'propia',
+          nota: 'Sin FPS publicados comparables: Intel UHD 620 da unos 60 FPS en calidad baja; el juego llega hasta 240 FPS.',
+          puntos: 0
+        }
+      }
+    }
   };
 
   if (typeof module !== 'undefined' && module.exports) {
