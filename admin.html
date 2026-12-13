@@ -127,172 +127,156 @@ main.adm{padding:28px 20px 70px}
   <div class="acts"><a class="btn line" style="color:#fff;border-color:#ffffff66" href="index.html">Ver sitio</a><button type="button" class="btn" id="bOut" hidden>Cerrar sesión</button></div>
 </div></header>
 <main class="wrap adm">
-  <div class="warn" role="note"><b>Panel de demostración.</b> Está protegido solo por una contraseña guardada en este navegador y únicamente ve los datos guardados en este navegador. Para usarlo con clientes reales hace falta conectar una base de datos con inicio de sesión de administrador.</div>
   <div id="app"></div>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
 <script>
 (function () {
-  var KEY = "bee_db_v1", CRED = "bee_admin_v1", SESK = "bee_admin_ok";
+  var app = document.getElementById("app"), bOut = document.getElementById("bOut"), sb = window.beeClient ? window.beeClient() : null;
   var CAT = [["Mantenimiento remoto de Windows", 52000], ["Licencia de Microsoft Office", 65000], ["Eliminación de virus y malware", 45000], ["Instalación de Windows desde cero", 70000], ["Revit", 60000], ["AutoCAD", 50000], ["Photoshop", 45000], ["Otro (escribir)", 0]];
-  var app = document.getElementById("app"), bOut = document.getElementById("bOut"), tab = "clientes", q = "", pre = "", flash = "";
+  var S = { users: [], services: [], payments: [] }, tab = "clientes", q = "", pre = "", flash = "";
   var money = function (n) { return "$" + Math.round(n).toLocaleString("es-CO") + " COP"; };
-  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var fdate = function (t) { return new Date(t).toLocaleDateString("es-CO"); };
-  var uid = function () { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); };
-  function load() { var d = null; try { d = JSON.parse(localStorage.getItem(KEY)); } catch (e) {} d = d || {}; d.users = d.users || []; d.services = d.services || []; d.payments = d.payments || []; return d; }
-  function save(d) { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) { alert("No se pudo guardar en este navegador."); } }
-  function cred() { try { return JSON.parse(localStorage.getItem(CRED)); } catch (e) { return null; } }
-  var authed = function () { try { return sessionStorage.getItem(SESK) === "1"; } catch (e) { return false; } };
-  async function hash(pw, salt) {
-    if (window.crypto && crypto.subtle) {
-      var enc = new TextEncoder(), km = await crypto.subtle.importKey("raw", enc.encode(pw), "PBKDF2", false, ["deriveBits"]);
-      var bits = await crypto.subtle.deriveBits({ name: "PBKDF2", salt: enc.encode(salt), iterations: 100000, hash: "SHA-256" }, km, 256);
-      return Array.from(new Uint8Array(bits)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
-    }
-    var h = 5381, s = salt + pw; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return "x" + h;
+  if (!sb) { app.innerHTML = '<div class="notice" role="alert"><b>No se pudo conectar.</b> Revisa tu conexión a internet y recarga la página.</div>'; return; }
+  function errText(e) {
+    var m = (e && e.message) || "Error";
+    if (/Invalid login/i.test(m)) return "Correo o contraseña incorrectos.";
+    if (/not confirmed/i.test(m)) return "Primero confirma tu correo.";
+    if (/No autorizado|row-level security|permission denied/i.test(m)) return "No tienes permisos para esta acción.";
+    if (/fetch|network/i.test(m)) return "No hay conexión. Inténtalo de nuevo.";
+    return m;
   }
+  var setErr = function (m, f) { var e = (f || app).querySelector(".err"); if (e) e.textContent = m; };
   function dl(name, text, type) { var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: type })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
 
-  function calc(db) {
+  function loginView(msg) {
+    return '<div class="authbox"><h2 style="margin-bottom:12px">Ingresar</h2><form id="fLogin" novalidate><label for="le">Correo</label><input id="le" type="email" autocomplete="email" required><label for="pw">Contraseña</label><input id="pw" type="password" autocomplete="current-password" required><p class="err" role="alert">' + esc(msg || "") + '</p><button class="btn" type="submit">Entrar</button></form></div>';
+  }
+  async function refresh() {
+    var r = await Promise.all([sb.rpc("admin_list_users"), sb.from("services").select("*").order("date", { ascending: false }), sb.from("payments").select("*").order("date", { ascending: false })]);
+    var err = r[0].error || r[1].error || r[2].error; if (err) throw err;
+    S.users = r[0].data || []; S.services = r[1].data || []; S.payments = r[2].data || [];
+  }
+  async function boot(msg) {
+    bOut.hidden = true;
+    var ss = (await sb.auth.getSession()).data.session;
+    if (!ss) { app.innerHTML = loginView(msg); return; }
+    var p = await sb.from("profiles").select("is_admin").eq("id", ss.user.id).maybeSingle();
+    if (!p.data || !p.data.is_admin) { await sb.auth.signOut(); app.innerHTML = loginView("Esta cuenta no tiene permisos de administrador."); return; }
+    bOut.hidden = false; app.innerHTML = '<p class="empty">Cargando…</p>';
+    try { await refresh(); render(); } catch (e) { app.innerHTML = '<div class="notice" role="alert">No se pudieron cargar los datos: ' + esc(errText(e)) + "</div>"; }
+  }
+  function calc() {
     var byId = {}, byCode = {}, com = {}, paid = {}, nref = {}, tot = {};
-    db.users.forEach(function (u) { byId[u.id] = u; byCode[u.code] = u; });
-    db.services.forEach(function (s) {
-      var u = byId[s.userId]; if (u && u.refBy && byCode[u.refBy]) { var rid = byCode[u.refBy].id; com[rid] = (com[rid] || 0) + s.amount * 0.2; tot[rid] = (tot[rid] || 0) + s.amount; }
-    });
-    db.users.forEach(function (u) { if (u.refBy && byCode[u.refBy]) nref[byCode[u.refBy].id] = (nref[byCode[u.refBy].id] || 0) + 1; });
-    db.payments.forEach(function (p) { paid[p.userId] = (paid[p.userId] || 0) + p.amount; });
+    S.users.forEach(function (u) { byId[u.id] = u; byCode[u.code] = u; });
+    var per = {}; S.services.forEach(function (s) { per[s.user_id] = (per[s.user_id] || 0) + s.amount; });
+    S.users.forEach(function (u) { if (u.ref_by && byCode[u.ref_by]) { var rid = byCode[u.ref_by].id, t = per[u.id] || 0; nref[rid] = (nref[rid] || 0) + 1; tot[rid] = (tot[rid] || 0) + t; com[rid] = (com[rid] || 0) + Math.min(t * 0.2, 40000); } });
+    S.payments.forEach(function (p) { paid[p.user_id] = (paid[p.user_id] || 0) + p.amount; });
     return { byId: byId, byCode: byCode, com: com, paid: paid, nref: nref, tot: tot };
   }
-
-  function authView(setup) {
-    return '<div class="authbox"><h2 style="margin-bottom:10px">' + (setup ? "Crea tu contraseña de administrador" : "Ingresar") + "</h2>" + (setup ? '<p class="muted" style="margin-bottom:14px">Es la primera vez que entras. Elige una contraseña (mínimo 8 caracteres).</p>' : "") +
-      '<form id="' + (setup ? "fSetup" : "fLogin") + '" novalidate><label for="pw">Contraseña</label><input id="pw" type="password" autocomplete="' + (setup ? "new-password" : "current-password") + '" required>' +
-      (setup ? '<label for="pw2">Repite la contraseña</label><input id="pw2" type="password" autocomplete="new-password" required>' : "") +
-      '<p class="err" role="alert"></p><button class="btn" type="submit">' + (setup ? "Guardar y entrar" : "Entrar") + "</button></form></div>";
-  }
-
   function tabs() {
     return '<div class="tabs" role="tablist">' + [["clientes", "Clientes"], ["servicios", "Servicios"], ["comisiones", "Comisiones"], ["datos", "Datos"]].map(function (t) { return '<button type="button" role="tab" data-tab="' + t[0] + '" aria-selected="' + (tab === t[0]) + '">' + t[1] + "</button>"; }).join("") + "</div>";
   }
-
-  function clientesRows(db, c) {
+  function clientesRows(c) {
     var term = q.trim().toLowerCase();
-    var rows = db.users.filter(function (u) { return !term || (u.name + " " + u.email + " " + u.code).toLowerCase().indexOf(term) > -1; }).map(function (u) {
-      var sv = db.services.filter(function (s) { return s.userId === u.id; }), t = sv.reduce(function (a, s) { return a + s.amount; }, 0), by = u.refBy && c.byCode[u.refBy];
-      return "<tr><td>" + esc(u.name) + "</td><td>" + esc(u.email) + '</td><td><span class="code" style="font-size:.9rem;padding:0 6px">' + u.code + "</span></td><td>" + (by ? esc(by.name) : "—") + '</td><td class="r">' + sv.length + '</td><td class="r">' + money(t) + "</td><td>" + fdate(u.created) + '</td><td><div class="acts"><button type="button" class="btn sm" data-act="svcfor" data-id="' + u.id + '">+ Servicio</button><button type="button" class="btn sm red" data-act="deluser" data-id="' + u.id + '">Eliminar</button></div></td></tr>';
+    var rows = S.users.filter(function (u) { return !term || (u.name + " " + u.email + " " + u.code).toLowerCase().indexOf(term) > -1; }).map(function (u) {
+      var sv = S.services.filter(function (s) { return s.user_id === u.id; }), t = sv.reduce(function (a, s) { return a + s.amount; }, 0), by = u.ref_by && c.byCode[u.ref_by];
+      return "<tr><td>" + esc(u.name) + (u.is_admin ? ' <span class="muted">(admin)</span>' : "") + "</td><td>" + esc(u.email) + '</td><td><span class="code" style="font-size:.9rem;padding:0 6px">' + esc(u.code) + "</span></td><td>" + (by ? esc(by.name) : "—") + '</td><td class="r">' + sv.length + '</td><td class="r">' + money(t) + "</td><td>" + fdate(u.created_at) + '</td><td><div class="acts"><button type="button" class="btn sm" data-act="svcfor" data-id="' + u.id + '">+ Servicio</button>' + (u.is_admin ? "" : '<button type="button" class="btn sm red" data-act="deluser" data-id="' + u.id + '">Eliminar</button>') + "</div></td></tr>";
     }).join("");
     return rows || '<tr><td colspan="8" class="empty">No hay clientes que coincidan.</td></tr>';
   }
-
-  function viewClientes(db, c) {
-    return '<div class="box"><h3>Clientes (' + db.users.length + ')</h3><input class="search" id="q" type="search" placeholder="Buscar por nombre, correo o código" value="' + esc(q) + '" aria-label="Buscar clientes"><div class="tbl"><table><thead><tr><th>Nombre</th><th>Correo</th><th>Código</th><th>Referido por</th><th class="r">Servicios</th><th class="r">Total</th><th>Registro</th><th></th></tr></thead><tbody id="cRows">' + clientesRows(db, c) + "</tbody></table></div></div>";
+  function viewClientes(c) {
+    return '<div class="box"><h3>Clientes (' + S.users.length + ')</h3><input class="search" id="q" type="search" placeholder="Buscar por nombre, correo o código" value="' + esc(q) + '" aria-label="Buscar clientes"><div class="tbl"><table><thead><tr><th>Nombre</th><th>Correo</th><th>Código</th><th>Referido por</th><th class="r">Servicios</th><th class="r">Total</th><th>Registro</th><th></th></tr></thead><tbody id="cRows">' + clientesRows(c) + "</tbody></table></div></div>";
   }
-
-  function viewServicios(db, c) {
+  function viewServicios(c) {
     var today = new Date().toISOString().slice(0, 10);
-    var form = db.users.length ? '<form id="fSvc" novalidate><div class="frow"><div><label for="sc">Cliente</label><select id="sc">' + db.users.map(function (u) { return '<option value="' + u.id + '"' + (u.id === pre ? " selected" : "") + ">" + esc(u.name) + " — " + esc(u.email) + "</option>"; }).join("") + '</select></div><div><label for="ss">Servicio</label><select id="ss">' + CAT.map(function (x, i) { return '<option value="' + i + '">' + x[0] + "</option>"; }).join("") + '</select></div><div id="cwrap" hidden><label for="sn">Nombre del servicio</label><input id="sn" type="text"></div><div><label for="sa">Valor cobrado (COP)</label><input id="sa" type="number" min="0" step="1000" value="' + CAT[0][1] + '"></div><div><label for="sd">Fecha</label><input id="sd" type="date" value="' + today + '"></div><div><button class="btn" type="submit">Registrar servicio</button></div></div><p class="err" role="alert" style="margin-top:10px"></p></form>'
+    var form = S.users.length ? '<form id="fSvc" novalidate><div class="frow"><div><label for="sc">Cliente</label><select id="sc">' + S.users.map(function (u) { return '<option value="' + u.id + '"' + (u.id === pre ? " selected" : "") + ">" + esc(u.name) + " — " + esc(u.email) + "</option>"; }).join("") + '</select></div><div><label for="ss">Servicio</label><select id="ss">' + CAT.map(function (x, i) { return '<option value="' + i + '">' + x[0] + "</option>"; }).join("") + '</select></div><div id="cwrap" hidden><label for="sn">Nombre del servicio</label><input id="sn" type="text"></div><div><label for="sa">Valor cobrado (COP)</label><input id="sa" type="number" min="1" step="1000" value="' + CAT[0][1] + '"></div><div><label for="sd">Fecha</label><input id="sd" type="date" value="' + today + '"></div><div><button class="btn" type="submit">Registrar servicio</button></div></div><p class="err" role="alert" style="margin-top:10px"></p></form>'
       : '<p class="empty">Aún no hay clientes. Cuando alguien cree su cuenta aparecerá aquí.</p>';
-    var rows = db.services.slice().sort(function (a, b) { return b.date - a.date; }).map(function (s) {
-      var u = c.byId[s.userId], by = u && u.refBy && c.byCode[u.refBy];
+    var rows = S.services.map(function (s) {
+      var u = c.byId[s.user_id], by = u && u.ref_by && c.byCode[u.ref_by];
       return "<tr><td>" + fdate(s.date) + "</td><td>" + (u ? esc(u.name) : "<i>(eliminado)</i>") + "</td><td>" + esc(s.name) + '</td><td class="r">' + money(s.amount) + "</td><td>" + (by ? esc(by.name) + " · " + money(s.amount * 0.2) : "—") + '</td><td><button type="button" class="btn sm red" data-act="delsvc" data-id="' + s.id + '">Eliminar</button></td></tr>';
     }).join("");
-    return '<div class="box"><h3>Registrar servicio contratado</h3><p class="muted" style="margin-bottom:12px">Cuando un servicio se completa y se paga, regístralo aquí. Si el cliente fue referido, se calcula el 20% para quien lo refirió.</p>' + form + '</div><div class="box"><h3>Servicios registrados (' + db.services.length + ')</h3><div class="tbl"><table><thead><tr><th>Fecha</th><th>Cliente</th><th>Servicio</th><th class="r">Valor</th><th>Comisión del referidor (20%)</th><th></th></tr></thead><tbody>' + (rows || '<tr><td colspan="6" class="empty">Todavía no hay servicios.</td></tr>') + "</tbody></table></div></div>";
+    return '<div class="box"><h3>Registrar servicio contratado</h3><p class="muted" style="margin-bottom:12px">Cuando un servicio se completa y se paga, regístralo aquí. Si el cliente fue referido, quien lo refirió gana el 20%, con un tope de $40.000 COP por referido.</p>' + form + '</div><div class="box"><h3>Servicios registrados (' + S.services.length + ')</h3><div class="tbl"><table><thead><tr><th>Fecha</th><th>Cliente</th><th>Servicio</th><th class="r">Valor</th><th>20% del servicio (antes del tope)</th><th></th></tr></thead><tbody>' + (rows || '<tr><td colspan="6" class="empty">Todavía no hay servicios.</td></tr>') + "</tbody></table></div></div>";
   }
-
-  function viewComisiones(db, c) {
+  function viewComisiones(c) {
     var ids = Object.keys(c.nref).concat(Object.keys(c.com).filter(function (k) { return !c.nref[k]; }));
     var rows = ids.map(function (id) {
       var u = c.byId[id], com = c.com[id] || 0, pd = c.paid[id] || 0, pend = Math.max(0, com - pd);
-      return "<tr><td>" + esc(u.name) + '</td><td class="r">' + (c.nref[id] || 0) + '</td><td class="r">' + money(c.tot[id] || 0) + '</td><td class="r">' + money(com) + '</td><td class="r ok2">' + money(pd) + '</td><td class="r ' + (pend > 0 ? "bad" : "") + '"><b>' + money(pend) + '</b></td><td><div class="inl"><input type="number" min="0" step="1000" id="pay-' + id + '" value="' + Math.round(pend) + '" aria-label="Monto a pagar a ' + esc(u.name) + '"><button type="button" class="btn sm" data-act="pay" data-id="' + id + '">Registrar pago</button></div></td></tr>';
+      return "<tr><td>" + esc(u.name) + '</td><td class="r">' + (c.nref[id] || 0) + '</td><td class="r">' + money(c.tot[id] || 0) + '</td><td class="r">' + money(com) + '</td><td class="r ok2">' + money(pd) + '</td><td class="r ' + (pend > 0 ? "bad" : "") + '"><b>' + money(pend) + '</b></td><td><div class="inl"><input type="number" min="1" step="1000" id="pay-' + id + '" value="' + Math.round(pend) + '" aria-label="Monto a pagar a ' + esc(u.name) + '"><button type="button" class="btn sm" data-act="pay" data-id="' + id + '">Registrar pago</button></div></td></tr>';
     }).join("");
-    var hist = db.payments.slice().sort(function (a, b) { return b.date - a.date; }).map(function (p) {
-      var u = c.byId[p.userId]; return "<tr><td>" + fdate(p.date) + "</td><td>" + (u ? esc(u.name) : "<i>(eliminado)</i>") + '</td><td class="r">' + money(p.amount) + '</td><td><button type="button" class="btn sm red" data-act="delpay" data-id="' + p.id + '">Eliminar</button></td></tr>';
+    var hist = S.payments.map(function (p) {
+      var u = c.byId[p.user_id]; return "<tr><td>" + fdate(p.date) + "</td><td>" + (u ? esc(u.name) : "<i>(eliminado)</i>") + '</td><td class="r">' + money(p.amount) + '</td><td><button type="button" class="btn sm red" data-act="delpay" data-id="' + p.id + '">Eliminar</button></td></tr>';
     }).join("");
-    return '<div class="box"><h3>Comisiones por referidos</h3><p class="muted" style="margin-bottom:12px">Lo que le corresponde a cada persona por los servicios de sus referidos (20%), lo que ya se le pagó y lo pendiente.</p><div class="tbl"><table><thead><tr><th>Quien refiere</th><th class="r">Referidos</th><th class="r">Total cobrado</th><th class="r">Comisión 20%</th><th class="r">Pagado</th><th class="r">Pendiente</th><th>Registrar pago</th></tr></thead><tbody>' + (rows || '<tr><td colspan="7" class="empty">Todavía no hay referidos con servicios.</td></tr>') + '</tbody></table></div></div><div class="box"><h3>Pagos registrados</h3><div class="tbl"><table><thead><tr><th>Fecha</th><th>Persona</th><th class="r">Monto</th><th></th></tr></thead><tbody>' + (hist || '<tr><td colspan="4" class="empty">Aún no has registrado pagos.</td></tr>') + "</tbody></table></div></div>";
+    return '<div class="box"><h3>Comisiones por referidos</h3><p class="muted" style="margin-bottom:12px">Lo que le corresponde a cada persona por los servicios de sus referidos (20%, con tope de $40.000 COP por referido), lo que ya se le pagó y lo pendiente.</p><div class="tbl"><table><thead><tr><th>Quien refiere</th><th class="r">Referidos</th><th class="r">Total cobrado</th><th class="r">Comisión (con tope)</th><th class="r">Pagado</th><th class="r">Pendiente</th><th>Registrar pago</th></tr></thead><tbody>' + (rows || '<tr><td colspan="7" class="empty">Todavía no hay referidos con servicios.</td></tr>') + '</tbody></table></div></div><div class="box"><h3>Pagos registrados</h3><div class="tbl"><table><thead><tr><th>Fecha</th><th>Persona</th><th class="r">Monto</th><th></th></tr></thead><tbody>' + (hist || '<tr><td colspan="4" class="empty">Aún no has registrado pagos.</td></tr>') + "</tbody></table></div></div>";
   }
-
   function viewDatos() {
-    return '<div class="box"><h3>Respaldo y exportación</h3><p class="muted" style="margin-bottom:12px">Descarga tus datos para guardarlos o abrirlos en Excel.</p><div class="acts"><button type="button" class="btn" data-act="expjson">Descargar respaldo (JSON)</button><button type="button" class="btn line" data-act="expcsv">Descargar servicios (CSV)</button><label class="btn line" style="margin:0;cursor:pointer">Restaurar respaldo<input type="file" id="fImp" accept="application/json,.json" hidden></label></div></div>' +
-      '<div class="box"><h3>Cambiar contraseña</h3><form id="fPw" novalidate><div class="frow"><div><label for="np">Nueva contraseña (mínimo 8)</label><input id="np" type="password" autocomplete="new-password"></div><div><button class="btn" type="submit">Cambiar</button></div></div><p class="err" role="alert" style="margin-top:10px"></p></form></div>' +
-      '<div class="box"><h3>Zona de peligro</h3><p class="muted" style="margin-bottom:12px">Borra todos los clientes, servicios y pagos guardados en este navegador.</p><button type="button" class="btn red" data-act="wipe">Borrar todos los datos</button></div>';
+    return '<div class="box"><h3>Exportar</h3><p class="muted" style="margin-bottom:12px">Descarga tus datos para guardarlos o abrirlos en Excel.</p><div class="acts"><button type="button" class="btn" data-act="expjson">Descargar respaldo (JSON)</button><button type="button" class="btn line" data-act="expcsv">Descargar servicios (CSV)</button></div></div>' +
+      '<div class="box"><h3>Cambiar mi contraseña</h3><form id="fPw" novalidate><div class="frow"><div><label for="np">Nueva contraseña (mínimo 8)</label><input id="np" type="password" autocomplete="new-password"></div><div><button class="btn" type="submit">Cambiar</button></div></div><p class="err" role="alert" style="margin-top:10px"></p></form></div>';
   }
-
   function render() {
-    var cr = cred(); bOut.hidden = !(cr && authed());
-    if (!cr) { app.innerHTML = authView(true); return; }
-    if (!authed()) { app.innerHTML = authView(false); return; }
-    var db = load(), c = calc(db), pend = 0, billed = db.services.reduce(function (a, s) { return a + s.amount; }, 0);
+    var c = calc(), pend = 0, billed = S.services.reduce(function (a, s) { return a + s.amount; }, 0);
     Object.keys(c.com).forEach(function (id) { pend += Math.max(0, c.com[id] - (c.paid[id] || 0)); });
-    var body = tab === "clientes" ? viewClientes(db, c) : tab === "servicios" ? viewServicios(db, c) : tab === "comisiones" ? viewComisiones(db, c) : viewDatos();
-    app.innerHTML = '<div class="stats s4"><div class="st"><span>Clientes</span><b>' + db.users.length + '</b></div><div class="st"><span>Servicios registrados</span><b>' + db.services.length + '</b></div><div class="st"><span>Total facturado</span><b>' + money(billed) + '</b></div><div class="st hl"><span>Comisiones pendientes</span><b>' + money(pend) + "</b></div></div>" + (flash ? '<div class="notice" role="status">' + esc(flash) + "</div>" : "") + tabs() + body;
+    var body = tab === "clientes" ? viewClientes(c) : tab === "servicios" ? viewServicios(c) : tab === "comisiones" ? viewComisiones(c) : viewDatos();
+    app.innerHTML = '<div class="stats s4"><div class="st"><span>Clientes</span><b>' + S.users.length + '</b></div><div class="st"><span>Servicios registrados</span><b>' + S.services.length + '</b></div><div class="st"><span>Total facturado</span><b>' + money(billed) + '</b></div><div class="st hl"><span>Comisiones pendientes</span><b>' + money(pend) + "</b></div></div>" + (flash ? '<div class="notice" role="status">' + esc(flash) + "</div>" : "") + tabs() + body;
     flash = "";
   }
-  var setErr = function (m, f) { var e = (f || app).querySelector(".err"); if (e) e.textContent = m; };
+  async function mutate(promise, okMsg) {
+    var res = await promise;
+    if (res && res.error) { flash = "No se pudo completar: " + errText(res.error); render(); return false; }
+    try { await refresh(); } catch (e) { flash = "Se guardó, pero no se pudo recargar: " + errText(e); render(); return true; }
+    flash = okMsg; render(); return true;
+  }
 
-  app.addEventListener("click", function (e) {
+  app.addEventListener("click", async function (e) {
     var b = e.target.closest("button"); if (!b) return;
-    var db, act = b.dataset.act, id = b.dataset.id;
+    var act = b.dataset.act, id = b.dataset.id;
     if (b.dataset.tab) { tab = b.dataset.tab; render(); return; }
     if (act === "svcfor") { pre = id; tab = "servicios"; render(); return; }
-    db = load();
     if (act === "deluser") {
-      var u = db.users.filter(function (x) { return x.id === id; })[0];
+      var u = S.users.filter(function (x) { return x.id === id; })[0];
       if (!u || !confirm("¿Eliminar a " + u.name + " y todos sus servicios? Esta acción no se puede deshacer.")) return;
-      db.users = db.users.filter(function (x) { return x.id !== id; }); db.services = db.services.filter(function (s) { return s.userId !== id; }); db.payments = db.payments.filter(function (p) { return p.userId !== id; });
-      db.users.forEach(function (x) { if (x.refBy === u.code) x.refBy = null; });
-      save(db); flash = "Cliente eliminado."; render();
-    } else if (act === "delsvc") { if (!confirm("¿Eliminar este servicio?")) return; db.services = db.services.filter(function (s) { return s.id !== id; }); save(db); flash = "Servicio eliminado."; render(); }
-    else if (act === "delpay") { if (!confirm("¿Eliminar este pago?")) return; db.payments = db.payments.filter(function (p) { return p.id !== id; }); save(db); flash = "Pago eliminado."; render(); }
+      await mutate(sb.rpc("admin_delete_user", { target: id }), "Cliente eliminado.");
+    } else if (act === "delsvc") { if (!confirm("¿Eliminar este servicio?")) return; await mutate(sb.from("services").delete().eq("id", id), "Servicio eliminado."); }
+    else if (act === "delpay") { if (!confirm("¿Eliminar este pago?")) return; await mutate(sb.from("payments").delete().eq("id", id), "Pago eliminado."); }
     else if (act === "pay") {
       var amt = Math.round(+document.getElementById("pay-" + id).value);
       if (!(amt > 0)) { alert("Escribe un monto mayor que cero."); return; }
-      db.payments.push({ id: uid(), userId: id, amount: amt, date: Date.now() }); save(db); flash = "Pago de " + money(amt) + " registrado."; render();
-    } else if (act === "expjson") dl("beesystems-respaldo-" + new Date().toISOString().slice(0, 10) + ".json", JSON.stringify(db, null, 2), "application/json");
+      b.disabled = true; await mutate(sb.from("payments").insert({ user_id: id, amount: amt }), "Pago de " + money(amt) + " registrado.");
+    } else if (act === "expjson") dl("beesystems-respaldo-" + new Date().toISOString().slice(0, 10) + ".json", JSON.stringify(S, null, 2), "application/json");
     else if (act === "expcsv") {
-      var c = calc(db), q2 = function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }, lines = ["Fecha,Cliente,Correo,Servicio,Valor,Referido por,Comision 20%"];
-      db.services.forEach(function (s) { var u = c.byId[s.userId] || {}, by = u.refBy && c.byCode[u.refBy]; lines.push([new Date(s.date).toISOString().slice(0, 10), q2(u.name || ""), q2(u.email || ""), q2(s.name), s.amount, q2(by ? by.name : ""), by ? Math.round(s.amount * 0.2) : 0].join(",")); });
+      var c = calc(), q2 = function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }, lines = ["Fecha,Cliente,Correo,Servicio,Valor,Referido por,Comision 20%"];
+      S.services.forEach(function (s) { var u = c.byId[s.user_id] || {}, by = u.ref_by && c.byCode[u.ref_by]; lines.push([new Date(s.date).toISOString().slice(0, 10), q2(u.name || ""), q2(u.email || ""), q2(s.name), s.amount, q2(by ? by.name : ""), by ? Math.round(s.amount * 0.2) : 0].join(",")); });
       dl("beesystems-servicios.csv", "\ufeff" + lines.join("\n"), "text/csv;charset=utf-8");
-    } else if (act === "wipe") {
-      if (prompt('Para borrar TODO escribe BORRAR en mayúsculas:') !== "BORRAR") return;
-      save({ users: [], services: [], payments: [] }); flash = "Datos borrados."; render();
     }
   });
   app.addEventListener("input", function (e) {
-    if (e.target.id === "q") { q = e.target.value; var db = load(); document.getElementById("cRows").innerHTML = clientesRows(db, calc(db)); }
-    if (e.target.id === "sa") e.target.dataset.edited = "1";
+    if (e.target.id === "q") { q = e.target.value; document.getElementById("cRows").innerHTML = clientesRows(calc()); }
   });
   app.addEventListener("change", function (e) {
     if (e.target.id === "ss") { var i = +e.target.value, other = i === CAT.length - 1; document.getElementById("cwrap").hidden = !other; if (!other) document.getElementById("sa").value = CAT[i][1]; }
-    if (e.target.id === "fImp") {
-      var f = e.target.files[0]; if (!f) return; var rd = new FileReader();
-      rd.onload = function () {
-        try { var d = JSON.parse(rd.result); if (!d || !Array.isArray(d.users) || !Array.isArray(d.services)) throw 0; if (!confirm("Esto reemplazará los datos actuales de este navegador. ¿Continuar?")) return; d.payments = d.payments || []; save(d); flash = "Respaldo restaurado."; render(); }
-        catch (x) { alert("El archivo no es un respaldo válido."); }
-      }; rd.readAsText(f);
-    }
   });
   app.addEventListener("submit", async function (e) {
-    e.preventDefault(); var f = e.target;
-    if (f.id === "fSetup") {
-      var p1 = document.getElementById("pw").value, p2 = document.getElementById("pw2").value;
-      if (p1.length < 8) return setErr("Usa al menos 8 caracteres.", f); if (p1 !== p2) return setErr("Las contraseñas no coinciden.", f);
-      var salt = uid(); try { localStorage.setItem(CRED, JSON.stringify({ salt: salt, hash: await hash(p1, salt) })); sessionStorage.setItem(SESK, "1"); } catch (x) { return setErr("Tu navegador no permite guardar datos.", f); }
-      render();
-    } else if (f.id === "fLogin") {
-      var cr = cred(); if ((await hash(document.getElementById("pw").value, cr.salt)) !== cr.hash) return setErr("Contraseña incorrecta.", f);
-      try { sessionStorage.setItem(SESK, "1"); } catch (x) {} render();
-    } else if (f.id === "fPw") {
-      var np = document.getElementById("np").value; if (np.length < 8) return setErr("Usa al menos 8 caracteres.", f);
-      var s2 = uid(); localStorage.setItem(CRED, JSON.stringify({ salt: s2, hash: await hash(np, s2) })); flash = "Contraseña cambiada."; render();
-    } else if (f.id === "fSvc") {
-      var db = load(), i = +document.getElementById("ss").value, name = i === CAT.length - 1 ? document.getElementById("sn").value.trim() : CAT[i][0], amt = Math.round(+document.getElementById("sa").value), d = document.getElementById("sd").value;
-      if (!name) return setErr("Escribe el nombre del servicio.", f); if (!(amt > 0)) return setErr("Escribe el valor cobrado.", f);
-      db.services.push({ id: uid(), userId: document.getElementById("sc").value, name: name, amount: amt, date: d ? new Date(d + "T12:00:00").getTime() : Date.now() });
-      save(db); pre = ""; flash = "Servicio registrado: " + name + " — " + money(amt) + "."; render();
-    }
+    e.preventDefault(); var f = e.target, btn = f.querySelector("button[type=submit]"); if (btn) btn.disabled = true;
+    try {
+      if (f.id === "fLogin") {
+        var r = await sb.auth.signInWithPassword({ email: document.getElementById("le").value.trim().toLowerCase(), password: document.getElementById("pw").value });
+        if (r.error) return setErr(errText(r.error), f);
+        await boot();
+      } else if (f.id === "fPw") {
+        var np = document.getElementById("np").value; if (np.length < 8) return setErr("Usa al menos 8 caracteres.", f);
+        var r2 = await sb.auth.updateUser({ password: np }); if (r2.error) return setErr(errText(r2.error), f);
+        flash = "Contraseña cambiada."; render();
+      } else if (f.id === "fSvc") {
+        var i = +document.getElementById("ss").value, name = i === CAT.length - 1 ? document.getElementById("sn").value.trim() : CAT[i][0], amt = Math.round(+document.getElementById("sa").value), d = document.getElementById("sd").value;
+        if (!name) return setErr("Escribe el nombre del servicio.", f); if (!(amt > 0)) return setErr("Escribe el valor cobrado.", f);
+        pre = ""; await mutate(sb.from("services").insert({ user_id: document.getElementById("sc").value, name: name, amount: amt, date: d ? new Date(d + "T12:00:00").toISOString() : new Date().toISOString() }), "Servicio registrado: " + name + " — " + money(amt) + ".");
+      }
+    } finally { if (btn && document.body.contains(btn)) btn.disabled = false; }
   });
-  bOut.addEventListener("click", function () { try { sessionStorage.removeItem(SESK); } catch (e) {} render(); });
-  render();
+  bOut.addEventListener("click", async function () { await sb.auth.signOut(); boot(); });
+  boot();
 })();
 </script>
 </body>
