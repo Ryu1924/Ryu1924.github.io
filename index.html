@@ -197,7 +197,8 @@ footer{padding:22px 0 90px;text-align:center;color:var(--muted);font-size:.92rem
 .wk.rest .wing{animation-duration:.5s}
 @media (prefers-reduced-motion:reduce){.fw,.fw.busy .pt,.cell.dep{animation:none}}
 
-.winwrap{display:flex;flex-direction:column;gap:10px}
+.winwrap{position:relative;display:flex;flex-direction:column;gap:10px}
+.winwrap .session{position:relative;z-index:1}
 .hint{font-size:.88rem;color:#d9c49c}
 .session-top{cursor:grab;user-select:none;touch-action:none}
 .ttl{flex:1}
@@ -211,23 +212,26 @@ footer{padding:22px 0 90px;text-align:center;color:var(--muted);font-size:.92rem
 .session-body{overflow:hidden;max-height:320px;transition:max-height .35s,padding .35s}
 .session.min .session-body{max-height:0;padding-top:0;padding-bottom:0}
 .session.gone{opacity:0;visibility:hidden;pointer-events:none}
-.session.back{animation:popin .5s cubic-bezier(.3,1.5,.5,1)}
-@keyframes popin{from{opacity:0;transform:scale(.85)}}
-.bsod{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;background:#0078d7;color:#fff;padding:24px;transition:background .5s}
-.bsod[hidden]{display:none}
-.bsod.fixing{background:var(--ink)}
-.bs-in{max-width:640px}
-.smile{font:300 clamp(5rem,16vw,9rem)/1.2 var(--body);margin-bottom:8px}
-.bsod h2{font:600 clamp(1.3rem,3.6vw,1.9rem)/1.25 var(--body);margin-bottom:14px}
-.bsod p{margin:0 0 10px;font-size:1.1rem}
-.bsod .code{font-size:.9rem;opacity:.85;margin:18px 0 22px}
-.bs-b{display:none}
-.bsod.fixing .bs-a{display:none}
-.bsod.fixing .bs-b{display:block}
-.spin{width:54px;height:54px;border-radius:50%;border:6px solid #4a3216;border-top-color:var(--tag);animation:spin .9s linear infinite;margin-bottom:20px}
-.bs-b p{opacity:0;animation:fadein .4s forwards}
-.bs-b p:nth-of-type(1){animation-delay:.1s}.bs-b p:nth-of-type(2){animation-delay:.8s}.bs-b p:nth-of-type(3){animation-delay:1.5s}
-@keyframes fadein{to{opacity:1}}
+/* Broma: la ventana se cae en un frasco de miel y una abeja la rescata */
+.jar{position:absolute;left:50%;bottom:30px;z-index:2;width:120px;margin-left:-60px;pointer-events:none;transform-origin:50% 100%;opacity:0;scale:.6;transition:opacity .25s,scale .4s cubic-bezier(.3,1.6,.5,1)}
+.jar[hidden]{display:none}
+.jar.in{opacity:1;scale:1}
+.jar svg{display:block;width:100%;height:auto;overflow:visible}
+.jar text{font-family:var(--head)}
+.jar.wob{animation:jarw .6s ease-out}
+@keyframes jarw{25%{rotate:-7deg}55%{rotate:5deg}80%{rotate:-2deg}}
+.jar .sp{opacity:0}
+.jar.splash .sp{animation:jsp .8s cubic-bezier(.2,.7,.4,1) forwards}
+@keyframes jsp{0%{opacity:1;transform:translate(0,0) scale(.5)}45%{opacity:1;transform:translate(var(--dx),var(--dy)) scale(1)}100%{opacity:0;transform:translate(calc(var(--dx) * 1.35),24px) scale(.7)}}
+.oops{position:absolute;left:0;right:0;top:0;z-index:3;margin:0 auto;max-width:340px;background:var(--paper);color:var(--ink);border:2px solid var(--tag);border-radius:14px;padding:14px 16px;text-align:center;box-shadow:0 14px 30px #0007;opacity:0;translate:0 -10px;transition:opacity .25s,translate .35s cubic-bezier(.3,1.4,.5,1)}
+.oops[hidden]{display:none}
+.oops.in{opacity:1;translate:none}
+.oops p{margin:0 0 12px;font-size:1rem;line-height:1.4}
+.session.honey::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H400V30C388 30 384 62 374 62S362 34 346 32 326 84 314 84 302 40 284 36 262 54 252 54 240 32 220 32 200 92 188 92 176 40 160 36 134 58 124 58 112 34 94 32 74 76 62 76 50 38 34 34 14 44 0 44Z' fill='%23ffb81c' fill-opacity='.94'/%3E%3C/svg%3E") top/100% 72% no-repeat,linear-gradient(#ffb81c66,#ffb81c26);transition:opacity .9s ease .1s}
+.session.honey.clean::after{opacity:0}
+.session.honey.clean::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(105deg,transparent 30%,#fffc 47%,#fff6 53%,transparent 70%);translate:-110% 0;animation:shine .9s ease-out forwards}
+@keyframes shine{to{translate:110% 0}}
+@media (prefers-reduced-motion:reduce){.jar,.oops{transition:none}.jar.wob,.jar.splash .sp{animation:none}.session.honey.clean::before{display:none}}
 .toast{position:fixed;left:50%;bottom:22px;z-index:150;transform:translate(-50%,30px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;border:2px solid var(--tag);border-radius:12px;padding:12px 16px;display:flex;gap:14px;align-items:center;transition:opacity .3s,transform .3s;max-width:calc(100vw - 100px)}
 .toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .toast .btn{padding:8px 14px;font-size:.92rem;white-space:nowrap}
@@ -278,7 +282,7 @@ footer{padding:22px 0 90px;text-align:center;color:var(--muted);font-size:.92rem
 .ib{height:6px;border-radius:4px;background:var(--line);overflow:hidden}
 .ib i{display:block;height:100%;width:0;background:var(--blue)}
 .inst.ok .il{color:var(--ok)}.inst.ok .ib i{background:var(--ok)}
-@media (prefers-reduced-motion:reduce){.spin,.session.back{animation:none}.bs-b p{animation:none;opacity:1}.card:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.card:hover{transform:none}}
 
 .nav li a.navcta,.nav li a.navcta:hover{background:var(--tag);color:var(--tag-ink)}
 .nav li a.navcta:hover{background:#ffd04d}
@@ -371,6 +375,7 @@ footer a{color:var(--blue)}
 }
 @media (max-width:520px){.logo{width:100%}.nav li a{padding:7px 9px}}
 </style>
+<script src="sitio.js"></script>
 </head>
 <body>
 <div class="bee" id="bee" aria-hidden="true"><svg viewBox="0 0 48 48" width="54" height="54"><g transform="rotate(-18 22 22)"><ellipse class="wing" cx="22" cy="16" rx="5" ry="9" fill="#fff" fill-opacity=".9" stroke="#2b1a09" stroke-width=".9"/></g><g transform="rotate(18 31 22)"><ellipse class="wing" cx="31" cy="16" rx="5" ry="9" fill="#fff" fill-opacity=".9" stroke="#2b1a09" stroke-width=".9"/></g><ellipse cx="26" cy="29" rx="11" ry="8.5" fill="#ffb81c" stroke="#2b1a09" stroke-width="1.6"/><rect x="22" y="22" width="3.400" height="14" fill="#2b1a09"/><rect x="28" y="22" width="3.400" height="14" fill="#2b1a09"/><circle cx="13.500" cy="29" r="5" fill="#ffb81c" stroke="#2b1a09" stroke-width="1.600"/><circle cx="12" cy="28" r="1.200" fill="#2b1a09"/><path d="M11 25.500L8 21.500M15.500 25L14 20.500" stroke="#2b1a09" stroke-width="1.500" stroke-linecap="round" fill="none"/><path d="M36.500 26.500l5 2.500-5 2.500z" fill="#2b1a09"/></svg></div>
@@ -438,6 +443,8 @@ footer a{color:var(--blue)}
           <div class="prog"><i></i></div>
         </div>
       </div>
+      <div class="jar" id="jar" aria-hidden="true" hidden><svg viewBox="0 0 120 124" width="120" height="124"><defs><linearGradient id="jarg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc83d"/><stop offset="1" stop-color="#e89a00"/></linearGradient></defs><ellipse cx="60" cy="119" rx="44" ry="5" fill="#000" opacity=".3"/><path d="M24 30C13 52 13 84 23 102Q31 115 60 115Q89 115 97 102C107 84 107 52 96 30Z" fill="url(#jarg)" stroke="#2b1a09" stroke-width="4" stroke-linejoin="round"/><path d="M30 46C26 62 26 80 32 94" stroke="#fff" stroke-opacity=".5" stroke-width="5" stroke-linecap="round" fill="none"/><rect x="35" y="58" width="50" height="26" rx="6" fill="#fff8ea" stroke="#2b1a09" stroke-width="3"/><text x="60" y="76" text-anchor="middle" font-size="13" font-weight="800" fill="#2b1a09">MIEL</text><path d="M33 28v13a5 5 0 0 0 10 0V28zM75 28v8a5 5 0 0 0 10 0v-8z" fill="#ffb81c" stroke="#2b1a09" stroke-width="3"/><rect x="16" y="17" width="88" height="15" rx="7.5" fill="#ffb81c" stroke="#2b1a09" stroke-width="4"/><ellipse cx="60" cy="22" rx="36" ry="3.5" fill="#7a4a0a"/><g fill="#ffb81c" stroke="#2b1a09" stroke-width="2"><circle class="sp" cx="60" cy="20" r="5" style="--dx:-38px;--dy:-34px"/><circle class="sp" cx="60" cy="20" r="4" style="--dx:-16px;--dy:-50px"/><circle class="sp" cx="60" cy="20" r="6" style="--dx:6px;--dy:-58px"/><circle class="sp" cx="60" cy="20" r="4" style="--dx:24px;--dy:-44px"/><circle class="sp" cx="60" cy="20" r="5" style="--dx:42px;--dy:-28px"/></g></svg></div>
+      <div class="oops" id="oops" hidden><p id="oopsMsg"><b>¡Ups! La ventana se cayó en la miel.</b> Una abeja de BeeSystems puede rescatarla.</p><button type="button" class="btn" id="oopsFix" aria-describedby="oopsMsg">Rescatar con BeeSystems</button></div>
       <p class="hint">Puedes arrastrar esta ventana, minimizarla… o cerrarla.</p></div>
     </div>
   </div>
@@ -645,19 +652,6 @@ footer a{color:var(--blue)}
 
 <a class="fab" href="#" data-wa aria-label="Escribir por WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg></a>
 
-<div class="bsod" id="bsod" role="dialog" aria-modal="true" aria-labelledby="bsT" hidden>
-  <div class="bs-in">
-    <div class="bs-a">
-      <div class="smile">:(</div>
-      <h2 id="bsT">Tu PC tuvo un problema y necesita reiniciarse.</h2>
-      <p>Solo estamos recopilando información del error y luego te ayudamos a repararlo.</p>
-      <p><span id="bsPct">0</span>% completado</p>
-      <p class="code">Código de detención: ABEJA_SIN_MANTENIMIENTO</p>
-      <button type="button" class="btn" id="bsFix">Reparar con BeeSystems</button>
-    </div>
-    <div class="bs-b"><div class="spin"></div><p>Limpiando archivos temporales…</p><p>Revisando virus y malware…</p><p>Optimizando el inicio de Windows…</p></div>
-  </div>
-</div>
 <div class="toast" id="toast" role="status"><span>¡Equipo reparado! Así de fácil es el mantenimiento remoto.</span><a class="btn" href="#" data-wa data-prog="Mantenimiento remoto de Windows"><svg class="i"><use href="#wa"/></svg>Pedir el mío</a></div>
 
 <script>
@@ -679,20 +673,25 @@ footer a{color:var(--blue)}
 (function () {
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var money = function (n) { return "$" + Math.round(n).toLocaleString("es-CO") + " COP"; };
+  /* Reloj compartido (sitio.js): cada animación solo corre mientras se ve */
+  var bsLoop = window.Bee ? Bee.loop : function (el, fn) { var l = 0, on = true; (function f(t) { if (!on) return; requestAnimationFrame(f); var d = Math.min(40, t - l) / 16.7; l = t; fn(t, d); })(0); return { stop: function () { on = false; } }; };
+  var lite = !!(window.Bee && Bee.lite);
 
   /* Sesión remota animada */
   var rows = [].slice.call(document.querySelectorAll(".session .chk")), bar = document.querySelector(".prog i");
-  var vals = ["12 GB", "Listo", "Listo", "0 amenazas"];
+  var vals = ["12 GB", "Listo", "Listo", "0 amenazas"], run = 0;
   function finish(i) { var r = rows[i]; r.classList.remove("run"); r.classList.add("done"); r.querySelector("b").textContent = "✓"; r.querySelector(".v").textContent = vals[i]; }
   function reset() { rows.forEach(function (r) { r.classList.remove("run", "done"); r.querySelector("b").textContent = "•"; r.querySelector(".v").textContent = ""; }); bar.style.width = "0"; }
   function play() {
-    reset(); var i = 0;
+    var id = ++run, i = 0;
+    reset();
     (function step() {
-      if (i >= rows.length) { setTimeout(play, 5000); return; }
+      if (id !== run) return;
+      if (i >= rows.length) { setTimeout(function () { if (id === run) play(); }, 5000); return; }
       var k = i, r = rows[k], v = r.querySelector(".v"), t0 = performance.now(), dur = 900;
       r.classList.add("run"); r.querySelector("b").textContent = "⟳";
-      if (k === 0) (function c(t) { var p = Math.min(1, (t - t0) / dur); v.textContent = Math.round(12 * p) + " GB"; if (p < 1) requestAnimationFrame(c); })(t0);
-      setTimeout(function () { finish(k); bar.style.width = ((k + 1) / rows.length * 100) + "%"; i = k + 1; step(); }, dur);
+      if (k === 0) (function c(t) { if (id !== run) return; var p = Math.min(1, (t - t0) / dur); v.textContent = Math.round(12 * p) + " GB"; if (p < 1) requestAnimationFrame(c); })(t0);
+      setTimeout(function () { if (id !== run) return; finish(k); bar.style.width = ((k + 1) / rows.length * 100) + "%"; i = k + 1; step(); }, dur);
     })();
   }
   if (rows.length && !reduce) play();
@@ -707,11 +706,22 @@ footer a{color:var(--blue)}
   function drop(x, y, L, Fd, T, D) {
     return '<g class="dp" style="--L:' + F(L) + "px;--F:" + F(Fd) + "px;--T:" + F(T) + "s;--D:-" + F(D) + 's"><rect class="dpt" x="' + F(x - 4.5) + '" y="' + y + '" width="9" height="' + F(L) + '" rx="4.5" fill="#ffb81c"/><circle class="dpb" cx="' + F(x) + '" cy="' + y + '" r="6" fill="#ffb81c"/><circle class="dpd" cx="' + F(x) + '" cy="' + y + '" r="5" fill="#ffb81c"/></g>';
   }
+  /* Los dibujos miden 2000 de ancho y se recortan al centro: solo se anima la parte que se ve */
+  var culls = [], cullT;
+  function span(el, m) { var cw = el.clientWidth; return cw >= 2000 ? [-1e9, 1e9] : [1000 - cw / 2 - m, 1000 + cw / 2 + m]; }
+  function cullDrops(el) {
+    var list = [].map.call(el.querySelectorAll(".dp"), function (g) { return [g, +g.querySelector(".dpd").getAttribute("cx")]; });
+    culls.push(function () { var s = span(el, 40); list.forEach(function (q) { q[0].classList.toggle("bs-far", q[1] < s[0] || q[1] > s[1]); }); });
+  }
+  function cullAll() { culls.forEach(function (f) { f(); }); }
+  addEventListener("resize", function () { clearTimeout(cullT); cullT = setTimeout(cullAll, 200); });
+
   document.querySelectorAll(".drips").forEach(function (el) {
     var r = rng(11), W = 2000, o = '<rect width="' + W + '" height="12" fill="#ffb81c"/>', x;
     for (x = 0; x < W; x += 20) o += '<circle cx="' + x + '" cy="' + F(11 + r() * 3) + '" r="' + F(8 + r() * 3) + '" fill="#ffb81c"/>';
     for (x = 60; x < W; x += 60 + r() * 150) o += drop(x, 10, 16 + r() * 22, 46, 4 + r() * 3, r() * 7);
     el.innerHTML = '<svg viewBox="0 0 ' + W + ' 62" preserveAspectRatio="xMidYMin slice" width="100%" height="62">' + o + '</svg>';
+    cullDrops(el);
   });
   /* Ecosistema: flores, panal y abejas obreras que van y vienen */
   var PET = [["#b78be8", "#ffd23f"], ["#ffffff", "#ffb81c"], ["#ff9078", "#ffe08a"], ["#ffd23f", "#6b3a10"], ["#f06aa8", "#ffe08a"]], zones = [];
@@ -754,21 +764,28 @@ footer a{color:var(--blue)}
     cells.forEach(function (c, j) { c.poly = polys[j]; });
     cr.forEach(function (c, j) { c.g = cbs[j]; });
     fl.forEach(function (f, j) { f.el = fws[j]; });
-    var z = { el: el, cells: cells, fl: fl, cr: cr, vis: true, eat: 6000 + Math.random() * 4000, wk: [] };
+    var z = { el: el, cells: cells, fl: fl, cr: cr, eat: 6000 + Math.random() * 4000, wk: [] };
     z.range = function () { var cw = el.clientWidth; return [Math.max(30, 1000 - cw / 2 + 30), Math.min(1970, 1000 + cw / 2 - 30)]; };
     z.flower = function (avoid) { var v = z.range(), a = fl.filter(function (f) { return f.x >= v[0] && f.x <= v[1] && f !== avoid; }); return pick1(a.length ? a : fl); };
     z.cell = function () { var v = z.range(), a = cells.filter(function (c) { return c.x >= v[0] && c.x <= v[1]; }), em = a.filter(function (c) { return c.e; }); return pick1(em.length && Math.random() < 0.55 ? em : a); };
-    var cnt = el.clientWidth < 700 ? 2 : 3;
+    var cnt = el.clientWidth < 700 ? (lite ? 1 : 2) : (lite ? 2 : 3);
     wk.forEach(function (g, j) {
       if (reduce || j >= cnt) { g.style.display = "none"; return; }
       var f0 = z.flower(); z.wk.push({ g: g, fc: g.querySelector(".fc"), pl: g.querySelector(".pl"), x: f0.x, y: f0.y - 40, face: 1, ph: Math.random() * 6.28, s: "wait", until: Math.random() * 2500, load: false });
     });
+    cullDrops(el);
+    culls.push(function () {
+      var s = span(el, 40);
+      fl.forEach(function (f) { f.el.classList.toggle("bs-far", f.x < s[0] || f.x > s[1]); });
+      cr.forEach(function (c) { c.far = c.hx < s[0] || c.hx > s[1]; c.g.classList.toggle("bs-far", c.far); });
+    });
     zones.push(z);
-    if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { z.vis = en[0].isIntersecting; }).observe(el);
   });
+  cullAll();
 
   function crawl(z, t) {
     z.cr.forEach(function (c) {
+      if (c.far) return;
       var a = t * c.sp + c.ph;
       c.g.setAttribute("transform", "translate(" + F(c.hx + Math.sin(a) * c.rx + Math.sin(a * 2.3) * c.rx * 0.4) + " " + F(c.hy + Math.cos(a * 1.3) * c.ry) + ") rotate(" + F(c.rot + Math.sin(a * 1.7) * 14) + ")");
     });
@@ -807,68 +824,27 @@ footer a{color:var(--blue)}
   }
   function g_rest(b, on) { b.g.classList[on ? "add" : "remove"]("rest"); }
 
-  if (zones.length) {
-    if (reduce) zones.forEach(function (z) { crawl(z, 0); });
-    else {
-      var lastE = 0;
-      (function loop(t) {
-        requestAnimationFrame(loop);
-        var dt = Math.min(40, t - lastE) / 16.7; lastE = t;
-        zones.forEach(function (z) {
-          if (!z.vis) return;
-          crawl(z, t);
-          z.wk.forEach(function (b) { work(z, b, t, dt); });
-          if (t > z.eat) {
-            z.eat = t + 7000 + Math.random() * 5000;
-            var hc = z.cells.filter(function (c) { return !c.e; }), v = z.range();
-            hc = hc.filter(function (c) { return c.x >= v[0] && c.x <= v[1]; });
-            if (hc.length > 3) { var ce = pick1(hc); ce.e = true; ce.poly.classList.add("e"); ce.poly.setAttribute("fill", "#4a3012"); }
-          }
-        });
-      })(0);
-    }
-  }
+  if (reduce) zones.forEach(function (z) { crawl(z, 0); });
+  else zones.forEach(function (z) {
+    bsLoop(z.el, function (t, dt) {
+      crawl(z, t);
+      z.wk.forEach(function (b) { work(z, b, t, dt); });
+      if (t > z.eat) {
+        z.eat = t + 7000 + Math.random() * 5000;
+        var hc = z.cells.filter(function (c) { return !c.e; }), v = z.range();
+        hc = hc.filter(function (c) { return c.x >= v[0] && c.x <= v[1]; });
+        if (hc.length > 3) { var ce = pick1(hc); ce.e = true; ce.poly.classList.add("e"); ce.poly.setAttribute("fill", "#4a3012"); }
+      }
+    });
+  });
 
-  /* Abeja que sigue el mouse por toda la página */
-  var bee = document.getElementById("bee");
-  if (bee && !reduce) {
-    var W = innerWidth, H = innerHeight, x = W * 0.3, y = H * 0.3, tx = x, ty = y, mx = null, my = 0, mt, face = 1, last = 0;
-    var pick = function () { tx = 40 + Math.random() * Math.max(60, W - 120); ty = 60 + Math.random() * Math.max(60, H - 140); }; pick();
-    addEventListener("resize", function () { W = innerWidth; H = innerHeight; });
-    addEventListener("pointermove", function (e) { mx = e.clientX; my = e.clientY; clearTimeout(mt); mt = setTimeout(function () { mx = null; }, 3000); }, { passive: true });
-    document.addEventListener("pointerleave", function () { mx = null; });
-    var frame = function (t) {
-      requestAnimationFrame(frame);
-      var dt = Math.min(40, t - last) / 16.7; last = t;
-      var gx = mx !== null ? mx + 30 : tx, gy = mx !== null ? my - 30 : ty, dx = gx - x, dy = gy - y;
-      if (mx === null && Math.hypot(dx, dy) < 30) pick();
-      var k = (mx !== null ? 0.07 : 0.016) * dt;
-      x += dx * k; y += dy * k + Math.sin(t / 160) * 0.6;
-      if (Math.abs(dx) > 12) face = dx > 0 ? -1 : 1;
-      bee.style.transform = "translate(" + F(x - 27) + "px," + F(y - 27) + "px) scaleX(" + face + ")";
-    };
-    requestAnimationFrame(frame);
-  }
-
-  /* Ventana arrastrable + pantalla azul */
+  /* Ventana arrastrable + broma: la ventana se cae en un frasco de miel y una abeja la rescata */
   var win = document.getElementById("win"), wbar = document.getElementById("winBar"), wmin = document.getElementById("winMin"), wclose = document.getElementById("winClose");
-  var bsod = document.getElementById("bsod"), fix = document.getElementById("bsFix"), pctEl = document.getElementById("bsPct"), toast = document.getElementById("toast");
-  /* Pantalla completa (como F11): la X la activa y el botón amarillo la desactiva */
-  function enterFs() {
-    try {
-      var d = document.documentElement, f = d.requestFullscreen || d.webkitRequestFullscreen || d.msRequestFullscreen;
-      if (f && !(document.fullscreenElement || document.webkitFullscreenElement)) { var r = f.call(d); if (r && r.catch) r.catch(function () {}); }
-    } catch (e) {}
-  }
-  function exitFs() {
-    try {
-      if (document.fullscreenElement || document.webkitFullscreenElement) { var x = document.exitFullscreen || document.webkitExitFullscreen, r = x.call(document); if (r && r.catch) r.catch(function () {}); }
-    } catch (e) {}
-  }
-  if (win && wbar) {
-    var ox = 0, oy = 0, sx = 0, sy = 0, base = null, drag = false, pctT, rebooting = false;
+  var jar = document.getElementById("jar"), oops = document.getElementById("oops"), oopsFix = document.getElementById("oopsFix"), toast = document.getElementById("toast");
+  if (win && wbar && jar && oops) {
+    var ox = 0, oy = 0, sx = 0, sy = 0, base = null, drag = false, gag = 0, gagT = [], waitH = null;
     wbar.addEventListener("pointerdown", function (e) {
-      if (e.target.closest("button")) return;
+      if (gag || e.target.closest("button")) return;
       var rc = win.getBoundingClientRect();
       base = { l: rc.left - ox, t: rc.top - oy, w: rc.width };
       sx = e.clientX - ox; sy = e.clientY - oy; drag = true; win.classList.add("dragging"); win.style.transition = "none";
@@ -883,36 +859,101 @@ footer a{color:var(--blue)}
     var endDrag = function () { drag = false; win.classList.remove("dragging"); };
     wbar.addEventListener("pointerup", endDrag); wbar.addEventListener("pointercancel", endDrag);
     wbar.addEventListener("dblclick", function (e) {
-      if (e.target.closest("button")) return;
+      if (gag || e.target.closest("button")) return;
       ox = oy = 0; win.style.transition = "transform .35s cubic-bezier(.3,1.4,.5,1)"; win.style.transform = "";
     });
+    var unMin = function () { win.classList.remove("min"); wmin.textContent = "–"; wmin.setAttribute("aria-label", "Minimizar ventana"); };
     wmin.addEventListener("click", function () {
       var m = win.classList.toggle("min");
       wmin.setAttribute("aria-label", m ? "Restaurar ventana" : "Minimizar ventana"); wmin.textContent = m ? "▢" : "–";
     });
+
+    var later = function (fn, ms) { gagT.push(setTimeout(fn, ms)); };
+    var helper = function () { return reduce ? null : window.Bee && Bee.bee; };
+    /* Puntos en la pantalla: la boca del frasco y el sitio normal de la ventana */
+    var mouth = function () { var r = jar.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height * 22 / 124 }; };
+    var home = function () { var p = win.offsetParent.getBoundingClientRect(); return { x: p.left + win.offsetLeft + win.offsetWidth / 2, y: p.top + win.offsetTop + win.offsetHeight / 2 }; };
+    var inJar = function () { var h = home(), m = mouth(); return "translate(" + F(m.x - h.x) + "px," + F(m.y - h.y) + "px) rotate(-16deg) scale(.12)"; };
+    var reflow = function (el) { return el.offsetWidth; };
+
     wclose.addEventListener("click", function () {
-      enterFs();
-      win.classList.add("gone");
-      setTimeout(function () {
-        bsod.classList.remove("fixing"); bsod.hidden = false; document.documentElement.style.overflow = "hidden";
-        var p = 0; pctEl.textContent = "0"; clearInterval(pctT);
-        pctT = setInterval(function () { p = Math.min(100, p + 1 + Math.random() * 4); pctEl.textContent = Math.floor(p); if (p >= 100) clearInterval(pctT); }, 90);
-        fix.focus();
-      }, reduce ? 0 : 350);
+      if (gag) return;
+      gag = 1;
+      unMin();
+      jar.classList.remove("in", "wob", "splash"); jar.hidden = false; reflow(jar); jar.classList.add("in");
+      if (reduce) { win.classList.add("gone"); showOops(); return; }
+      later(fall, 280);
     });
-    var closeBsod = function () {
-      clearInterval(pctT); bsod.hidden = true; document.documentElement.style.overflow = "";
-      ox = oy = 0; win.style.transform = ""; win.style.transition = ""; win.classList.remove("gone", "min"); wmin.textContent = "–";
-      win.classList.add("back"); setTimeout(function () { win.classList.remove("back"); }, 600);
+    function fall() {
+      win.style.transition = "transform .75s cubic-bezier(.55,.05,.85,.4),opacity .18s linear .6s";
+      win.style.transform = inJar(); win.style.opacity = "0";
+      later(splash, 780);
+    }
+    function splash() {
+      win.classList.add("gone");
+      jar.classList.remove("wob", "splash"); reflow(jar); jar.classList.add("wob", "splash");
+      later(showOops, 450);
+    }
+    function showOops() {
+      gag = 2;
+      oops.hidden = false; reflow(oops); oops.classList.add("in");
+      oopsFix.focus({ preventScroll: true });
+    }
+    oopsFix.addEventListener("click", function () {
+      if (gag !== 2) return;
+      gag = 3;
+      oops.classList.remove("in"); later(function () { oops.hidden = true; }, 300);
+      if (reduce) { done(); return; }
+      var b = helper();
+      if (!b) { lift(null); return; }
+      /* La abeja de la página llega volando al frasco, mete las patas y saca la ventana */
+      b.to(function () { var m = mouth(); return { x: m.x, y: m.y - 26 }; }, { v: 15, f: 1.2 });
+      var t0 = performance.now();
+      waitH = bsLoop(null, function (t) {
+        if (b.dist() > 10 && t - t0 < 1800) return;
+        waitH.stop(); waitH = null;
+        b.to(function () { var m = mouth(); return { x: m.x, y: m.y - 6 }; }, { v: 4, f: 0.6 });
+        jar.classList.remove("wob"); reflow(jar); jar.classList.add("wob");
+        later(function () { lift(b); }, 380);
+      });
+    });
+    function lift(b) {
+      win.classList.remove("gone"); win.classList.add("honey");
+      win.style.transition = "none"; win.style.transform = inJar(); win.style.opacity = "1";
+      reflow(win);
+      win.style.transition = "transform 1s cubic-bezier(.2,.8,.3,1)"; win.style.transform = "translate(0px,0px)";
+      ox = oy = 0;
+      if (b) b.to(function () { var r = win.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top - 8 }; }, { v: 22, f: 4, r: 12 });
+      later(function () { jar.classList.remove("in"); }, 450);
+      later(function () { clean(b); }, 1050);
+    }
+    function clean(b) {
+      win.classList.add("clean"); /* la miel se escurre y la ventana queda brillante */
+      if (b) {
+        var t0 = 0;
+        b.to(function (t) {
+          if (!t0) t0 = t;
+          var r = win.getBoundingClientRect(), p = Math.min(1, (t - t0) / 900);
+          return { x: r.left + 28 + (r.width - 56) * p, y: r.top + 24 + Math.sin(p * Math.PI * 5) * 10 };
+        }, { v: 14, f: 2.2, r: 20 });
+      }
+      if (rows.length) play();
+      later(done, 1000);
+    }
+    function done() {
+      gagT.forEach(clearTimeout); gagT = [];
+      if (waitH) { waitH.stop(); waitH = null; }
+      var b = helper(); if (b) b.free();
+      win.classList.remove("gone", "honey", "clean"); unMin();
+      win.style.transition = ""; win.style.transform = ""; win.style.opacity = "";
+      ox = oy = 0;
+      jar.classList.remove("in", "wob", "splash"); jar.hidden = true;
+      oops.classList.remove("in"); oops.hidden = true;
+      gag = 0;
       toast.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(function () { toast.classList.remove("show"); }, 7000);
       wclose.focus({ preventScroll: true });
-    };
-    fix.addEventListener("click", function () {
-      exitFs();
-      if (rebooting) return; rebooting = true; bsod.classList.add("fixing");
-      setTimeout(function () { rebooting = false; closeBsod(); }, reduce ? 300 : 2500);
-    });
-    addEventListener("keydown", function (e) { if (e.key === "Escape" && !bsod.hidden && !rebooting) closeBsod(); });
+    }
+    addEventListener("keydown", function (e) { if (e.key === "Escape" && gag) done(); });
   }
 
   /* Administrador de tareas: antes y después */
@@ -922,7 +963,7 @@ footer a{color:var(--blue)}
     Object.keys(BARS).forEach(function (k) { BARS[k] = document.getElementById(BARS[k]); NUMS[k] = document.getElementById(NUMS[k]); });
     var nBoot = document.getElementById("nBoot"), line = document.getElementById("gLine"), stEl = document.getElementById("tmState"), goBtn = document.getElementById("tmGo"), procs = [].slice.call(document.querySelectorAll("#procs li"));
     var SLOW = { cpu: 96, mem: 92, dsk: 100, boot: 200 }, FAST = { cpu: 14, mem: 38, dsk: 6, boot: 38 };
-    var cur = { cpu: 96, mem: 92, dsk: 100, boot: 200 }, from = null, to = null, t0 = 0, dur = 2600, mode = "slow", busy = false, hist = [], tmVis = true, lastS = 0;
+    var cur = { cpu: 96, mem: 92, dsk: 100, boot: 200 }, from = null, to = null, t0 = 0, dur = 2600, mode = "slow", busy = false, hist = [], lastS = 0;
     for (var q = 0; q < 48; q++) hist.push(90);
     var colr = function (v) { return v >= 80 ? "#e5533d" : v >= 45 ? "#ffb81c" : "#46d19b"; };
     var mmss = function (s) { s = Math.round(s); return Math.floor(s / 60) + ":" + ("0" + s % 60).slice(-2); };
@@ -937,19 +978,14 @@ footer a{color:var(--blue)}
     };
     var settle = function () { for (var i = 0; i < 48; i++) graph(); };
     paint(); settle();
-    if (!reduce) {
-      if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { tmVis = en[0].isIntersecting; }).observe(tmEl);
-      (function loop(t) {
-        requestAnimationFrame(loop);
-        if (!tmVis) return;
-        if (to) {
-          var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
-          ["cpu", "mem", "dsk", "boot"].forEach(function (k) { cur[k] = from[k] + (to[k] - from[k]) * e; });
-          paint(); if (p >= 1) to = null;
-        }
-        if (t - lastS > 110) { lastS = t; graph(); }
-      })(0);
-    }
+    if (!reduce) bsLoop(tmEl, function (t) {
+      if (to) {
+        var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+        ["cpu", "mem", "dsk", "boot"].forEach(function (k) { cur[k] = from[k] + (to[k] - from[k]) * e; });
+        paint(); if (p >= 1) to = null;
+      }
+      if (t - lastS > 110) { lastS = t; graph(); }
+    });
     goBtn.addEventListener("click", function () {
       if (busy) return; busy = true;
       var fast = mode === "slow", tgt = fast ? FAST : SLOW, d = fast ? 2600 : 1200;
@@ -979,7 +1015,7 @@ footer a{color:var(--blue)}
     }
     document.getElementById("vcells").innerHTML = vcs;
     var VBEE = '<g transform="rotate(-18 22 22)"><ellipse class="wing" cx="22" cy="16" rx="5" ry="9" fill="#fff" fill-opacity=".92" stroke="#2b1a09" stroke-width=".9"/></g><g transform="rotate(18 31 22)"><ellipse class="wing" cx="31" cy="16" rx="5" ry="9" fill="#fff" fill-opacity=".92" stroke="#2b1a09" stroke-width=".9"/></g><ellipse cx="26" cy="29" rx="11" ry="8.5" fill="#ffb81c" stroke="#2b1a09" stroke-width="1.6"/><rect x="22" y="22" width="3.4" height="14" fill="#2b1a09"/><rect x="28" y="22" width="3.4" height="14" fill="#2b1a09"/><circle cx="13.5" cy="29" r="5" fill="#ffb81c" stroke="#2b1a09" stroke-width="1.6"/><circle cx="12" cy="28" r="1.2" fill="#2b1a09"/><path d="M11 25.5L8 21.5M15.5 25L14 20.5" stroke="#2b1a09" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M36.5 26.5l5 2.5-5 2.5z" fill="#2b1a09"/>';
-    var POSTS = [[352, 160], [364, 210], [352, 260]], guards = [], intr = [], count = 0, blocked = 0, stage = "alert", nextSpawn = 900, securedUntil = 0, vlast = 0, vvis = true;
+    var POSTS = [[352, 160], [364, 210], [352, 260]], guards = [], intr = [], count = 0, blocked = 0, stage = "alert", nextSpawn = 900, securedUntil = 0;
     POSTS.forEach(function (p) {
       gEnt.insertAdjacentHTML("beforeend", '<g class="vg"><g class="fc"><g transform="scale(.95) translate(-26 -26)">' + VBEE + "</g></g></g>");
       var g = gEnt.lastElementChild; guards.push({ g: g, fc: g.querySelector(".fc"), x: p[0], y: p[1], post: p, s: "post", t: null, until: 0, face: 1 });
@@ -1043,8 +1079,7 @@ footer a{color:var(--blue)}
       stage = "secured"; shield.classList.add("on"); vSend.hidden = true; label();
       guards.forEach(function (g) { g.g.setAttribute("transform", "translate(" + g.x + " " + g.y + ")"); });
     } else {
-      if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { vvis = en[0].isIntersecting; }).observe(document.getElementById("vscene"));
-      (function loop(t) { requestAnimationFrame(loop); var dt = Math.min(40, t - vlast) / 16.7; vlast = t; if (vvis) vstep(t, dt); })(0);
+      bsLoop(document.getElementById("vscene"), vstep);
       vSend.addEventListener("click", function () { spawn(3); });
       label();
     }
@@ -1070,11 +1105,11 @@ footer a{color:var(--blue)}
         note: '"Por separado" suma 2 mantenimientos ($52.000 c/u) y 1 revisión de virus ($45.000) por equipo, a los precios de esta página. El Plan Familiar cuesta $349.000 hasta 4 equipos y $79.000 por cada equipo adicional. Con 1 o 2 equipos te conviene más el Plan Anual individual.'
       }
     };
-    var cur = "ind", pBtn = document.getElementById("pBtn"), tabs = [].slice.call(document.querySelectorAll(".ptabs button")), vals = { ind: 1, fam: 4 };
+    var pcur = "ind", pBtn = document.getElementById("pBtn"), tabs = [].slice.call(document.querySelectorAll(".ptabs button")), pvals = { ind: 1, fam: 4 };
     var $ = function (id) { return document.getElementById(id); };
     var pcalc = function () {
-      var P = PLANS[cur], n = +pEq.value, plan = P.price(n), sep = P.sep(n), save = sep - plan, max = P.full(n) - plan;
-      vals[cur] = n; $("pEqv").textContent = n;
+      var P = PLANS[pcur], n = +pEq.value, plan = P.price(n), sep = P.sep(n), save = sep - plan, max = P.full(n) - plan;
+      pvals[pcur] = n; $("pEqv").textContent = n;
       $("pPrice").textContent = fmt(plan); $("pUnit").textContent = "COP / año" + (n > 1 ? " por " + n + " equipos" : "");
       $("pMonth").textContent = "Equivale a unos " + fmt(Math.round(plan / 12 / 100) * 100) + " al mes" + (n > 1 ? " por los " + n + " equipos · unos " + fmt(Math.round(plan / n / 1000) * 1000) + " al año por equipo" : " por 1 equipo");
       $("pSepT").textContent = money(sep); $("pPlanT").textContent = money(plan);
@@ -1084,12 +1119,12 @@ footer a{color:var(--blue)}
       pBtn.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Hola, quiero el " + P.msg + " para " + n + (n === 1 ? " equipo" : " equipos") + " (" + money(plan) + " al año).");
     };
     var show = function (k) {
-      cur = k; var P = PLANS[k];
+      pcur = k; var P = PLANS[k];
       tabs.forEach(function (t) { t.setAttribute("aria-selected", t.getAttribute("data-plan") === k); });
       $("pTitle").textContent = P.title; $("pRibbon").textContent = P.ribbon; $("pEqLbl").textContent = P.lbl; $("pPlanLbl").textContent = P.lblPlan; $("pNote").textContent = P.note;
       $("pItems").innerHTML = P.items.map(function (i) { return "<li>" + i[0] + (i[1] ? "<span>" + i[1] + "</span>" : "") + "</li>"; }).join("");
       $("pBen").innerHTML = P.ben.map(function (b) { return '<div class="bn"><b>' + b[0] + "</b><span>" + b[1] + "</span></div>"; }).join("");
-      pEq.min = P.min; pEq.max = P.max; pEq.value = vals[k]; pcalc();
+      pEq.min = P.min; pEq.max = P.max; pEq.value = pvals[k]; pcalc();
     };
     tabs.forEach(function (t) { t.addEventListener("click", function () { show(t.getAttribute("data-plan")); }); });
     pEq.addEventListener("input", pcalc); show("ind");
