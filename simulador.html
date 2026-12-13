@@ -175,6 +175,46 @@ details.porque>summary{cursor:pointer;font-weight:600;color:var(--blue);padding:
 .mejoras span{display:block;font-size:.88rem;color:var(--muted)}
 .mejoras .mas{display:inline-block;margin-top:2px;font-weight:700;color:var(--ok)}
 .panel .btn.wa{width:100%;margin-top:16px}
+/* «Así se vería» */
+.asi canvas{display:block;width:100%;border-radius:10px;border:1px solid var(--line);background:#fff8ea}
+.asi .asi-cv{height:112px;margin-top:8px}
+.asi .asi-ft{height:96px}
+.asi .asi-l{font-size:.85rem;font-weight:600;color:var(--muted);margin:10px 0 4px}
+/* Tu PC por dentro */
+.dentro{padding:14px}
+@media (min-width:700px){.dentro{padding:20px}}
+.v-barra{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:12px}
+.v-estado{margin:0;font-size:.92rem;font-weight:600;color:#8a4a00}
+.vista{position:relative;border:2px solid var(--line);border-radius:14px;background:#fffdf7;overflow:hidden}
+.v2d svg{display:block;width:100%;height:auto;max-height:72vh;margin:0 auto}
+.v2d text{font:600 1.7px var(--body);fill:#6b5a45}
+.v2d .v-mas{font:700 2.6px var(--body);fill:#a85f00;text-anchor:middle}
+.v2d .v-q{text-anchor:middle;fill:#7a3f33}
+.v2d .v-alerta{fill:#b3261e;font-weight:800}
+.v2d .pz{cursor:pointer}
+.v2d .pz:hover{opacity:.82}
+.v-flujo{animation:vflujo 1s linear infinite}
+@keyframes vflujo{to{stroke-dashoffset:-3}}
+.v-rotor{animation:vgiro 1.4s linear infinite}
+@keyframes vgiro{to{transform:rotate(360deg)}}
+.v2d.parado .v-flujo,.v2d.parado .v-rotor{animation-play-state:paused}
+.v3d{position:relative;height:min(72vh,560px);min-height:320px;touch-action:none;cursor:grab}
+.v3d.plano{height:min(56vh,420px);min-height:280px}
+.v3d canvas{display:block;width:100%;height:100%}
+.v3d:active{cursor:grabbing}
+.v-ayuda3d{position:absolute;left:8px;right:8px;bottom:8px;margin:0;font-size:.8rem;color:var(--muted);text-align:center;pointer-events:none}
+.v3d-tip{position:absolute;z-index:2;pointer-events:none;background:var(--ink);color:#fff;font-size:.85rem;padding:5px 9px;border-radius:8px;transform:translate(-50%,-140%);white-space:nowrap;max-width:90%;overflow:hidden;text-overflow:ellipsis}
+.v-ley{list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;padding:0;margin:12px 0 0;font-size:.88rem;color:var(--muted)}
+.v-ley li{display:flex;align-items:center;gap:7px}
+.ley-aire{width:34px;height:8px;border-radius:9px;background:linear-gradient(90deg,#3b8cff,#7fc8a9,#ffb81c,#e2412b)}
+.ley-quieto{width:18px;height:14px;border-radius:3px;background:repeating-linear-gradient(45deg,#d9a89c 0 2px,transparent 2px 5px);border:1px dashed #b86b5a}
+.ley-brillo{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle,#f97316 0,#f9731600 72%)}
+.ley-hueco{width:16px;height:16px;border:2px dashed #a85f00;border-radius:4px;background:#ffb81c24}
+.v-partes{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:14px}
+.v-partes .lbl{margin:0;font-weight:600;font-size:.95rem}
+.v-t{font-size:1.05rem;margin-top:16px}
+.v-aire{margin:6px 0 0;padding-left:20px;font-size:.95rem}
+.v-aire li{margin:3px 0}
 /* barra fija en el celular */
 .fija{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:8px;align-items:center;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--ink);color:#fff;border-top:2px solid var(--tag);transform:translateY(110%);transition:transform .3s;visibility:hidden}
 .fija.ver{transform:none;visibility:visible}
@@ -223,7 +263,7 @@ dialog.picker::backdrop{background:#2b1a09b8}
 .cta p{color:#ecdcbc;margin:10px auto 20px;max-width:34em}
 .marcas{font-size:.85rem;color:var(--muted);margin:14px 0 0}
 @media (max-width:979px){body.con-fija footer{padding-bottom:96px}}
-@media (prefers-reduced-motion:reduce){.aguja,.barra i,.fija,.item{transition:none}}
+@media (prefers-reduced-motion:reduce){.aguja,.barra i,.fija,.item{transition:none}.v-rotor,.v-flujo{animation:none}}
 </style>
 <script src="sitio.js"></script>
 </head>
@@ -339,6 +379,34 @@ dialog.picker::backdrop{background:#2b1a09b8}
   </div>
 </section>
 
+<section class="sec" id="dentro" aria-labelledby="t-dentro">
+  <h2 id="t-dentro">3. Tu PC por dentro</h2>
+  <p class="sub">Mira dónde va cada pieza, por dónde entra y sale el aire y qué tanto trabaja cada pieza con el juego o programa que elegiste. Toca una pieza para cambiarla.</p>
+  <div class="card dentro" id="vCaja">
+    <div class="v-barra">
+      <div class="seg" role="group" aria-label="Cómo ver el computador">
+        <button type="button" id="vBtn2d" aria-pressed="true">Dibujo</button>
+        <button type="button" id="vBtn3d" aria-pressed="false">3D</button>
+      </div>
+      <p class="v-estado" id="vEstado" role="status" hidden></p>
+    </div>
+    <div class="vista">
+      <div class="v2d" id="vista2d"></div>
+      <div class="v3d" id="vista3d" hidden><p class="v-ayuda3d">Arrastra para girar · usa la rueda o dos dedos para acercar · toca una pieza para cambiarla</p></div>
+    </div>
+    <ul class="v-ley" aria-label="Cómo leer el dibujo">
+      <li><span class="ley-aire" aria-hidden="true"></span>Aire: azul es frío, naranja tibio y rojo caliente</li>
+      <li><span class="ley-quieto" aria-hidden="true"></span>Zona con poco aire</li>
+      <li><span class="ley-brillo" aria-hidden="true"></span>Brillo: qué tanto trabaja la pieza; su color es su calor</li>
+      <li><span class="ley-hueco" aria-hidden="true"></span>Espacio libre para un ventilador: tócalo para agregar</li>
+    </ul>
+    <div class="v-partes"><span class="lbl" id="l-vpartes">Cambiar:</span><div class="chips" id="vPartes" role="group" aria-labelledby="l-vpartes"></div></div>
+    <h3 class="v-t">Lo que muestra</h3>
+    <ul class="v-aire" id="vAire"></ul>
+  </div>
+  <div class="card" id="vPortatil" hidden><p>La vista por dentro es para computadores de escritorio. En un portátil las piezas van muy juntas y casi todas soldadas: elige «Escritorio» arriba para verla.</p></div>
+</section>
+
 <section class="sec como" id="como" aria-labelledby="t-como">
   <h2 id="t-como">Cómo calculamos esto</h2>
   <p>El simulador no prueba tu computador: compara sus piezas con datos públicos de rendimiento y con los requisitos oficiales de cada juego y programa. Los datos se reunieron el 12 de diciembre de 2026.</p>
@@ -353,6 +421,9 @@ dialog.picker::backdrop{background:#2b1a09b8}
   <p>Programas incluidos: Office y navegador, AutoCAD, Revit, Civil 3D, SketchUp, Lumion, Enscape, 3ds Max, Photoshop, Premiere Pro, After Effects, DaVinci Resolve y Blender.</p>
   <h3>Calor y fuente de poder (torres de escritorio)</h3>
   <p>Comparamos lo que calienta cada pieza, en vatios, con lo que sacan el disipador y los ventiladores del chasis. No damos grados: damos niveles (Fresco, Tibio, Caliente y Muy caliente). Si el procesador o la tarjeta se pasan, avisamos que «se frena por calor» y bajamos los FPS. La fuente recomendada suma el consumo del procesador, la tarjeta y el resto del equipo, con un margen de 30 % (40 % en tarjetas muy potentes, que tienen picos de consumo).</p>
+  <h3>Tu PC por dentro y «Así se vería»</h3>
+  <p>El dibujo y la vista 3D ubican cada pieza con sus medidas publicadas o, si no las hay, con medidas típicas de su tipo. El aire va de los ventiladores que lo meten a los que lo sacan y se calienta al pasar cerca del procesador y de la tarjeta gráfica. Es una guía para entender el flujo, no una simulación exacta del aire. Las zonas con poco aire son las partes del chasis por donde casi no pasa ninguna corriente.</p>
+  <p>«Así se vería» mueve una abeja a los FPS calculados, sin pasar de los que muestra tu pantalla. Los tirones aparecen cuando falta RAM o memoria de video, o cuando el juego pide SSD y el equipo tiene disco duro.</p>
   <h3>Lo que hay que saber</h3>
   <ul>
     <li>En Valorant y GTA V las mediciones publicadas varían mucho, así que el resultado es menos preciso.</li>
@@ -367,6 +438,7 @@ dialog.picker::backdrop{background:#2b1a09b8}
     <li>Tom's Hardware, GPU Benchmarks Hierarchy (actualizada el 18 de noviembre de 2026).</li>
     <li>Requisitos oficiales publicados por cada juego y programa, y fichas de Intel, AMD y Microsoft (consultados en diciembre de 2026).</li>
     <li>Modelos exactos de placas, chasis, fuentes, disipadores, ventiladores, RAM, discos y versiones de tarjetas: <a href="https://github.com/buildcores/buildcores-open-db" rel="noopener">BuildCores OpenDB</a>, versión del 5 de octubre de 2026, con licencia <a href="https://opendatacommons.org/licenses/by/1-0/" rel="noopener">ODC-By 1.0</a>. BeeSystems los tradujo y adaptó.</li>
+    <li>Vista 3D hecha con <a href="https://threejs.org" rel="noopener">three.js</a> (licencia MIT). Las piezas están dibujadas con figuras simples, sin logos.</li>
   </ul>
   <details class="fuentes" id="todasFuentes"><summary>Ver todas las fuentes con sus enlaces</summary><ul id="listaFuentes"></ul></details>
   <p class="marcas">Las marcas mencionadas pertenecen a sus dueños. Juegos, programas y marcas aparecen solo como texto, sin logos ni imágenes oficiales.</p>
@@ -660,7 +732,7 @@ dialog.picker::backdrop{background:#2b1a09b8}
   dlg.addEventListener('close', function () {
     var cfg = pk.cfg; pk.cfg = null;
     if (cfg && cfg.alCerrar) cfg.alCerrar();
-    if (pk.quien && document.body.contains(pk.quien)) pk.quien.focus();
+    if (pk.quien && document.body.contains(pk.quien)) pk.quien.focus({ preventScroll: true });
   });
 
   // ------------------------------------------------------------ procesador y tarjeta gráfica
@@ -674,16 +746,18 @@ dialog.picker::backdrop{background:#2b1a09b8}
       return (b.anio || 0) - (a.anio || 0) || b.indice - a.indice;
     });
   }
-  $('bCpu').addEventListener('click', function () {
+  function abrirCpu(quien) {
     var p = S.pista;
     abrirLista({
       titulo: 'Elige el procesador', describe: DESCRIBE.procesador, actual: S.procesador, items: listaCpus,
       ayuda: '«Por núcleo» y «total» comparan la velocidad: el AMD Ryzen 5 5600 vale 100.',
       prefiere: p ? function (c) { return (!p.hilos || c.hilos === p.hilos) && (!p.integrada || c.graficaIntegrada === p.integrada); } : null,
       alElegir: function (c) { S.procesador = c.id; S.ejemplo = null; actualizar(); }
-    }, this);
-  });
-  $('bGpu').addEventListener('click', function () {
+    }, quien);
+  }
+  $('bCpu').addEventListener('click', function () { abrirCpu(this); });
+  $('bGpu').addEventListener('click', function () { abrirGpu(this); });
+  function abrirGpu(quien) {
     var ig = gpuIntegrada();
     abrirLista({
       titulo: 'Elige la tarjeta gráfica', describe: DESCRIBE.grafica, actual: S.grafica, items: listaGpus,
@@ -696,8 +770,8 @@ dialog.picker::backdrop{background:#2b1a09b8}
         if (S.grafica !== antes) S.tarjeta = null;
         S.ejemplo = null; actualizar();
       }
-    }, this);
-  });
+    }, quien);
+  }
   function pintarElegir(btn, nombre, det, vacio) {
     btn.classList.toggle('vacio', !!vacio);
     btn.innerHTML = '<span><span class="nom">' + esc(nombre) + '</span>' + (det ? '<span class="det">' + esc(det) + '</span>' : '') + '</span>' +
@@ -809,16 +883,17 @@ dialog.picker::backdrop{background:#2b1a09b8}
       '<button type="button" class="elegir" id="b-' + f.k + '" aria-haspopup="dialog" aria-describedby="l-' + f.k + '"></button>' +
       '<button type="button" class="quitar" id="q-' + f.k + '" hidden>Quitar</button></div>';
   }).join('');
+  function abrirPieza(f, quien) {
+    abrirLista({
+      titulo: f.titulo, describe: f.describe, actual: S[f.k], ayuda: f.ayuda,
+      filtro: f.filtro ? f.filtro() : null, filtroTexto: f.filtroTexto, vacio: f.vacio,
+      cargar: function () { return cargar(f.lista); },
+      items: function () { var l = listaOrdenada(f.lista); return f.soloDe ? l.filter(f.soloDe) : l; },
+      alElegir: function (p) { S[f.k] = p.id; S.ejemplo = null; actualizar(); }
+    }, quien);
+  }
   TORRE.forEach(function (f) {
-    $('b-' + f.k).addEventListener('click', function () {
-      abrirLista({
-        titulo: f.titulo, describe: f.describe, actual: S[f.k], ayuda: f.ayuda,
-        filtro: f.filtro ? f.filtro() : null, filtroTexto: f.filtroTexto, vacio: f.vacio,
-        cargar: function () { return cargar(f.lista); },
-        items: function () { var l = listaOrdenada(f.lista); return f.soloDe ? l.filter(f.soloDe) : l; },
-        alElegir: function (p) { S[f.k] = p.id; S.ejemplo = null; actualizar(); }
-      }, this);
-    });
+    $('b-' + f.k).addEventListener('click', function () { abrirPieza(f, this); });
     $('q-' + f.k).addEventListener('click', function () {
       S[f.k] = null; actualizar(); $('b-' + f.k).focus();
     });
@@ -1162,6 +1237,7 @@ dialog.picker::backdrop{background:#2b1a09b8}
         h += '<h4>Qué frena el equipo</h4><p>' + esc(r.cuello) + '</p>';
         var hz = r.notas.filter(function (n) { return n.indexOf('Tu pantalla') === 0; })[0];
         if (hz) h += '<p class="nota">' + esc(hz) + '</p>';
+        h += '<div id="asiHueco"></div>';
       }
       if (r.calor) {
         h += '<h4>Calor jugando</h4><div class="niveles">' + nivelCalor('Procesador', r.calor.nivelesNum.procesador, r.calor.vatios.procesador) +
@@ -1194,7 +1270,864 @@ dialog.picker::backdrop{background:#2b1a09b8}
     sel.mejora = mj.primera;
     h += '<a class="btn wa" href="#" data-wa-sim><svg class="i"><use href="#wa"/></svg>Enviar mi configuración por WhatsApp</a>';
     panel.innerHTML = h;
+    var hueco = $('asiHueco');
+    if (hueco) { hueco.parentNode.replaceChild(ASI.el, hueco); ASI.poner(R.j[S.selJ].r, S.hz); }
+    else ASI.apagar();
     enlacesWhatsApp();
+    pintarPorDentro();
+  }
+
+  // ------------------------------------------------------------ «Así se vería»: una abeja a los FPS calculados
+  var Bee = window.Bee || { reduce: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), lite: false,
+    loop: function (el, fn) {
+      var on = true, ult = 0;
+      function f(t) { if (!on) return; fn(t, ult ? Math.min(40, t - ult) / 16.7 : 1); ult = t; requestAnimationFrame(f); }
+      requestAnimationFrame(f);
+      return { stop: function () { on = false; } };
+    },
+    watch: function (el, fn) { fn(true); } };
+  var ASI = (function () {
+    var el = document.createElement('div');
+    el.className = 'asi';
+    el.innerHTML = '<h4>Así se vería</h4><p class="nota asi-txt"></p><canvas class="asi-cv" aria-hidden="true"></canvas>' +
+      '<p class="asi-l">Cuánto tarda cada imagen en llegar a la pantalla</p><canvas class="asi-ft" aria-hidden="true"></canvas><p class="nota asi-pie"></p>';
+    var cv = el.querySelector('.asi-cv'), ft = el.querySelector('.asi-ft'), txt = el.querySelector('.asi-txt'), pie = el.querySelector('.asi-pie');
+    var CRUCE = 2600, ALTO_CV = 112, ALTO_FT = 96, LETRA = '600 12px "Source Sans 3", system-ui, sans-serif';
+    var st = { on: false, carriles: [], hist: [], base: 16.7, hz: 0, dts: [], ult: 0, texto: '' };
+    function sumarTirones(a, b) { return a ? { p: a.p + b.p, a: Math.max(a.a, b.a), b: Math.max(a.b, b.b), por: a.por + ' y ' + b.por } : b; }
+    function azarFijo(n) { var s = Math.round(n * 7919) % 233280; return function () { s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
+    function duracion(c, azar) {
+      var d = 1000 / c.fps;
+      if (c.tir && azar() < c.tir.p) d *= c.tir.a + azar() * (c.tir.b - c.tir.a);
+      return d;
+    }
+    function poner(r, hz) {
+      var fps = Math.max(1, Math.min(r.fps, hz)), ref = fps >= 60 ? 30 : 60, t = null;
+      r.penalizaciones.forEach(function (p) {
+        if (p.causa === 'ram' && p.factor < 1) t = sumarTirones(t, { p: 0.03, a: 3, b: 7, por: 'falta RAM' });
+        if (p.causa === 'vram' && p.factor < 1) t = sumarTirones(t, { p: 0.02, a: 2.5, b: 5, por: 'falta memoria de video' });
+        if (p.causa === 'hdd') t = sumarTirones(t, { p: 0.015, a: 5, b: 10, por: 'el disco duro tarda en cargar' });
+      });
+      st.carriles = [
+        { et: 'Tu equipo · ' + Math.round(fps) + ' FPS', fps: fps, tir: t, hist: true, n: 0, pos: 0, prox: 0 },
+        { et: 'Para comparar · ' + ref + ' FPS', fps: ref, tir: null, n: 0, pos: 0, prox: 0 }];
+      st.base = 1000 / fps;
+      st.hist = [];
+      st.texto = 'La abeja de arriba se mueve como se vería ' + r.nombre + ' en tu equipo: unas ' + Math.round(fps) +
+        ' imágenes por segundo. La de abajo va a ' + ref + ', para comparar.' + (r.fps > hz ? ' Tu pantalla de ' + hz + ' Hz no muestra más de ' + hz + '.' : '');
+      txt.textContent = st.texto + notaPantalla();
+      pie.textContent = t ? 'Las barras rojas son tirones: la imagen se queda quieta un momento porque ' + t.por + '.' :
+        'Cada imagen tarda casi lo mismo: no hay tirones.';
+      st.on = true;
+      if (Bee.reduce) foto();
+    }
+    function notaPantalla() {
+      var c = st.carriles[0];
+      return st.hz && c && st.hz + 3 < Math.max(c.fps, st.carriles[1].fps) ?
+        ' Esta pantalla muestra unas ' + st.hz + ' imágenes por segundo: por encima de eso no se nota la diferencia.' : '';
+    }
+    function preparar(c, alto) {
+      var dpr = Math.min(2, window.devicePixelRatio || 1), w = c.clientWidth || 300;
+      if (c.width !== Math.round(w * dpr) || c.height !== Math.round(alto * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(alto * dpr); }
+      var x = c.getContext('2d');
+      x.setTransform(dpr, 0, 0, dpr, 0, 0);
+      x.clearRect(0, 0, w, alto);
+      return { x: x, w: w };
+    }
+    function abeja(x, cx, cy, ala, alfa) {
+      x.save();
+      x.globalAlpha = alfa;
+      x.translate(cx, cy);
+      x.fillStyle = 'rgba(255,255,255,.9)';
+      x.strokeStyle = 'rgba(43,26,9,.45)';
+      x.lineWidth = 1;
+      x.beginPath(); x.ellipse(-2, -7, 4.5, ala ? 7.5 : 4.5, ala ? -0.5 : -0.15, 0, Math.PI * 2); x.fill(); x.stroke();
+      x.beginPath(); x.ellipse(0, 0, 10, 6.5, 0, 0, Math.PI * 2); x.fillStyle = '#ffb81c'; x.fill();
+      x.save(); x.clip(); x.fillStyle = '#2b1a09'; x.fillRect(-4, -7, 2.6, 14); x.fillRect(1.4, -7, 2.6, 14); x.restore();
+      x.beginPath(); x.arc(10, -0.5, 4, 0, Math.PI * 2); x.fillStyle = '#2b1a09'; x.fill();
+      x.restore();
+    }
+    function carriles(quieta) {
+      var k = preparar(cv, ALTO_CV), x = k.x, w = k.w;
+      st.carriles.forEach(function (c, i) {
+        var y0 = i * 56, ancho = w - 44;
+        x.fillStyle = i ? '#fff8ea' : '#fff3d6';
+        x.fillRect(0, y0 + 2, w, 52);
+        x.fillStyle = '#6b5a45';
+        x.font = LETRA;
+        x.fillText(c.et, 8, y0 + 16);
+        function y(p) { return y0 + 35 + Math.sin(p * Math.PI * 4) * 7; }
+        if (quieta) {
+          // con «menos movimiento»: un punto por cada imagen en un segundo; más puntos, más fluido
+          var n = Math.max(2, Math.min(90, Math.round(c.fps))), paso = 1000 / CRUCE / n;
+          x.fillStyle = '#a85f00';
+          for (var j = 0; j < n; j++) { var p = 0.05 + j * paso; x.beginPath(); x.arc(22 + p * ancho, y(p), 2, 0, Math.PI * 2); x.fill(); }
+          abeja(x, 22 + (0.05 + (n - 1) * paso) * ancho, y(0.05 + (n - 1) * paso), 0, 1);
+        } else abeja(x, 22 + c.pos * ancho, y(c.pos), c.n % 2, 1);
+      });
+    }
+    function tiempos() {
+      var k = preparar(ft, ALTO_FT), x = k.x, w = k.w, max = 70, piso = ALTO_FT - 4, e = (ALTO_FT - 14) / max, n = 90, bw = (w - 52) / n;
+      x.font = LETRA;
+      [[16.7, '60 FPS'], [33.3, '30 FPS']].forEach(function (g) {
+        var y = piso - g[0] * e;
+        x.strokeStyle = '#ecd9b0'; x.lineWidth = 1;
+        x.beginPath(); x.moveTo(0, y); x.lineTo(w - 50, y); x.stroke();
+        x.fillStyle = '#6b5a45'; x.fillText(g[1], w - 46, y + 4);
+      });
+      st.hist.forEach(function (d, i) {
+        var hh = Math.max(2, Math.min(max, d) * e);
+        x.fillStyle = d > st.base * 1.8 ? '#b3261e' : '#0b8f6f';
+        x.fillRect((n - st.hist.length + i) * bw, piso - hh, Math.max(1, bw - 1), hh);
+      });
+    }
+    function foto() {
+      if (!st.on || !el.isConnected) return;
+      var azar = azarFijo(st.base);
+      st.hist = [];
+      for (var i = 0; i < 90; i++) st.hist.push(duracion(st.carriles[0], azar));
+      carriles(true);
+      tiempos();
+    }
+    function avanzar(c, t) {
+      if (!c.prox || t - c.prox > 400) c.prox = t;
+      var vueltas = 0;
+      while (t >= c.prox && vueltas++ < 400) {
+        c.pos = (c.prox % CRUCE) / CRUCE;
+        c.n++;
+        var d = duracion(c, Math.random);
+        if (c.hist) { st.hist.push(d); if (st.hist.length > 90) st.hist.shift(); }
+        c.prox += d;
+      }
+    }
+    function tick(t) {
+      if (!st.on || !el.isConnected) return;
+      if (st.ult && !st.hz) {
+        var d = t - st.ult;
+        if (d > 3 && d < 60) st.dts.push(d);
+        if (st.dts.length >= 60) {
+          var o = st.dts.slice().sort(function (a, b) { return a - b; });
+          st.hz = Math.round(1000 / o[30]);
+          txt.textContent = st.texto + notaPantalla();
+        }
+      }
+      st.ult = t;
+      st.carriles.forEach(function (c) { avanzar(c, t); });
+      carriles(false);
+      tiempos();
+    }
+    if (Bee.reduce) window.addEventListener('resize', foto);
+    else Bee.loop(el, tick);
+    return { el: el, poner: poner, apagar: function () { st.on = false; } };
+  })();
+
+  // ------------------------------------------------------------ 3. Tu PC por dentro: dibujo y 3D
+  // Medidas en centímetros, con la torre de pie: x va de atrás (0) al frente, y de abajo hacia arriba,
+  // z de la pared de la placa (0) hacia la tapa de vidrio. Los chasis horizontales se dibujan vistos desde arriba.
+  var COLOR_CALOR = ['#3b82f6', '#10b981', '#f97316', '#dc2626'];
+  var MEDIDAS_TIPO = { 'torre-completa': [24, 60, 58], 'media-torre': [22, 48, 46], 'media-torre-matx': [21, 42, 41], 'mini-torre': [19, 40, 38],
+    itx: [20, 34, 36], escritorio: [42, 16, 40], htpc: [43, 15, 38], delgada: [10, 36, 34], banco: [36, 30, 42], 'marco-abierto': [30, 50, 44] };  // ancho, alto, fondo
+  var PLACA_CM = { atx: [24.4, 30.5], eatx: [33, 30.5], 'xl-atx': [26.2, 34.5], matx: [24.4, 24.4], itx: [17, 17], 'itx-delgada': [17, 17], 'mini-dtx': [17, 20.3] };  // fondo, alto
+  var FUENTE_CM = { atx: [15, 8.6, 14], sfx: [12.5, 6.35, 10], 'sfx-l': [12.5, 6.35, 13], tfx: [8.5, 6.5, 17.5], 'flex-atx': [8.15, 4.05, 15], itx: [8.15, 4.05, 15] };  // ancho, alto, largo
+  var M2_CM = { 'm2-2230': 3, 'm2-2242': 4.2, 'm2-2260': 6, 'm2-2280': 8, 'm2-22110': 11 };
+  var COLORES = { negro: '#1d1d21', blanco: '#e9e9ee', gris: '#70757e', rojo: '#b3261e', azul: '#2f5bd3', verde: '#1f8a4c', dorado: '#c9a227',
+    'café': '#6b4a2b', naranja: '#e06a00', amarillo: '#e0b000', rosado: '#e77fb0', morado: '#7b4cc2', rgb: '#2b2b33' };
+  var ESCALA_AIRE = [[0, [0.231, 0.549, 1]], [0.35, [0.498, 0.784, 0.663]], [0.65, [1, 0.722, 0.11]], [1, [0.886, 0.255, 0.169]]];  // frío → caliente
+  var DONDE = { frente: 'al frente', atras: 'atrás', arriba: 'arriba', abajo: 'abajo' };
+
+  function colorAire(t) {
+    for (var i = 1; i < ESCALA_AIRE.length; i++) if (t <= ESCALA_AIRE[i][0]) {
+      var a = ESCALA_AIRE[i - 1], b = ESCALA_AIRE[i], f = Math.max(0, (t - a[0]) / (b[0] - a[0]));
+      return [0, 1, 2].map(function (k) { return a[1][k] + (b[1][k] - a[1][k]) * f; });
+    }
+    return ESCALA_AIRE[ESCALA_AIRE.length - 1][1].slice();
+  }
+  function hex(c) { return '#' + c.map(function (v) { return ('0' + Math.round(Math.max(0, Math.min(1, v)) * 255).toString(16)).slice(-2); }).join(''); }
+  function colorDe(p, def) { var c = p && p.colores && p.colores[0]; return COLORES[c] || def; }
+  function tono(color, f) {  // aclara (f > 0) u oscurece (f < 0)
+    var n = parseInt(color.slice(1), 16);
+    return hex([n >> 16, (n >> 8) & 255, n & 255].map(function (v) { return (f > 0 ? v + (255 - v) * f : v * (1 + f)) / 255; }));
+  }
+  function esClaro(color) { var n = parseInt(color.slice(1), 16); return (n >> 16) * 0.3 + ((n >> 8) & 255) * 0.59 + (n & 255) * 0.11 > 150; }
+  function suma(a, b) { return [a[0] + b[0], a[1] + b[1], a[2] + b[2]]; }
+  function por(a, k) { return [a[0] * k, a[1] * k, a[2] * k]; }
+  function mezcla(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
+  function dist(a, b) { var x = a[0] - b[0], y = a[1] - b[1], z = a[2] - b[2]; return Math.sqrt(x * x + y * y + z * z); }
+  function curva(ctrl, n) {
+    // curva suave por los puntos de control y luego n puntos repartidos parejo a lo largo
+    var fino = [], i, k;
+    for (i = 0; i < ctrl.length - 1; i++) {
+      var p0 = ctrl[Math.max(0, i - 1)], p1 = ctrl[i], p2 = ctrl[i + 1], p3 = ctrl[Math.min(ctrl.length - 1, i + 2)];
+      for (k = 0; k < 12; k++) {
+        var t = k / 12, t2 = t * t, t3 = t2 * t;
+        fino.push([0, 1, 2].map(function (c) {
+          return 0.5 * (2 * p1[c] + (p2[c] - p0[c]) * t + (2 * p0[c] - 5 * p1[c] + 4 * p2[c] - p3[c]) * t2 + (3 * p1[c] - p0[c] - 3 * p2[c] + p3[c]) * t3);
+        }));
+      }
+    }
+    fino.push(ctrl[ctrl.length - 1]);
+    var acum = [0];
+    for (i = 1; i < fino.length; i++) acum.push(acum[i - 1] + dist(fino[i], fino[i - 1]));
+    var total = acum[acum.length - 1] || 1, out = [], s = 0;
+    for (k = 0; k < n; k++) {
+      var meta = total * k / (n - 1);
+      while (s < acum.length - 2 && acum[s + 1] < meta) s++;
+      out.push(mezcla(fino[s], fino[s + 1], Math.max(0, Math.min(1, (meta - acum[s]) / ((acum[s + 1] - acum[s]) || 1)))));
+    }
+    return out;
+  }
+
+  // qué tanto trabaja cada pieza con el juego o programa elegido (para el brillo y el calor del aire)
+  function cargasVista() {
+    var eq = equipo(), r = null, falta = {}, nombre = '';
+    if (S.pestana === 'j') {
+      r = R.j[S.selJ] && R.j[S.selJ].r;
+      if (r) {
+        r.penalizaciones.forEach(function (p) { if (p.factor < 1 || p.causa === 'hdd') falta[p.causa] = true; });
+        nombre = r.nombre + ' en calidad ' + CAL[r.calidad].toLowerCase();
+      }
+    } else {
+      r = R.p[S.selP] && R.p[S.selP].r;
+      if (r) {
+        r.componentes.forEach(function (c) { if (c.id === 'ram' && c.ratio < 1) falta.ram = true; });
+        nombre = r.nombre + ' (proyecto ' + TAM[r.tamano].toLowerCase() + ')';
+      }
+    }
+    var u = r ? r.uso : { procesador: 50, grafica: 50, ram: 40 };
+    var integrada = !gpuDedicada(), uc = u.procesador / 100, ug = u.grafica / 100;
+    var calor = (r && r.calor) || M.calor(eq, { cpu: Math.max(0.2, uc) * 0.75, gpu: integrada ? 0 : Math.max(0.2, ug) });
+    var nc = calor ? calor.nivelesNum : { procesador: null, grafica: null, chasis: 0 };
+    return {
+      nombre: nombre, calor: calor,
+      procesador: { color: COLOR_CALOR[nc.procesador != null ? nc.procesador : 1], fuerza: 0.2 + 0.7 * Math.max(uc, integrada ? ug : 0) },
+      grafica: integrada ? null : { color: COLOR_CALOR[nc.grafica != null ? nc.grafica : 1], fuerza: 0.2 + 0.7 * ug },
+      ram: { color: falta.ram ? '#dc2626' : '#ffb81c', fuerza: 0.1 + 0.5 * (u.ram || 0) / 100 },
+      disco: falta.hdd ? { color: '#dc2626', fuerza: 0.45 } : null,
+      giro: 0.25 + 0.75 * Math.max(uc, ug),
+      wCpu: calor ? calor.vatios.procesador : 60, wGpu: calor ? calor.vatios.grafica : 0, nivelCaja: nc.chasis || 0
+    };
+  }
+
+  // dónde va cada pieza y por dónde pasa el aire
+  function disposicion(C) {
+    var ch = pieza('chasis'), pl = pieza('placa'), fu = pieza('fuente'), di = pieza('disipador'), rm = pieza('ram'), dc = pieza('disco'), tj = pieza('tarjeta');
+    var c = cpu(), g = gpuDedicada(), k;
+    var tipo = ch ? ch.tipo : (pl && (pl.formato === 'eatx' || pl.formato === 'xl-atx') ? 'torre-completa' : 'media-torre');
+    if (!MEDIDAS_TIPO[tipo]) tipo = 'media-torre';
+    var horizontal = tipo === 'escritorio' || tipo === 'htpc' || tipo === 'banco';
+    var abierto = tipo === 'banco' || tipo === 'marco-abierto';
+    var med = MEDIDAS_TIPO[tipo], ancho = med[0], alto = med[1], fondo = med[2];
+    if (ch && ch.medidasMm && ch.medidasMm.length === 3 && ch.medidasMm.every(function (v) { return v > 50 && v < 1200; })) {
+      var s = ch.medidasMm.map(function (v) { return v / 10; }).sort(function (a, b) { return a - b; });
+      if (horizontal) { alto = s[0]; fondo = s[1]; ancho = s[2]; } else { ancho = s[0]; fondo = s[1]; alto = s[2]; }
+    }
+    var P = fondo, A = horizontal ? ancho : alto, W = horizontal ? alto : ancho;
+    var colCaja = colorDe(ch, '#26262c');
+    var L = { P: P, A: A, W: W, horizontal: horizontal, abierto: abierto, tipo: tipo, prim: [], vents: [], rutas: [], quietas: [],
+      caja: { color: colCaja, bandeja: tono(colCaja, esClaro(colCaja) ? -0.06 : 0.1), vidrio: !ch || ch.panel === 'vidrio' || ch.panel === 'acrilico',
+        malla: !!(ch && ch.panel === 'malla'), generico: !ch },
+      res: { entra: [], sale: [], noCaben: {}, supuesto: false, sinDisipador: false } };
+    var prim = L.prim;
+    function caja(parte, x, y, z, w, h, d, color, o) {
+      var b = { t: 'caja', parte: parte, x: x, y: y, z: z, w: w, h: h, d: d, color: color };
+      if (o) for (var q in o) b[q] = o[q];
+      prim.push(b);
+      return b;
+    }
+    function vent(o) { L.vents.push(o); return o; }
+
+    // placa base y fuente de poder
+    var formato = pl ? pl.formato : null;
+    if (!formato) {
+      var acepta = ch && ch.placas && ch.placas.length ? ch.placas : null;
+      formato = acepta ? (['atx', 'matx', 'itx'].filter(function (f) { return acepta.indexOf(f) >= 0; })[0] || acepta[0]) :
+        (tipo === 'delgada' || tipo === 'mini-torre' || tipo === 'media-torre-matx' ? 'matx' : tipo === 'itx' || tipo === 'htpc' ? 'itx' : 'atx');
+    }
+    var pc = PLACA_CM[formato] || PLACA_CM.atx;
+    var esItx = formato === 'itx' || formato === 'itx-delgada' || formato === 'mini-dtx';
+    var ff = fu ? fu.formato : (tipo === 'delgada' ? 'tfx' : tipo === 'itx' || tipo === 'htpc' ? 'sfx' : 'atx');
+    var fd = FUENTE_CM[ff] || FUENTE_CM.atx;
+    var fLargo = fu && fu.largoMm ? fu.largoMm / 10 : fd[2];
+    var bp = Math.min(pc[0], P - 3), ba = Math.min(pc[1], A - 2.5);
+    var xb = 1.5, zt = 1.2, zb = 1.45, yTop = A - 1.8, F;
+    if (horizontal) {
+      F = { x: Math.max(0.6, P - 1 - fLargo), y: 0.6, z: 0.6, w: Math.min(fLargo, P - 1.2), h: Math.min(fd[0], A - 1.2), d: Math.min(fd[1], W - 1.2) };
+    } else {
+      var fw = Math.min(fd[0], W - 1), fArriba = !abierto && A - 1.8 - ba < fd[1] + 1.2;
+      F = { x: 0.6, y: fArriba ? A - 0.6 - fd[1] : 0.6, z: Math.max(0.5, (W - fw) / 2), w: Math.min(fLargo, P - 2), h: fd[1], d: fw, arriba: fArriba };
+      if (fArriba) yTop = A - fd[1] - 1.8;
+    }
+    var fuenteAbajo = !horizontal && !F.arriba;
+    var y0 = Math.max(0.6, yTop - ba);
+    var hayAbajo = S.ventiladores.some(function (v) { return v.id && v.posicion === 'abajo'; });
+    var ySh = F.y + F.h + 1.2;
+    var cubierta = fuenteAbajo && !abierto && !hayAbajo && A >= 38 && y0 >= ySh + 0.4;
+    if (cubierta) caja('chasis', 0, ySh, 0, P - 3.2, 0.4, W, tono(colCaja, esClaro(colCaja) ? -0.1 : 0.16));
+
+    caja('placa', xb, y0, zt, bp, yTop - y0, zb - zt, colorDe(pl, '#1f2622'));
+    var hIo = Math.min(15.5, (yTop - y0) * 0.6);
+    caja('placa', xb, yTop - hIo, zb, 2.4, hIo, 3.4, '#3a3f46', { metal: 0.5 });
+    var cpuX = xb + (esItx ? bp * 0.45 : Math.min(bp * 0.47, 12)), cpuY = yTop - (esItx ? 6.2 : 8.2);
+    caja('placa', cpuX - 4.6, cpuY + 3.6, zb, 8.2, 1.8, 2.2, '#4a4f58', { metal: 0.5 });
+    caja('placa', xb + 2.8, cpuY - 4, zb, 1.6, 7.4, 2.2, '#4a4f58', { metal: 0.5 });
+    var slotY = esItx ? y0 + 2.4 : formato === 'matx' ? yTop - 12.4 : yTop - 16.6;
+    var nSlots = esItx ? 1 : formato === 'matx' ? 4 : 7;
+    for (k = 0; k < nSlots; k++) {
+      var ys = slotY - k * 2.03;
+      if (ys < y0 + 0.8) break;
+      caja('placa', xb + 4.4, ys - 0.35, zb, k % 2 ? 4 : 8.9, 0.7, 1.1, '#3d4249');
+    }
+    if (!esItx) caja('placa', xb + bp - 6.5, y0 + 2.5, zb, 4.6, 4.6, 1, '#4a4f58', { metal: 0.5 });
+    caja('placa', xb + bp - 1.6, cpuY - 7.5, zb, 1, 5.2, 1.4, '#2a2a2e');
+
+    // RAM
+    var nRan = pl && pl.ranurasRam ? Math.min(8, pl.ranurasRam) : (esItx ? 2 : 4);
+    var nMod = Math.max(1, Math.min(nRan, rm ? rm.modulos : S.modulos));
+    var altoRam = Math.min(rm && rm.altoMm ? rm.altoMm / 10 : (rm && rm.rgb ? 4.4 : 3.3), W - zb - 1.6);
+    var xr = Math.min(cpuX + 6, xb + bp - 2.2 - nRan), yr = cpuY - 6.6, xs = [];
+    for (k = 0; k < nRan; k++) xs.push(xr + k * 0.95 + (k >= nRan / 2 ? 0.5 : 0));
+    xs.forEach(function (x) { caja('placa', x, yr, zb, 0.6, 13.3, 0.8, '#3d4249'); });
+    var usar = nMod >= nRan ? xs.map(function (x, i) { return i; }) : nMod === 1 ? [Math.min(1, nRan - 1)] : nMod === 2 ? (nRan >= 4 ? [1, 3] : [0, 1]) : nMod === 3 ? [0, 1, 3] : [0, 1, 2, 3].slice(0, nMod);
+    var colRam = colorDe(rm, '#2b2d33');
+    usar.forEach(function (i) {
+      if (xs[i] == null) return;
+      caja('ram', xs[i] - 0.05, yr - 0.05, zb + 0.6, 0.7, 13.4, altoRam, colRam, { brillo: 'ram' });
+      if (rm && rm.rgb) caja('ram', xs[i] - 0.05, yr - 0.05, zb + 0.6 + altoRam, 0.7, 13.4, 0.45, '#fff1cf', { brillo: 'ram', rugoso: 0.3 });
+    });
+
+    // procesador y disipador
+    caja('procesador', cpuX - 2, cpuY - 2, zb, 4, 4, 0.5, '#b9bec6', { brillo: 'procesador', metal: 0.6 });
+    var tipoDis = di ? di.tipo : (c && c.disipadorIncluido ? 'caja' : 'ninguno');
+    var lim = W - zb - 0.8, centroCpu = [cpuX, cpuY, zb + 2], colDis = colorDe(di, '#c9ccd2');
+    if (tipoDis === 'torre' || tipoDis === 'pasivo') {
+      var hz = Math.max(4, Math.min(lim, di && di.altoMm ? di.altoMm / 10 : 15.5));
+      var nv = tipoDis === 'pasivo' ? 0 : (di && di.ventiladores) || 1;
+      var tv = Math.max(4, Math.min(hz - 2.6, di && di.tamVentiladorMm ? di.tamVentiladorMm / 10 : 12));
+      var fx = tipoDis === 'pasivo' ? 10 : nv >= 2 ? 6 : 5.2, fy = tipoDis === 'pasivo' ? 13 : Math.max(10, tv + 0.6);
+      caja('disipador', cpuX - 2.6, cpuY - 2.6, zb + 0.5, 5.2, 5.2, 1.2, '#c9ccd2', { metal: 0.7, rugoso: 0.35 });
+      for (k = 0; k < 4; k++) prim.push({ t: 'cil', parte: 'disipador', x: cpuX - 1.8 + k * 1.2, y: cpuY, z: zb + 1.7 + (hz - 2.2) / 2, r: 0.32, largo: hz - 2.2, eje: 'z', color: '#c58a4b', metal: 0.8, rugoso: 0.3 });
+      prim.push({ t: 'aletas', parte: 'disipador', brillo: 'procesador', x: cpuX - fx / 2, y: cpuY - fy / 2, z: zb + 2.6, w: fx, h: fy, d: hz - 2.6, eje: 'z', n: Math.max(6, Math.round((hz - 2.6) / 0.5)), color: colDis });
+      var zc = zb + 2.6 + (hz - 2.6) / 2;
+      centroCpu = [cpuX, cpuY, zc];
+      if (nv >= 1) vent({ parte: 'disipador', x: cpuX + fx / 2 + 1.25, y: cpuY, z: zc, diam: tv, eje: 'x', flujo: [-1, 0, 0] });
+      if (nv >= 2) vent({ parte: 'disipador', x: cpuX - fx / 2 - 1.25, y: cpuY, z: zc, diam: tv, eje: 'x', flujo: [-1, 0, 0] });
+    } else if (tipoDis === 'perfil-bajo') {
+      var hb = Math.max(1, Math.min(lim, di && di.altoMm ? di.altoMm / 10 : 4.7) - 2.2);
+      caja('disipador', cpuX - 4.75, cpuY - 4.75, zb + 0.5, 9.5, 9.5, hb, colDis, { brillo: 'procesador', metal: 0.6 });
+      centroCpu = [cpuX, cpuY, zb + 0.5 + hb / 2];
+      vent({ parte: 'disipador', x: cpuX, y: cpuY, z: zb + 0.5 + hb + 0.9, diam: Math.min(9.2, di && di.tamVentiladorMm ? di.tamVentiladorMm / 10 : 9.2), eje: 'z', flujo: [0, 0, -1], esp: 1.6 });
+    } else if (tipoDis === 'caja') {
+      prim.push({ t: 'cil', parte: 'disipador', brillo: 'procesador', x: cpuX, y: cpuY, z: zb + 2.1, r: 4.8, largo: 3.2, eje: 'z', color: '#9aa0a8', metal: 0.6 });
+      centroCpu = [cpuX, cpuY, zb + 2.1];
+      vent({ parte: 'disipador', x: cpuX, y: cpuY, z: zb + 4.5, diam: 8.6, eje: 'z', flujo: [0, 0, -1], esp: 1.6, color: '#1b1b1f' });
+    } else if (tipoDis === 'liquida') {
+      caja('disipador', cpuX - 3, cpuY - 3, zb + 0.5, 6, 6, 3.2, colorDe(di, '#202024'), { brillo: 'procesador' });
+      prim.push({ t: 'cil', parte: 'disipador', x: cpuX, y: cpuY, z: zb + 3.9, r: 2.4, largo: 0.4, eje: 'z', color: '#3a3a44', metal: 0.5 });
+    } else L.res.sinDisipador = true;
+
+    // tarjeta gráfica: cuelga de la ranura con los ventiladores hacia abajo
+    var G = null;
+    if (g) {
+      var tdp = (tj && tj.tdpW) || g.tdpW || 150;
+      var gl = tj && tj.largoMm ? tj.largoMm / 10 : (tdp <= 75 ? 17 : tdp <= 130 ? 21 : tdp <= 250 ? 27 : 31);
+      var gr = tj && tj.ranuras ? tj.ranuras : (tdp <= 75 ? 1.5 : tdp <= 130 ? 2 : tdp <= 250 ? 2.5 : 3.2);
+      var ga = Math.max(3, Math.min(tj && /low profile/i.test(tj.modelo) ? 6.9 : tdp > 250 ? 13.5 : tdp > 150 ? 12.5 : 11.5, W - zb - 0.6));
+      var vt = tj ? tj.ventiladores : null;
+      if (vt == null) vt = gl < 19 ? 1 : gl < 25 ? 2 : 3;
+      var largo = Math.min(gl, P - 1.2), grosor = gr * 2.03, gy1 = slotY + 0.5, gy0 = gy1 - grosor;
+      G = { x: 0.4, y: gy0, z: zb, w: largo, h: grosor, d: ga };
+      caja('grafica', 0.4, gy0, zb, largo, grosor - 0.25, ga, colorDe(tj, '#2a2c33'), { brillo: 'grafica' });
+      caja('grafica', 0.4, gy1 - 0.25, zb, largo, 0.25, ga, '#3b3e46', { metal: 0.5 });
+      caja('grafica', -0.3, gy0 - 0.4, zb - 0.2, 0.3, grosor + 0.9, Math.min(ga + 0.4, W - zb), '#a0a6ae', { metal: 0.7 });
+      var nVg = typeof vt === 'number' ? vt : (vt === 'turbina' || vt === 'hibrida' ? 1 : 0);
+      if (nVg) {
+        var dvg = vt === 'turbina' ? Math.min(6.5, ga - 1) : Math.max(3, Math.min(9.6, (largo - 1.5) / nVg - 0.4, ga - 1));
+        for (k = 0; k < nVg; k++) {
+          var xv = vt === 'turbina' ? largo - dvg / 2 - 0.6 : 0.4 + 0.75 + (largo - 1.5) * (k + 0.5) / nVg;
+          vent({ parte: 'grafica', x: xv, y: gy0 - 0.15, z: zb + ga / 2, diam: dvg, eje: 'y', flujo: [0, 1, 0], esp: 1.1 });
+        }
+      }
+    }
+
+    // disco
+    var tipoAlm = dc ? dc.tipo : S.almacenamiento;
+    var fmtDisco = dc ? dc.formato : (tipoAlm === 'hdd' ? '3.5' : tipoAlm === 'ssd-sata' ? '2.5' : 'm2-2280');
+    var oDisco = { brillo: 'disco', metal: 0.4 };
+    if (M2_CM[fmtDisco]) caja('disco', cpuX - 3.5, esItx ? Math.max(y0 + 0.6, cpuY - 8) : slotY + 2.2, zb, M2_CM[fmtDisco], 2.2, 0.35, '#26323d', oDisco);
+    else if (fmtDisco === '2.5') {
+      if (cubierta) caja('disco', P - 15, ySh + 0.4, W - 8, 10, 0.7, 7, '#5b6470', oDisco);
+      else if (horizontal) caja('disco', Math.max(0.6, F.x - 11), 0.6, 0.6, 10, 7, 0.7, '#5b6470', oDisco);
+      else caja('disco', P - 14.5, F.arriba ? 0.6 : F.y + F.h + 0.6, Math.max(0.5, W / 2 - 3.5), 10, 0.7, Math.min(7, W - 1), '#5b6470', oDisco);
+    } else {
+      if (horizontal) caja('disco', Math.max(0.6, F.x - 15.5), 0.6, 0.6, 14.7, Math.min(10.2, A - 1.2), Math.min(2.6, W - 1.2), '#8a9099', oDisco);
+      else caja('disco', Math.max(F.x + F.w + 0.5, P - 3.4 - 14.7), 0.6, Math.max(0.5, W / 2 - 5.1), 14.7, 2.6, Math.min(10.2, W - 1), '#8a9099', oDisco);
+    }
+    caja('fuente', F.x, F.y, F.z, F.w, F.h, F.d, colorDe(fu, '#2a2a30'), { metal: 0.3 });
+
+    // ventiladores del chasis: los elegidos, el radiador y los espacios libres
+    var mont = abierto ? null : M.ayudas.montajes(ch);  // ventiladores que caben, según el tipo de chasis
+    var porPos = { frente: [], atras: [], arriba: [], abajo: [] };
+    S.ventiladores.forEach(function (v, i) {
+      if (!v.id || !porPos[v.posicion]) return;
+      var p = M.pieza('ventiladores', v.id);
+      if (!p) return;
+      for (var q = 0; q < v.cantidad * (p.cantidad || 1); q++) porPos[v.posicion].push({ grupo: i, tam: (p.tamMm || 120) / 10, cfm: p.caudalCfm || 45, color: colorDe(p, '#232328') });
+    });
+    L.res.supuesto = !abierto && !S.ventiladores.some(function (v) { return v.id; });
+    if (L.res.supuesto) porPos.atras.push({ supuesto: true, tam: 12, cfm: 45 });
+    var rad = null;
+    if (tipoDis === 'liquida' && di) {
+      var rmm = di.radiadorMm || 240, rn = di.ventiladores || Math.max(1, Math.round(rmm / 120));
+      var rt = di.tamVentiladorMm ? di.tamVentiladorMm / 10 : (rmm % 140 === 0 ? 14 : 12);
+      var donde = M.ayudas.lugarRadiador(ch, di);  // el mismo lugar que usa el cálculo del calor
+      rad = { pos: donde, mm: rmm, n: rn };
+      var rv = [];
+      for (k = 0; k < rn; k++) rv.push({ radiador: true, tam: rt, cfm: 45 });
+      porPos[donde] = rv.concat(porPos[donde]);
+    }
+    function lugares(pos, d, cap) {
+      var out = [], zLado = Math.min(W - d / 2 - 0.3, Math.max(d / 2 + 0.3, W / 2 + (W > 16 ? 1.5 : 0)));
+      for (var i = 0; i < cap; i++) {
+        if (pos === 'frente') out.push({ x: P - 1.4, y: A / 2 + (cap - 1) * d / 2 - i * d, z: W / 2, eje: 'x', flujo: [-1, 0, 0] });
+        else if (pos === 'atras') out.push({ x: 1.4, y: Math.min(A - 1.2 - d / 2, cpuY + 0.5) - i * d, z: zLado, eje: 'x', flujo: [-1, 0, 0] });
+        else if (pos === 'arriba') out.push({ x: 3.5 + d * (i + 0.5), y: A - 1.4, z: zLado, eje: 'y', flujo: [0, 1, 0] });
+        else out.push({ x: F.x + F.w + 1.5 + d * (i + 0.5), y: 1.4, z: W / 2, eje: 'y', flujo: [0, 1, 0] });
+      }
+      return out;
+    }
+    function caben(pos, d) {
+      if (pos === 'frente') return Math.floor((A - 2) / d);
+      if (pos === 'arriba') return Math.floor((P - 5) / d);
+      if (pos === 'atras') return Math.max(1, Math.floor((Math.min(A - 1.2, cpuY + 0.5 + d / 2) - (fuenteAbajo ? F.y + F.h : 0)) / d));
+      return Math.max(0, Math.floor((P - F.x - F.w - 3) / d));
+    }
+    ['frente', 'atras', 'arriba', 'abajo'].forEach(function (pos) {
+      var lista = porPos[pos];
+      var d = Math.max(4, Math.min(lista.length ? lista[0].tam : 12, W - 0.6));
+      var base = mont ? (mont[pos] || 0) : 0;
+      var cap = base ? Math.max(1, Math.floor(base * 12 / d + 0.01)) : lista.length;
+      if (abierto) cap = rad && rad.pos === pos ? rad.n : 0;
+      cap = Math.min(cap, caben(pos, d));
+      var sitios = lugares(pos, d, cap), usados = 0;
+      lista.forEach(function (f, i) {
+        var sitio = sitios[i], adentro = false, j = i - cap;
+        if (!sitio && rad && rad.pos === pos && j < rad.n && sitios[j]) { sitio = sitios[j]; adentro = true; }  // del otro lado del radiador
+        if (!sitio) { L.res.noCaben[pos] = true; return; }
+        var p = { x: sitio.x, y: sitio.y, z: sitio.z };
+        if (adentro) { if (pos === 'frente') p.x -= 5.8; else if (pos === 'atras') p.x += 5.8; else if (pos === 'arriba') p.y -= 5.8; else p.y += 5.8; }
+        vent({ parte: f.radiador ? 'disipador' : 'ventilador', x: p.x, y: p.y, z: p.z, diam: d, eje: sitio.eje,
+          flujo: sitio.flujo, caja: true, entra: pos === 'frente' || pos === 'abajo',
+          cfm: f.cfm, supuesto: !!f.supuesto, color: f.color,
+          extra: { grupo: f.grupo != null ? f.grupo : null, posicion: pos, supuesto: !!f.supuesto, radiador: !!f.radiador } });
+        if (!adentro) usados++;
+      });
+      if (!abierto) for (var h = usados; h < sitios.length; h++) {
+        vent({ parte: 'ventilador', hueco: true, x: sitios[h].x, y: sitios[h].y, z: sitios[h].z, diam: d, eje: sitios[h].eje, extra: { hueco: true, posicion: pos } });
+      }
+      if (rad && rad.pos === pos && sitios.length) {
+        var nR = Math.min(rad.n, sitios.length), s0 = sitios[0], s1 = sitios[nR - 1], grueso = 2.7, anchoR = Math.min(12, W - 1), R2;
+        if (pos === 'frente') R2 = { x: P - 2.8 - grueso, y: Math.min(s0.y, s1.y) - d / 2, w: grueso, h: Math.abs(s0.y - s1.y) + d };
+        else if (pos === 'atras') R2 = { x: 2.8, y: Math.min(s0.y, s1.y) - d / 2, w: grueso, h: Math.abs(s0.y - s1.y) + d };
+        else R2 = { x: Math.min(s0.x, s1.x) - d / 2, y: A - 2.8 - grueso, w: Math.abs(s0.x - s1.x) + d, h: grueso };
+        R2.z = Math.max(0.3, s0.z - anchoR / 2);
+        R2.d = anchoR;
+        prim.push({ t: 'aletas', parte: 'disipador', x: R2.x, y: R2.y, z: R2.z, w: R2.w, h: R2.h, d: R2.d, eje: pos === 'arriba' ? 'x' : 'y', n: Math.round((pos === 'arriba' ? R2.w : R2.h) / 0.9), color: '#1e1e22' });
+        var bomba = [cpuX, cpuY, zb + 3.9];
+        var fin = pos === 'arriba' ? [R2.x + 2, R2.y, R2.z + R2.d / 2] : [pos === 'frente' ? R2.x : R2.x + R2.w, R2.y + R2.h - 2, R2.z + R2.d / 2];
+        [-1, 1].forEach(function (sg) {
+          var a = suma(bomba, [sg * 1.4, 0, 0]), b = suma(fin, pos === 'arriba' ? [sg * 1.4, 0, 0] : [0, sg * 1.4, 0]);
+          var m = mezcla(a, b, 0.5);
+          m[2] = Math.min(W - 1, Math.max(a[2], b[2]) + 2.5);
+          prim.push({ t: 'tubo', parte: 'disipador', pts: [a, m, b], r: 0.55, color: '#18181b' });
+        });
+      }
+    });
+
+    // el aire: de los que meten aire a los que lo sacan, pasando cerca de lo que calienta
+    var calientes = [{ id: 'procesador', p: centroCpu, w: C.wCpu || 60 }];
+    if (G) calientes.push({ id: 'grafica', p: [G.x + G.w / 2, G.y + G.h / 2, G.z + G.d / 2], w: C.wGpu || 0 });
+    function cerca(pt) {
+      var mejor = null, md = 1e9;
+      calientes.forEach(function (h) { var d = dist(pt, h.p); if (h.w > 0 && d < md) { md = d; mejor = h; } });
+      return mejor;
+    }
+    var ent = [], sal = [];
+    L.vents.forEach(function (v) {
+      if (!v.caja) return;
+      (v.entra ? ent : sal).push({ p: [v.x, v.y, v.z], dir: v.flujo, cfm: v.cfm, r: v.diam / 2 });
+      (v.entra ? L.res.entra : L.res.sale).push(v);
+    });
+    if (!abierto) {
+      var tE = ent.reduce(function (s2, e) { return s2 + e.cfm; }, 0), tS = sal.reduce(function (s2, e) { return s2 + e.cfm; }, 0);
+      if (!ent.length) [0.32, 0.66].forEach(function (f) { ent.push({ p: [P + 0.5, A * f, W / 2], dir: [-1, 0, 0], cfm: tS * (L.caja.malla ? 0.35 : 0.25), r: 3 }); });
+      if (!sal.length) {
+        sal.push({ p: [-0.5, Math.min(A - 4, cpuY), W / 2], dir: [-1, 0, 0], cfm: tE * 0.3, r: 3 });
+        sal.push({ p: [P * 0.35, A + 0.5, W / 2], dir: [0, 1, 0], cfm: tE * 0.3, r: 3 });
+      }
+      var tS2 = sal.reduce(function (s2, e) { return s2 + e.cfm; }, 0) || 1;
+      ent.forEach(function (e) {
+        sal.forEach(function (o) {
+          var w = e.cfm * o.cfm / tS2;
+          if (w < 0.5) return;
+          var a = suma(e.p, por(e.dir, -3)), b = suma(e.p, por(e.dir, 5));
+          var y1 = suma(o.p, por(o.dir, -5)), y2 = suma(o.p, por(o.dir, 4));
+          var m = mezcla(b, y1, 0.5), h = cerca(m);
+          if (h && dist(m, h.p) < 24) m = mezcla(m, h.p, 0.6);
+          L.rutas.push({ pts: curva([a, b, m, y1, y2], 36), peso: w, ancho: Math.max(2, e.r * 0.6), vel: Math.max(9, Math.min(40, 8 + w * 0.45)) });
+        });
+      });
+      if (fuenteAbajo) {  // la fuente toma aire por abajo y lo saca por atrás, aparte del resto
+        var fz = F.z + F.d / 2;
+        L.rutas.push({ fuente: true, pts: curva([[F.x + F.w * 0.6, -4, fz], [F.x + F.w * 0.5, F.y + F.h * 0.4, fz], [F.x + 2, F.y + F.h / 2, fz], [-4, F.y + F.h / 2, fz]], 20), peso: 6, ancho: 2, vel: 12 });
+      }
+    } else {
+      var sube = horizontal ? [0, 0, 1] : [0, 1, 0];
+      calientes.forEach(function (h) {
+        if (!(h.w > 0)) return;
+        [-1, 0, 1].forEach(function (k2) {
+          var lado = [k2 * 4, 0, 0];
+          L.rutas.push({ pts: curva([suma(suma(h.p, lado), por(sube, -7)), suma(h.p, lado), suma(suma(h.p, por(lado, 1.6)), por(sube, 26))], 28), peso: 4 + h.w / 8, ancho: 2.6, vel: 8 });
+        });
+      });
+    }
+    // color del aire: se calienta al pasar cerca del procesador y de la tarjeta
+    var sig = 2 * 6.5 * 6.5, maxAcc = 0;
+    L.rutas.forEach(function (r) {
+      var acc = 0;
+      r.acc = [0];
+      for (var i = 1; i < r.pts.length; i++) {
+        var ds = dist(r.pts[i], r.pts[i - 1]);
+        if (r.fuente) acc += ds;
+        else calientes.forEach(function (h) { var d2 = dist(r.pts[i], h.p); acc += h.w * Math.exp(-d2 * d2 / sig) * ds; });
+        r.acc.push(acc);
+      }
+      if (!r.fuente) maxAcc = Math.max(maxAcc, acc);
+    });
+    var techo = abierto ? 0.55 : [0.35, 0.6, 0.82, 1][C.nivelCaja || 0];
+    L.rutas.forEach(function (r) {
+      var fin = r.acc[r.acc.length - 1] || 1;
+      r.cols = r.acc.map(function (a) { return colorAire(r.fuente ? 0.3 * a / fin : maxAcc ? Math.min(1, a / maxAcc * techo) : 0); });
+      delete r.acc;
+    });
+    // zonas con poco aire: partes del chasis por donde casi no pasa ninguna corriente
+    if (!abierto) {
+      var yb = cubierta ? ySh + 0.4 : 0, cw = P / 3, rh = (A - yb) / 3, cubre = [0, 0, 0, 0, 0, 0, 0, 0, 0], total = 0;
+      L.rutas.forEach(function (r) {
+        if (r.fuente) return;
+        total += r.peso;
+        var vis = {};
+        r.pts.forEach(function (p) {
+          for (var dx = -1; dx <= 1; dx++) for (var dy = -1; dy <= 1; dy++) {
+            var x = p[0] + dx * 3.5, y = p[1] + dy * 3.5;
+            if (x < 0 || x >= P || y < yb || y >= A) continue;
+            vis[Math.floor((y - yb) / rh) * 3 + Math.floor(x / cw)] = 1;
+          }
+        });
+        for (var key in vis) cubre[key] += r.peso;
+      });
+      var filas = horizontal ? ['a un lado', 'en el medio', 'al otro lado'] : ['abajo', 'a media altura', 'arriba'], cols = ['atrás', 'en el centro', 'al frente'];
+      for (var fi = 0; fi < 3; fi++) for (var ci = 0; ci < 3; ci++) {
+        if (cubre[fi * 3 + ci] >= total * 0.08) continue;
+        var q = { x: ci * cw + 1, y: yb + fi * rh + 1, z: zb + 0.5, w: cw - 2, h: rh - 2, d: Math.max(1, W - zb - 1) };
+        var sx = Math.max(0, Math.min(q.x + q.w, F.x + F.w) - Math.max(q.x, F.x)), sy = Math.max(0, Math.min(q.y + q.h, F.y + F.h) - Math.max(q.y, F.y));
+        if (!cubierta && sx * sy > 0.4 * q.w * q.h) continue;  // ahí está la fuente
+        q.nombre = fi === 1 && ci === 1 ? 'en el centro' : filas[fi] + ' ' + cols[ci];
+        q.gpu = !!G && G.x + G.w / 2 >= q.x && G.x + G.w / 2 <= q.x + q.w && G.y + G.h / 2 >= q.y && G.y + G.h / 2 <= q.y + q.h;
+        q.cpu = cpuX >= q.x && cpuX <= q.x + q.w && cpuY >= q.y && cpuY <= q.y + q.h;
+        L.quietas.push(q);
+      }
+    }
+    L.firma = JSON.stringify([P, A, W, horizontal, abierto, L.caja, prim, L.vents.map(function (v) { return [v.x, v.y, v.z, v.diam, v.eje, !!v.hueco, !!v.supuesto, v.color || '', v.parte]; })]);
+    return L;
+  }
+
+  // nombre de cada pieza para el dibujo, el 3D y los botones
+  function nombreVista(parte, extra) {
+    var p;
+    if (parte === 'chasis') { p = pieza('chasis'); return 'Chasis: ' + (p ? nombreParte(p) : 'una media torre típica (no elegiste uno)'); }
+    if (parte === 'placa') { p = pieza('placa'); return 'Placa base: ' + (p ? nombreParte(p) : 'sin elegir'); }
+    if (parte === 'procesador') { p = cpu(); return 'Procesador: ' + (p ? p.nombre : 'sin elegir'); }
+    if (parte === 'disipador') {
+      p = pieza('disipador');
+      return 'Disipador: ' + (p ? nombreParte(p) : cpu() && cpu().disipadorIncluido ? 'el que trae el procesador' : 'falta, este procesador no trae uno');
+    }
+    if (parte === 'ram') return 'RAM: ' + textoRam();
+    if (parte === 'grafica') return 'Tarjeta gráfica: ' + textoGraficos();
+    if (parte === 'disco') return 'Disco: ' + textoDisco();
+    if (parte === 'fuente') { p = pieza('fuente'); return 'Fuente de poder: ' + (p ? nombreParte(p) + ' (' + p.vatios + ' W)' : 'sin elegir'); }
+    if (parte === 'ventiladores') {
+      var n = S.ventiladores.filter(function (v) { return v.id; }).length;
+      return 'Ventiladores del chasis: ' + (n ? n + (n > 1 ? ' grupos elegidos' : ' grupo elegido') : 'ninguno elegido');
+    }
+    if (parte === 'ventilador') {
+      if (extra && extra.hueco) return 'Espacio libre ' + DONDE[extra.posicion] + ': toca para agregar ventiladores';
+      if (extra && extra.supuesto) return 'Ventilador supuesto atrás (no elegiste ventiladores): toca para elegir uno';
+      var v = extra && extra.grupo != null ? S.ventiladores[extra.grupo] : null;
+      p = v && v.id ? M.pieza('ventiladores', v.id) : null;
+      return 'Ventilador ' + DONDE[(extra && extra.posicion) || 'frente'] + (p ? ': ' + nombreParte(p) : '');
+    }
+    return parte;
+  }
+
+  // el dibujo (SVG), visto por la tapa lateral
+  function n2(v) { return +v.toFixed(2); }
+  function flecha(px, py, dx, dy, color, tam) {
+    var l = Math.sqrt(dx * dx + dy * dy) || 1;
+    dx /= l; dy /= l;
+    var bx = px - dx * tam, by = py - dy * tam, nx = -dy * tam * 0.6, ny = dx * tam * 0.6;
+    return '<polygon points="' + [px, py, bx + nx, by + ny, bx - nx, by - ny].map(n2).join(' ') + '" fill="' + color + '"/>';
+  }
+  function pintar2D(L, C) {
+    var P = L.P, A = L.A, mg = 4.5, h = [], nombres = {};
+    function Y(y) { return A - y; }
+    function nom(p, x) { var k = p + (x ? JSON.stringify(x) : ''); return nombres[k] || (nombres[k] = esc(nombreVista(p, x))); }
+    function rect(x, y, w, hh, extra) { return '<rect x="' + n2(x) + '" y="' + n2(Y(y + hh)) + '" width="' + n2(Math.max(0.15, w)) + '" height="' + n2(Math.max(0.15, hh)) + '"' + extra + '/>'; }
+    var colCaja = L.caja.color, colSale = hex(colorAire([0.35, 0.6, 0.82, 1][C.nivelCaja || 0]));
+    h.push('<svg viewBox="' + n2(-mg) + ' ' + n2(-mg) + ' ' + n2(P + 2 * mg) + ' ' + n2(A + 2 * mg + 2) + '" role="img" aria-label="Dibujo del computador por dentro, visto por la tapa lateral' +
+      (L.horizontal ? ' desde arriba' : '') + '. Lo importante está escrito debajo del dibujo.">');
+    h.push('<defs><pattern id="vRayas" width="1.6" height="1.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width=".7" height="1.6" fill="#b86b5a" opacity=".5"/></pattern></defs>');
+    if (!L.abierto) {
+      h.push('<g class="pz" data-parte="chasis"><title>' + nom('chasis') + '</title><rect x="-1" y="-1" width="' + n2(P + 2.4) + '" height="' + n2(A + 2) +
+        '" rx="1.4" fill="' + colCaja + '" stroke="#2b1a09" stroke-width=".15"/><rect x="0" y="0" width="' + n2(P) + '" height="' + n2(A) + '" fill="' +
+        (esClaro(colCaja) ? '#efece6' : '#fbf6ec') + '"/></g>');
+    } else {
+      h.push('<g class="pz" data-parte="chasis"><title>' + nom('chasis') + '</title><rect x="-1" y="' + n2(A + 0.2) + '" width="' + n2(P + 2) + '" height="1.2" rx=".6" fill="' + colCaja + '"/></g>');
+    }
+    // piezas y ventiladores, de la pared del fondo hacia la tapa
+    var orden = L.prim.map(function (b, i) {
+      var z = b.t === 'cil' ? b.z + (b.eje === 'z' ? b.largo / 2 : b.r) : b.t === 'tubo' ? Math.max.apply(null, b.pts.map(function (p) { return p[2]; })) : b.z + b.d;
+      return { b: b, i: i, z: z };
+    });
+    L.vents.forEach(function (v, i) { orden.push({ v: v, vi: i, i: 1000 + i, z: v.z + (v.eje === 'z' ? 0.8 : v.diam / 2) }); });
+    orden.sort(function (a, b) { return a.z - b.z || a.i - b.i; });
+    orden.forEach(function (o) {
+      if (o.v) { h.push(vent2D(o.v, o.vi)); return; }
+      var b = o.b, s = '', borde = ' stroke="#2b1a09" stroke-opacity=".45" stroke-width=".14"';
+      if (b.t === 'caja' || b.t === 'aletas') {
+        s = rect(b.x, b.y, b.w, b.h, ' rx=".25" fill="' + b.color + '"' + borde);
+        if (b.t === 'aletas') {
+          var lineas = '', n = Math.min(24, Math.max(3, Math.round((b.eje === 'x' ? b.w : b.h) / 0.9)));
+          for (var i = 1; i < n; i++) {
+            if (b.eje === 'x') { var lx = b.x + b.w * i / n; lineas += 'M' + n2(lx) + ' ' + n2(Y(b.y)) + 'V' + n2(Y(b.y + b.h)); }
+            else { var ly = b.y + b.h * i / n; lineas += 'M' + n2(b.x) + ' ' + n2(Y(ly)) + 'H' + n2(b.x + b.w); }
+          }
+          s += '<path d="' + lineas + '" stroke="#2b1a09" stroke-opacity=".22" stroke-width=".1"/>';
+        }
+        var br = b.brillo && C[b.brillo];
+        if (br) s += rect(b.x, b.y, b.w, b.h, ' rx=".25" fill="' + br.color + '" opacity="' + (br.fuerza * 0.5).toFixed(2) + '"');
+      } else if (b.t === 'cil') {
+        if (b.eje === 'z') s = '<circle cx="' + n2(b.x) + '" cy="' + n2(Y(b.y)) + '" r="' + n2(b.r) + '" fill="' + b.color + '"' + borde + '/>';
+        else if (b.eje === 'x') s = rect(b.x - b.largo / 2, b.y - b.r, b.largo, 2 * b.r, ' fill="' + b.color + '"');
+        else s = rect(b.x - b.r, b.y - b.largo / 2, 2 * b.r, b.largo, ' fill="' + b.color + '"');
+        var bc = b.brillo && C[b.brillo];
+        if (bc && b.eje === 'z') s += '<circle cx="' + n2(b.x) + '" cy="' + n2(Y(b.y)) + '" r="' + n2(b.r) + '" fill="' + bc.color + '" opacity="' + (bc.fuerza * 0.5).toFixed(2) + '"/>';
+      } else if (b.t === 'tubo') {
+        s = '<polyline points="' + b.pts.map(function (p) { return n2(p[0]) + ',' + n2(Y(p[1])); }).join(' ') + '" fill="none" stroke="' + b.color + '" stroke-width="' + n2(b.r * 2) + '" stroke-linecap="round" stroke-linejoin="round"/>';
+      }
+      h.push('<g class="pz" data-parte="' + b.parte + '"><title>' + nom(b.parte) + '</title>' + s + '</g>');
+    });
+    function vent2D(v, vi) {
+      var d = v.diam, e = v.esp || Math.min(2.5, d * 0.22), s = '', cx = v.x, cy = Y(v.y), x, y, w, hh;
+      if (v.eje === 'x') { x = v.x - e / 2; y = v.y - d / 2; w = e; hh = d; }
+      else if (v.eje === 'y') { x = v.x - d / 2; y = v.y - e / 2; w = d; hh = e; }
+      if (v.hueco) {
+        var dentro = v.extra.posicion === 'frente' ? [-2.6, 0] : v.extra.posicion === 'atras' ? [2.6, 0] : v.extra.posicion === 'arriba' ? [0, 2.6] : [0, -2.6];
+        s = rect(x, y, w, hh, ' rx=".5" fill="#ffb81c" fill-opacity=".14" stroke="#a85f00" stroke-width=".22" stroke-dasharray=".8 .6"') +
+          '<text class="v-mas" x="' + n2(cx + dentro[0]) + '" y="' + n2(cy + dentro[1] + 0.75) + '">+</text>';
+      } else if (v.eje === 'z') {
+        s = '<circle cx="' + n2(cx) + '" cy="' + n2(cy) + '" r="' + n2(d / 2) + '" fill="' + (v.color || '#232328') + '" stroke="#2b1a09" stroke-opacity=".5" stroke-width=".14"/>' +
+          '<g class="v-rotor" style="transform-origin:' + n2(cx) + 'px ' + n2(cy) + 'px"><path d="' + [0, 1, 2, 3, 4].map(function (i) {
+            var a = i * Math.PI * 2 / 5, r1 = d * 0.12, r2 = d * 0.44;
+            return 'M' + n2(cx + Math.cos(a) * r1) + ' ' + n2(cy + Math.sin(a) * r1) + 'Q' + n2(cx + Math.cos(a + 0.5) * r2 * 0.8) + ' ' + n2(cy + Math.sin(a + 0.5) * r2 * 0.8) + ' ' +
+              n2(cx + Math.cos(a + 0.9) * r2) + ' ' + n2(cy + Math.sin(a + 0.9) * r2);
+          }).join('') + '" stroke="#8a8f98" stroke-width="' + n2(d * 0.07) + '" stroke-linecap="round" fill="none"/></g>';
+      } else {
+        s = rect(x, y, w, hh, ' rx=".5" fill="' + (v.color || '#232328') + '"' + (v.supuesto ? ' fill-opacity=".3" stroke="#2b1a09" stroke-width=".2" stroke-dasharray=".7 .5"' : ''));
+      }
+      if (v.caja && !v.hueco) {
+        var fx = v.flujo[0], fy = -v.flujo[1], off = e / 2 + 2.4;
+        s += flecha(cx + fx * off, cy + fy * off, fx, fy, v.entra ? '#3b8cff' : colSale, 1.5);
+      }
+      if (v.supuesto) s += '<text class="v-et" x="' + n2(cx + e / 2 + 0.6) + '" y="' + n2(cy + d / 2 + 2) + '">supuesto</text>';
+      return '<g class="pz" data-parte="' + v.parte + '" data-vi="' + vi + '"><title>' + nom(v.parte, v.extra) + '</title>' + s + '</g>';
+    }
+    // zonas con poco aire
+    L.quietas.forEach(function (q) {
+      h.push(rect(q.x, q.y, q.w, q.h, ' rx=".6" fill="url(#vRayas)" stroke="#b86b5a" stroke-width=".18" stroke-dasharray=".8 .6"'));
+      if (q.w >= 8 && q.h >= 5) h.push('<text class="v-et v-q" x="' + n2(q.x + q.w / 2) + '" y="' + n2(Y(q.y + q.h / 2) + 0.6) + '">poco aire</text>');
+    });
+    // corrientes de aire
+    L.rutas.forEach(function (r) {
+      var pts = r.pts.map(function (p) { return [p[0], Y(p[1])]; });
+      var ancho = Math.max(0.5, Math.min(1.5, 0.35 + r.peso * 0.012));
+      for (var i = 0; i < pts.length - 1; i += 4) {
+        var j = Math.min(pts.length - 1, i + 4);
+        h.push('<polyline points="' + pts.slice(i, j + 1).map(function (p) { return n2(p[0]) + ',' + n2(p[1]); }).join(' ') + '" fill="none" stroke="' +
+          hex(r.cols[Math.min(r.cols.length - 1, i + 2)]) + '" stroke-width="' + n2(ancho) + '" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>');
+      }
+      var u = pts[pts.length - 1], pu = pts[pts.length - 3];
+      h.push(flecha(u[0], u[1], u[0] - pu[0], u[1] - pu[1], hex(r.cols[r.cols.length - 1]), Math.max(1.6, ancho * 2)));
+      if (!Bee.reduce) h.push('<polyline class="v-flujo" points="' + pts.map(function (p) { return n2(p[0]) + ',' + n2(p[1]); }).join(' ') +
+        '" fill="none" stroke="#fff" stroke-width="' + n2(ancho * 0.4) + '" stroke-dasharray=".6 2.4" stroke-linecap="round" opacity=".85" style="animation-duration:' + (6 / r.vel).toFixed(2) + 's"/>');
+    });
+    if (L.res.sinDisipador) {
+      var cpuB = L.prim.filter(function (b) { return b.parte === 'procesador'; })[0];
+      if (cpuB) h.push('<text class="v-et v-alerta" x="' + n2(cpuB.x + 2) + '" y="' + n2(Y(cpuB.y + cpuB.h) - 1.2) + '">¡falta el disipador!</text>');
+    }
+    h.push('<text class="v-et" x="0" y="' + n2(A + 3.6) + '">atrás</text><text class="v-et" x="' + n2(P) + '" y="' + n2(A + 3.6) + '" text-anchor="end">frente</text>');
+    h.push('</svg>');
+    return h.join('');
+  }
+
+  // lo que muestra el dibujo, en palabras
+  function pintarAire(L, C) {
+    var li = [], r = L.res;
+    function grupos(lista) {
+      var g = {}, orden = [];
+      lista.forEach(function (v) {
+        var k = (v.extra.radiador ? 'r' : '') + v.extra.posicion;
+        if (!g[k]) { g[k] = { n: 0, cfm: 0, pos: v.extra.posicion, rad: v.extra.radiador }; orden.push(k); }
+        g[k].n++; g[k].cfm += v.cfm || 0;
+      });
+      return orden.map(function (k) { return g[k]; });
+    }
+    function frase(x) { return x.rad ? 'el radiador ' + DONDE[x.pos] + ' (' + x.n + ' ventilador' + (x.n > 1 ? 'es' : '') + ')' : x.n + ' ventilador' + (x.n > 1 ? 'es' : '') + ' ' + DONDE[x.pos]; }
+    function y(a) { return a.length <= 1 ? a.join('') : a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1]; }
+    if (C.nombre) li.push('Brillo y calor con ' + C.nombre + ', lo que elegiste en «Resultados».');
+    if (L.caja.generico) li.push('No elegiste chasis: dibujamos una media torre típica.');
+    if (L.horizontal && !L.abierto) li.push('Es un chasis horizontal: lo vemos desde arriba.');
+    if (L.abierto) li.push('Es un chasis abierto: el aire caliente sube solo y no hacen falta ventiladores de chasis.');
+    else {
+      var e = grupos(r.entra), s = grupos(r.sale);
+      li.push(e.length ? 'Entra aire fresco por ' + y(e.map(frase)) + ' (unos ' + Math.round(e.reduce(function (a, x) { return a + x.cfm; }, 0)) + ' CFM).' :
+        'Ningún ventilador mete aire: entra solo por las rendijas del frente.');
+      li.push(s.length ? 'Sale el aire caliente por ' + y(s.map(frase)) + '.' : 'Ningún ventilador saca el aire: sale solo por las rendijas de atrás y de arriba.');
+      if (r.supuesto) li.push('No elegiste ventiladores: dibujamos uno atrás, punteado, porque el cálculo lo supone.');
+      Object.keys(r.noCaben).forEach(function (p) { li.push('No caben todos los ventiladores que pusiste ' + DONDE[p] + ': dibujamos los que caben en este tipo de chasis.'); });
+      if (L.quietas.length) {
+        li.push('Zonas con poco aire: ' + y(L.quietas.map(function (q) { return q.nombre; })) + '.');
+        if (L.quietas.some(function (q) { return q.gpu; })) li.push('La tarjeta gráfica queda en una zona con poco aire: se calienta más.');
+        if (L.quietas.some(function (q) { return q.cpu; })) li.push('El procesador queda en una zona con poco aire.');
+      } else li.push('El aire pasa por casi todo el chasis.');
+      if (!L.caja.vidrio) li.push('Este chasis tiene la tapa lateral cerrada: en el dibujo la quitamos para ver adentro.');
+    }
+    if (r.sinDisipador) li.push('Falta el disipador: este procesador no trae uno en la caja.');
+    var c = C.calor;
+    if (c) {
+      var fem = function (t) { return t.toLowerCase().replace('fresco', 'fresca').replace('tibio', 'tibia'); };  // «la tarjeta», en femenino
+      var cal = ['procesador ' + c.niveles.procesador.toLowerCase()];
+      if (c.niveles.grafica) cal.push('tarjeta gráfica ' + fem(c.niveles.grafica));
+      if (!L.abierto) cal.push('chasis ' + c.niveles.chasis.toLowerCase());
+      li.push('Calor: ' + y(cal) + '.');
+    }
+    $('vAire').innerHTML = li.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+  }
+
+  // cambiar una pieza tocándola en el dibujo, en el 3D o en los botones
+  var V = { modo: '2d', v3: null, L: null };
+  var PARTES_VISTA = [['chasis', 'Chasis'], ['placa', 'Placa base'], ['procesador', 'Procesador'], ['disipador', 'Disipador'], ['ram', 'RAM'],
+    ['grafica', 'Tarjeta gráfica'], ['disco', 'Disco'], ['fuente', 'Fuente'], ['ventiladores', 'Ventiladores']];
+  var cajaPartes = $('vPartes'), caja2 = $('vista2d'), caja3 = $('vista3d'), b2 = $('vBtn2d'), b3 = $('vBtn3d');
+  cajaPartes.innerHTML = PARTES_VISTA.map(function (p) {
+    return '<button type="button" class="chip" data-vparte="' + p[0] + '"' + (p[0] === 'ventiladores' ? '' : ' aria-haspopup="dialog"') + '>' + p[1] + '</button>';
+  }).join('');
+  function chipDe(parte) { return cajaPartes.querySelector('[data-vparte="' + (parte === 'ventilador' ? 'ventiladores' : parte) + '"]'); }
+  function irAVentiladores() {
+    var d = $('torre');
+    d.open = true;
+    setTimeout(function () {
+      var b = $('addVent');
+      b.scrollIntoView({ block: 'center', behavior: Bee.reduce ? 'auto' : 'smooth' });
+      b.focus({ preventScroll: true });
+    }, 350);
+  }
+  function abrirParteVista(parte, extra, quien) {
+    quien = quien || chipDe(parte);
+    if (parte === 'procesador') return abrirCpu(quien);
+    if (parte === 'grafica') return abrirGpu(quien);
+    if (parte === 'ventiladores') return irAVentiladores();
+    if (parte === 'ventilador') {
+      if (extra && extra.grupo != null && S.ventiladores[extra.grupo]) return elegirVentilador(extra.grupo, quien, false);
+      S.ventiladores.push({ id: null, cantidad: 1, posicion: (extra && extra.posicion) || 'frente' });
+      pintarVentiladores();
+      return elegirVentilador(S.ventiladores.length - 1, quien, true);
+    }
+    var f = TORRE.filter(function (x) { return x.k === parte; })[0];
+    if (f) abrirPieza(f, quien);
+  }
+  cajaPartes.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-vparte]');
+    if (b) abrirParteVista(b.getAttribute('data-vparte'), null, b);
+  });
+  caja2.addEventListener('click', function (e) {
+    var g = e.target.closest('[data-parte]');
+    if (!g) return;
+    var vi = g.getAttribute('data-vi');
+    abrirParteVista(g.getAttribute('data-parte'), vi != null && V.L && V.L.vents[+vi] ? V.L.vents[+vi].extra : null);
+  });
+  Bee.watch(caja2, function (v) { caja2.classList.toggle('parado', !v); });
+
+  function estadoVista(t) { var e = $('vEstado'); e.textContent = t || ''; e.hidden = !t; }
+  function cargar3D() {
+    if (window.BeeSim3D) return Promise.resolve(window.BeeSim3D);
+    return new Promise(function (ok, mal) {
+      var s = document.createElement('script');
+      var tiempo = setTimeout(function () { mal(new Error('tiempo')); }, 25000);
+      s.type = 'module';
+      s.src = 'simulador-3d.js';
+      s.onload = function () { clearTimeout(tiempo); if (window.BeeSim3D) ok(window.BeeSim3D); else mal(new Error('3D')); };
+      s.onerror = function () { clearTimeout(tiempo); s.remove(); mal(new Error('carga')); };
+      document.head.appendChild(s);
+    });
+  }
+  function fallo3D(t) {
+    if (V.v3) { try { V.v3.destruir(); } catch (e) { /* ya no está */ } V.v3 = null; }
+    b3.disabled = true;
+    ponerVista('2d');
+    estadoVista(t);
+  }
+  function ponerVista(modo) {
+    V.modo = modo;
+    b2.setAttribute('aria-pressed', modo === '2d');
+    b3.setAttribute('aria-pressed', modo === '3d');
+    caja2.hidden = modo !== '2d';
+    caja3.hidden = modo !== '3d';
+    if (modo === '3d' && !V.v3) {
+      estadoVista('Cargando la vista 3D…');
+      cargar3D().then(function (mod) {
+        if (V.modo !== '3d') { estadoVista(''); return; }
+        V.v3 = mod.crear(caja3, {
+          lite: Bee.lite, reduce: Bee.reduce, loop: Bee.loop, nombre: nombreVista,
+          alTocar: function (p, x) { abrirParteVista(p, x); },
+          alFallar: function () { fallo3D('Se perdió la vista 3D. Volvimos al dibujo.'); }
+        });
+        if (!V.v3) { fallo3D('Tu navegador no puede mostrar 3D. Te dejamos el dibujo.'); return; }
+        estadoVista('');
+        pintarPorDentro();
+      }, function () { fallo3D('No se pudo cargar la vista 3D. Revisa tu conexión; mientras tanto, mira el dibujo.'); });
+      return;
+    }
+    pintarPorDentro();
+  }
+  b2.addEventListener('click', function () { ponerVista('2d'); });
+  b3.addEventListener('click', function () { ponerVista('3d'); });
+
+  function pintarPorDentro() {
+    var escritorio = S.tipo === 'escritorio';
+    $('vCaja').hidden = !escritorio;
+    $('vPortatil').hidden = escritorio;
+    if (!escritorio) return;
+    try {
+      var C = cargasVista(), L = disposicion(C);
+      V.L = L;
+      caja3.classList.toggle('plano', L.horizontal);  // un chasis acostado es más ancho que alto: recuadro más bajo
+      if (V.modo === '3d' && V.v3) V.v3.pintar(L, C);
+      else if (V.modo === '2d') caja2.innerHTML = pintar2D(L, C);
+      pintarAire(L, C);
+      Array.prototype.forEach.call(cajaPartes.children, function (b) { b.title = nombreVista(b.getAttribute('data-vparte')); });
+    } catch (err) {
+      if (window.console) console.error(err);
+    }
   }
 
   // ------------------------------------------------------------ WhatsApp

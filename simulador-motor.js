@@ -28,6 +28,8 @@
   var ETIQUETAS_JUEGO = ['No corre', 'Se traba', 'Jugable', 'Fluido', 'Muy fluido', 'Competitivo'];
   var ETIQUETAS_PROGRAMA = ['No recomendado', 'Lento', 'Aceptable', 'Fluido'];
   var NIVELES_CALOR = ['Fresco', 'Tibio', 'Caliente', 'Muy caliente'];
+  // ventiladores y radiadores de una media torre típica, para cuando no se eligió chasis
+  var MONTAJES_TIPICOS = { frente: 3, arriba: 2, atras: 1, abajo: 0, radiadorFrente: 360, radiadorArriba: 240 };
   var ARC_INTEGRADAS = { 'arc-mtl': 1, 'arc140v': 1, 'arc-b390': 1, 'intel-arl': 1 };
   var NIVEL_PROGRAMA = { liviano: 'minimo', mediano: 'recomendado', pesado: 'pesado' };
   // referencias propias cuando un programa no publica el dato de su pieza clave
@@ -419,7 +421,8 @@
       });
       if (r.disipador && r.disipador.tipo === 'liquida') {  // los ventiladores del radiador también mueven aire
         var cr = 45 * (r.disipador.ventiladores || 2);
-        cfm += cr; sale += cr;
+        cfm += cr;
+        if (lugarRadiador(r.chasis, r.disipador) === 'frente') entra += cr; else sale += cr;  // al frente mete aire
       }
       var supuesto = false;
       if (!r.ventiladores.length) { cfm += 45; sale += 45; supuesto = true; }  // se supone 1 ventilador atrás
@@ -427,6 +430,20 @@
       // si casi todo el aire entra o casi todo sale, el flujo rinde menos
       var equilibrio = (entra && sale) ? 1 : 0.7;
       return { cfm: cfm * panel * equilibrio, bruto: cfm, entra: entra, sale: sale, supuesto: supuesto };
+    }
+    // dónde va el radiador de una líquida: arriba si cabe (saca aire); si no, al frente (mete aire);
+    // los de 120 o 140 mm que no caben en ninguno de los dos, atrás
+    function montajes(ch) {
+      if (!ch) return MONTAJES_TIPICOS;
+      var m = (partes.montajesPorTipo || {})[ch.tipo];
+      return m === undefined ? MONTAJES_TIPICOS : m;
+    }
+    function lugarRadiador(ch, d) {
+      var mont = montajes(ch), mm = (d && d.radiadorMm) || 240;
+      if (!mont) return 'arriba';  // banco o marco abierto
+      if ((mont.radiadorArriba || 0) >= mm) return 'arriba';
+      if ((mont.radiadorFrente || 0) >= mm) return 'frente';
+      return mm <= 140 ? 'atras' : 'frente';
     }
     function nivelCalor(x, cortes) { return x < cortes[0] ? 0 : x < cortes[1] ? 1 : x <= cortes[2] ? 2 : 3; }
 
@@ -748,7 +765,8 @@
       compatibilidad: compatibilidad,
       indiceGpuJuegos: indiceGpuJuegos,
       // para que la página filtre las listas por lo que encaja
-      ayudas: { socketCompatible: socketCompatible, disipadorSirve: disipadorSirve, placaCabe: placaCabe, nombreFormato: nf },
+      ayudas: { socketCompatible: socketCompatible, disipadorSirve: disipadorSirve, placaCabe: placaCabe, nombreFormato: nf,
+        montajes: montajes, lugarRadiador: lugarRadiador },
       CALIDADES: CALIDADES
     };
   }
