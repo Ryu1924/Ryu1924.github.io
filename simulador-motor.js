@@ -684,8 +684,11 @@
     function mejoras(eq, objetivo) {
       var r = resolver(eq);
       var antes = medir(eq, objetivo);
+      // si el juego ya llega a lo que muestra la pantalla, los FPS de más no se ven: no cuentan como mejora
+      var tope = objetivo.tipo === 'juego' && antes.valor >= Math.max(r.hz, 60) ? Math.max(r.hz, 60) : Infinity;
       var cand = [];
-      var tam = DATOS.ram.tamanosGB;
+      // para sugerir, solo tamaños comunes en dos módulos (12 o 24 GB casi no se venden así)
+      var tam = DATOS.ram.tamanosGB.filter(function (x) { return [4, 8, 16, 32, 64].indexOf(x) >= 0; });
       var masRam = tam.filter(function (x) { return x > r.ramGB; })[0];
       function base() { var e = copiar(eq); delete e.ram; return e; }
       // RAM: el tamaño siguiente y el que pide el juego o programa
@@ -711,13 +714,17 @@
       var res = [];
       cand.forEach(function (c) {
         var d = medir(c.eq, objetivo);
-        var mejora = antes.valor > 0 ? d.valor / antes.valor - 1 : (d.valor > 0 ? 1 : 0);
-        if (d.valor > antes.valor && mejora >= 0.03) res.push({ tipo: c.tipo, texto: c.texto, antes: antes.texto, despues: d.texto, mejora: Math.round(mejora * 100), equipo: c.eq });
+        var va = Math.min(antes.valor, tope), vd = Math.min(d.valor, tope);
+        var mejora = va > 0 ? vd / va - 1 : (vd > 0 ? 1 : 0);
+        if (vd > va && mejora >= 0.03) res.push({ tipo: c.tipo, texto: c.texto, antes: antes.texto, despues: d.texto, mejora: Math.round(mejora * 100), equipo: c.eq });
       });
       res.sort(function (a, b) { return b.mejora - a.mejora; });
       var vistaRam = false;
       res = res.filter(function (x) { if (x.tipo !== 'ram') return true; if (vistaRam) return false; vistaRam = true; return true; });
       var notas = r.tipo === 'portatil' ? ['En un portátil casi siempre solo se pueden cambiar la RAM y el disco (y no en todos).'] : [];
+      if (tope < Infinity) {
+        notas.unshift('Este juego ya llega a lo que muestra tu pantalla de ' + r.hz + ' Hz: mejorar piezas casi no se notaría, salvo con una pantalla de más Hz.');
+      }
       return { mejoras: res.slice(0, 3), notas: notas };
     }
 
@@ -740,6 +747,8 @@
       fuente: fuenteEvaluar,
       compatibilidad: compatibilidad,
       indiceGpuJuegos: indiceGpuJuegos,
+      // para que la página filtre las listas por lo que encaja
+      ayudas: { socketCompatible: socketCompatible, disipadorSirve: disipadorSirve, placaCabe: placaCabe, nombreFormato: nf },
       CALIDADES: CALIDADES
     };
   }
