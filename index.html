@@ -197,8 +197,7 @@ footer{padding:22px 0 90px;text-align:center;color:var(--muted);font-size:.92rem
 .wk.rest .wing{animation-duration:.5s}
 @media (prefers-reduced-motion:reduce){.fw,.fw.busy .pt,.cell.dep{animation:none}}
 
-.winwrap{position:relative;display:flex;flex-direction:column;gap:10px}
-.winwrap .session{position:relative;z-index:1}
+.winwrap{display:flex;flex-direction:column;gap:10px}
 .hint{font-size:.88rem;color:#d9c49c}
 .session-top{cursor:grab;user-select:none;touch-action:none}
 .ttl{flex:1}
@@ -212,26 +211,23 @@ footer{padding:22px 0 90px;text-align:center;color:var(--muted);font-size:.92rem
 .session-body{overflow:hidden;max-height:320px;transition:max-height .35s,padding .35s}
 .session.min .session-body{max-height:0;padding-top:0;padding-bottom:0}
 .session.gone{opacity:0;visibility:hidden;pointer-events:none}
-/* Broma: la ventana se cae en un frasco de miel y una abeja la rescata */
-.jar{position:absolute;left:50%;bottom:30px;z-index:2;width:120px;margin-left:-60px;pointer-events:none;transform-origin:50% 100%;opacity:0;scale:.6;transition:opacity .25s,scale .4s cubic-bezier(.3,1.6,.5,1)}
-.jar[hidden]{display:none}
-.jar.in{opacity:1;scale:1}
-.jar svg{display:block;width:100%;height:auto;overflow:visible}
-.jar text{font-family:var(--head)}
-.jar.wob{animation:jarw .6s ease-out}
-@keyframes jarw{25%{rotate:-7deg}55%{rotate:5deg}80%{rotate:-2deg}}
-.jar .sp{opacity:0}
-.jar.splash .sp{animation:jsp .8s cubic-bezier(.2,.7,.4,1) forwards}
-@keyframes jsp{0%{opacity:1;transform:translate(0,0) scale(.5)}45%{opacity:1;transform:translate(var(--dx),var(--dy)) scale(1)}100%{opacity:0;transform:translate(calc(var(--dx) * 1.35),24px) scale(.7)}}
-.oops{position:absolute;left:0;right:0;top:0;z-index:3;margin:0 auto;max-width:340px;background:var(--paper);color:var(--ink);border:2px solid var(--tag);border-radius:14px;padding:14px 16px;text-align:center;box-shadow:0 14px 30px #0007;opacity:0;translate:0 -10px;transition:opacity .25s,translate .35s cubic-bezier(.3,1.4,.5,1)}
-.oops[hidden]{display:none}
-.oops.in{opacity:1;translate:none}
-.oops p{margin:0 0 12px;font-size:1rem;line-height:1.4}
-.session.honey::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H400V30C388 30 384 62 374 62S362 34 346 32 326 84 314 84 302 40 284 36 262 54 252 54 240 32 220 32 200 92 188 92 176 40 160 36 134 58 124 58 112 34 94 32 74 76 62 76 50 38 34 34 14 44 0 44Z' fill='%23ffb81c' fill-opacity='.94'/%3E%3C/svg%3E") top/100% 72% no-repeat,linear-gradient(#ffb81c66,#ffb81c26);transition:opacity .9s ease .1s}
-.session.honey.clean::after{opacity:0}
-.session.honey.clean::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(105deg,transparent 30%,#fffc 47%,#fff6 53%,transparent 70%);translate:-110% 0;animation:shine .9s ease-out forwards}
-@keyframes shine{to{translate:110% 0}}
-@media (prefers-reduced-motion:reduce){.jar,.oops{transition:none}.jar.wob,.jar.splash .sp{animation:none}.session.honey.clean::before{display:none}}
+.session.back{animation:popin .5s cubic-bezier(.3,1.5,.5,1)}
+@keyframes popin{from{opacity:0;transform:scale(.85)}}
+.bsod{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;background:#0078d7;color:#fff;padding:24px;transition:background .5s}
+.bsod[hidden]{display:none}
+.bsod.fixing{background:var(--ink)}
+.bsod-in{max-width:640px}
+.smile{font:300 clamp(5rem,16vw,9rem)/1.2 var(--body);margin-bottom:8px}
+.bsod h2{font:600 clamp(1.3rem,3.6vw,1.9rem)/1.25 var(--body);margin-bottom:14px}
+.bsod p{margin:0 0 10px;font-size:1.1rem}
+.bsod .code{font-size:.9rem;opacity:.85;margin:18px 0 22px}
+.bsod-b{display:none}
+.bsod.fixing .bsod-a{display:none}
+.bsod.fixing .bsod-b{display:block}
+.spin{width:54px;height:54px;border-radius:50%;border:6px solid #4a3216;border-top-color:var(--tag);animation:spin .9s linear infinite;margin-bottom:20px}
+.bsod-b p{opacity:0;animation:fadein .4s forwards}
+.bsod-b p:nth-of-type(1){animation-delay:.1s}.bsod-b p:nth-of-type(2){animation-delay:.8s}.bsod-b p:nth-of-type(3){animation-delay:1.5s}
+@keyframes fadein{to{opacity:1}}
 .toast{position:fixed;left:50%;bottom:22px;z-index:150;transform:translate(-50%,30px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;border:2px solid var(--tag);border-radius:12px;padding:12px 16px;display:flex;gap:14px;align-items:center;transition:opacity .3s,transform .3s;max-width:calc(100vw - 100px)}
 .toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .toast .btn{padding:8px 14px;font-size:.92rem;white-space:nowrap}
@@ -282,7 +278,7 @@ footer{padding:22px 0 90px;text-align:center;color:var(--muted);font-size:.92rem
 .ib{height:6px;border-radius:4px;background:var(--line);overflow:hidden}
 .ib i{display:block;height:100%;width:0;background:var(--blue)}
 .inst.ok .il{color:var(--ok)}.inst.ok .ib i{background:var(--ok)}
-@media (prefers-reduced-motion:reduce){.card:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.spin,.session.back{animation:none}.bsod-b p{animation:none;opacity:1}.card:hover{transform:none}}
 
 .nav li a.navcta,.nav li a.navcta:hover{background:var(--tag);color:var(--tag-ink)}
 .nav li a.navcta:hover{background:#ffd04d}
@@ -443,8 +439,6 @@ footer a{color:var(--blue)}
           <div class="prog"><i></i></div>
         </div>
       </div>
-      <div class="jar" id="jar" aria-hidden="true" hidden><svg viewBox="0 0 120 124" width="120" height="124"><defs><linearGradient id="jarg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc83d"/><stop offset="1" stop-color="#e89a00"/></linearGradient></defs><ellipse cx="60" cy="119" rx="44" ry="5" fill="#000" opacity=".3"/><path d="M24 30C13 52 13 84 23 102Q31 115 60 115Q89 115 97 102C107 84 107 52 96 30Z" fill="url(#jarg)" stroke="#2b1a09" stroke-width="4" stroke-linejoin="round"/><path d="M30 46C26 62 26 80 32 94" stroke="#fff" stroke-opacity=".5" stroke-width="5" stroke-linecap="round" fill="none"/><rect x="35" y="58" width="50" height="26" rx="6" fill="#fff8ea" stroke="#2b1a09" stroke-width="3"/><text x="60" y="76" text-anchor="middle" font-size="13" font-weight="800" fill="#2b1a09">MIEL</text><path d="M33 28v13a5 5 0 0 0 10 0V28zM75 28v8a5 5 0 0 0 10 0v-8z" fill="#ffb81c" stroke="#2b1a09" stroke-width="3"/><rect x="16" y="17" width="88" height="15" rx="7.5" fill="#ffb81c" stroke="#2b1a09" stroke-width="4"/><ellipse cx="60" cy="22" rx="36" ry="3.5" fill="#7a4a0a"/><g fill="#ffb81c" stroke="#2b1a09" stroke-width="2"><circle class="sp" cx="60" cy="20" r="5" style="--dx:-38px;--dy:-34px"/><circle class="sp" cx="60" cy="20" r="4" style="--dx:-16px;--dy:-50px"/><circle class="sp" cx="60" cy="20" r="6" style="--dx:6px;--dy:-58px"/><circle class="sp" cx="60" cy="20" r="4" style="--dx:24px;--dy:-44px"/><circle class="sp" cx="60" cy="20" r="5" style="--dx:42px;--dy:-28px"/></g></svg></div>
-      <div class="oops" id="oops" hidden><p id="oopsMsg"><b>¡Ups! La ventana se cayó en la miel.</b> Una abeja de BeeSystems puede rescatarla.</p><button type="button" class="btn" id="oopsFix" aria-describedby="oopsMsg">Rescatar con BeeSystems</button></div>
       <p class="hint">Puedes arrastrar esta ventana, minimizarla… o cerrarla.</p></div>
     </div>
   </div>
@@ -652,6 +646,19 @@ footer a{color:var(--blue)}
 
 <a class="fab" href="#" data-wa aria-label="Escribir por WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg></a>
 
+<div class="bsod" id="bsod" role="dialog" aria-modal="true" aria-labelledby="bsT" hidden>
+  <div class="bsod-in">
+    <div class="bsod-a">
+      <div class="smile">:(</div>
+      <h2 id="bsT">Tu PC tuvo un problema y necesita reiniciarse.</h2>
+      <p>Solo estamos recopilando información del error y luego te ayudamos a repararlo.</p>
+      <p><span id="bsPct">0</span>% completado</p>
+      <p class="code">Código de detención: ABEJA_SIN_MANTENIMIENTO</p>
+      <button type="button" class="btn" id="bsFix">Reparar con BeeSystems</button>
+    </div>
+    <div class="bsod-b"><div class="spin"></div><p>Limpiando archivos temporales…</p><p>Revisando virus y malware…</p><p>Optimizando el inicio de Windows…</p></div>
+  </div>
+</div>
 <div class="toast" id="toast" role="status"><span>¡Equipo reparado! Así de fácil es el mantenimiento remoto.</span><a class="btn" href="#" data-wa data-prog="Mantenimiento remoto de Windows"><svg class="i"><use href="#wa"/></svg>Pedir el mío</a></div>
 
 <script>
@@ -679,19 +686,17 @@ footer a{color:var(--blue)}
 
   /* Sesión remota animada */
   var rows = [].slice.call(document.querySelectorAll(".session .chk")), bar = document.querySelector(".prog i");
-  var vals = ["12 GB", "Listo", "Listo", "0 amenazas"], run = 0;
+  var vals = ["12 GB", "Listo", "Listo", "0 amenazas"];
   function finish(i) { var r = rows[i]; r.classList.remove("run"); r.classList.add("done"); r.querySelector("b").textContent = "✓"; r.querySelector(".v").textContent = vals[i]; }
   function reset() { rows.forEach(function (r) { r.classList.remove("run", "done"); r.querySelector("b").textContent = "•"; r.querySelector(".v").textContent = ""; }); bar.style.width = "0"; }
   function play() {
-    var id = ++run, i = 0;
-    reset();
+    reset(); var i = 0;
     (function step() {
-      if (id !== run) return;
-      if (i >= rows.length) { setTimeout(function () { if (id === run) play(); }, 5000); return; }
+      if (i >= rows.length) { setTimeout(play, 5000); return; }
       var k = i, r = rows[k], v = r.querySelector(".v"), t0 = performance.now(), dur = 900;
       r.classList.add("run"); r.querySelector("b").textContent = "⟳";
-      if (k === 0) (function c(t) { if (id !== run) return; var p = Math.min(1, (t - t0) / dur); v.textContent = Math.round(12 * p) + " GB"; if (p < 1) requestAnimationFrame(c); })(t0);
-      setTimeout(function () { if (id !== run) return; finish(k); bar.style.width = ((k + 1) / rows.length * 100) + "%"; i = k + 1; step(); }, dur);
+      if (k === 0) (function c(t) { var p = Math.min(1, (t - t0) / dur); v.textContent = Math.round(12 * p) + " GB"; if (p < 1) requestAnimationFrame(c); })(t0);
+      setTimeout(function () { finish(k); bar.style.width = ((k + 1) / rows.length * 100) + "%"; i = k + 1; step(); }, dur);
     })();
   }
   if (rows.length && !reduce) play();
@@ -838,13 +843,25 @@ footer a{color:var(--blue)}
     });
   });
 
-  /* Ventana arrastrable + broma: la ventana se cae en un frasco de miel y una abeja la rescata */
+  /* Ventana arrastrable + pantalla azul */
   var win = document.getElementById("win"), wbar = document.getElementById("winBar"), wmin = document.getElementById("winMin"), wclose = document.getElementById("winClose");
-  var jar = document.getElementById("jar"), oops = document.getElementById("oops"), oopsFix = document.getElementById("oopsFix"), toast = document.getElementById("toast");
-  if (win && wbar && jar && oops) {
-    var ox = 0, oy = 0, sx = 0, sy = 0, base = null, drag = false, gag = 0, gagT = [], waitH = null;
+  var bsod = document.getElementById("bsod"), fix = document.getElementById("bsFix"), pctEl = document.getElementById("bsPct"), toast = document.getElementById("toast");
+  /* Pantalla completa (como F11): la X la activa y el botón amarillo la desactiva */
+  function enterFs() {
+    try {
+      var d = document.documentElement, f = d.requestFullscreen || d.webkitRequestFullscreen || d.msRequestFullscreen;
+      if (f && !(document.fullscreenElement || document.webkitFullscreenElement)) { var r = f.call(d); if (r && r.catch) r.catch(function () {}); }
+    } catch (e) {}
+  }
+  function exitFs() {
+    try {
+      if (document.fullscreenElement || document.webkitFullscreenElement) { var x = document.exitFullscreen || document.webkitExitFullscreen, r = x.call(document); if (r && r.catch) r.catch(function () {}); }
+    } catch (e) {}
+  }
+  if (win && wbar) {
+    var ox = 0, oy = 0, sx = 0, sy = 0, base = null, drag = false, pctT, rebooting = false;
     wbar.addEventListener("pointerdown", function (e) {
-      if (gag || e.target.closest("button")) return;
+      if (e.target.closest("button")) return;
       var rc = win.getBoundingClientRect();
       base = { l: rc.left - ox, t: rc.top - oy, w: rc.width };
       sx = e.clientX - ox; sy = e.clientY - oy; drag = true; win.classList.add("dragging"); win.style.transition = "none";
@@ -859,101 +876,36 @@ footer a{color:var(--blue)}
     var endDrag = function () { drag = false; win.classList.remove("dragging"); };
     wbar.addEventListener("pointerup", endDrag); wbar.addEventListener("pointercancel", endDrag);
     wbar.addEventListener("dblclick", function (e) {
-      if (gag || e.target.closest("button")) return;
+      if (e.target.closest("button")) return;
       ox = oy = 0; win.style.transition = "transform .35s cubic-bezier(.3,1.4,.5,1)"; win.style.transform = "";
     });
-    var unMin = function () { win.classList.remove("min"); wmin.textContent = "–"; wmin.setAttribute("aria-label", "Minimizar ventana"); };
     wmin.addEventListener("click", function () {
       var m = win.classList.toggle("min");
       wmin.setAttribute("aria-label", m ? "Restaurar ventana" : "Minimizar ventana"); wmin.textContent = m ? "▢" : "–";
     });
-
-    var later = function (fn, ms) { gagT.push(setTimeout(fn, ms)); };
-    var helper = function () { return reduce ? null : window.Bee && Bee.bee; };
-    /* Puntos en la pantalla: la boca del frasco y el sitio normal de la ventana */
-    var mouth = function () { var r = jar.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height * 22 / 124 }; };
-    var home = function () { var p = win.offsetParent.getBoundingClientRect(); return { x: p.left + win.offsetLeft + win.offsetWidth / 2, y: p.top + win.offsetTop + win.offsetHeight / 2 }; };
-    var inJar = function () { var h = home(), m = mouth(); return "translate(" + F(m.x - h.x) + "px," + F(m.y - h.y) + "px) rotate(-16deg) scale(.12)"; };
-    var reflow = function (el) { return el.offsetWidth; };
-
     wclose.addEventListener("click", function () {
-      if (gag) return;
-      gag = 1;
-      unMin();
-      jar.classList.remove("in", "wob", "splash"); jar.hidden = false; reflow(jar); jar.classList.add("in");
-      if (reduce) { win.classList.add("gone"); showOops(); return; }
-      later(fall, 280);
-    });
-    function fall() {
-      win.style.transition = "transform .75s cubic-bezier(.55,.05,.85,.4),opacity .18s linear .6s";
-      win.style.transform = inJar(); win.style.opacity = "0";
-      later(splash, 780);
-    }
-    function splash() {
+      enterFs();
       win.classList.add("gone");
-      jar.classList.remove("wob", "splash"); reflow(jar); jar.classList.add("wob", "splash");
-      later(showOops, 450);
-    }
-    function showOops() {
-      gag = 2;
-      oops.hidden = false; reflow(oops); oops.classList.add("in");
-      oopsFix.focus({ preventScroll: true });
-    }
-    oopsFix.addEventListener("click", function () {
-      if (gag !== 2) return;
-      gag = 3;
-      oops.classList.remove("in"); later(function () { oops.hidden = true; }, 300);
-      if (reduce) { done(); return; }
-      var b = helper();
-      if (!b) { lift(null); return; }
-      /* La abeja de la página llega volando al frasco, mete las patas y saca la ventana */
-      b.to(function () { var m = mouth(); return { x: m.x, y: m.y - 26 }; }, { v: 15, f: 1.2 });
-      var t0 = performance.now();
-      waitH = bsLoop(null, function (t) {
-        if (b.dist() > 10 && t - t0 < 1800) return;
-        waitH.stop(); waitH = null;
-        b.to(function () { var m = mouth(); return { x: m.x, y: m.y - 6 }; }, { v: 4, f: 0.6 });
-        jar.classList.remove("wob"); reflow(jar); jar.classList.add("wob");
-        later(function () { lift(b); }, 380);
-      });
+      setTimeout(function () {
+        bsod.classList.remove("fixing"); bsod.hidden = false; document.documentElement.style.overflow = "hidden";
+        var p = 0; pctEl.textContent = "0"; clearInterval(pctT);
+        pctT = setInterval(function () { p = Math.min(100, p + 1 + Math.random() * 4); pctEl.textContent = Math.floor(p); if (p >= 100) clearInterval(pctT); }, 90);
+        fix.focus();
+      }, reduce ? 0 : 350);
     });
-    function lift(b) {
-      win.classList.remove("gone"); win.classList.add("honey");
-      win.style.transition = "none"; win.style.transform = inJar(); win.style.opacity = "1";
-      reflow(win);
-      win.style.transition = "transform 1s cubic-bezier(.2,.8,.3,1)"; win.style.transform = "translate(0px,0px)";
-      ox = oy = 0;
-      if (b) b.to(function () { var r = win.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top - 8 }; }, { v: 22, f: 4, r: 12 });
-      later(function () { jar.classList.remove("in"); }, 450);
-      later(function () { clean(b); }, 1050);
-    }
-    function clean(b) {
-      win.classList.add("clean"); /* la miel se escurre y la ventana queda brillante */
-      if (b) {
-        var t0 = 0;
-        b.to(function (t) {
-          if (!t0) t0 = t;
-          var r = win.getBoundingClientRect(), p = Math.min(1, (t - t0) / 900);
-          return { x: r.left + 28 + (r.width - 56) * p, y: r.top + 24 + Math.sin(p * Math.PI * 5) * 10 };
-        }, { v: 14, f: 2.2, r: 20 });
-      }
-      if (rows.length) play();
-      later(done, 1000);
-    }
-    function done() {
-      gagT.forEach(clearTimeout); gagT = [];
-      if (waitH) { waitH.stop(); waitH = null; }
-      var b = helper(); if (b) b.free();
-      win.classList.remove("gone", "honey", "clean"); unMin();
-      win.style.transition = ""; win.style.transform = ""; win.style.opacity = "";
-      ox = oy = 0;
-      jar.classList.remove("in", "wob", "splash"); jar.hidden = true;
-      oops.classList.remove("in"); oops.hidden = true;
-      gag = 0;
+    var closeBsod = function () {
+      clearInterval(pctT); bsod.hidden = true; document.documentElement.style.overflow = "";
+      ox = oy = 0; win.style.transform = ""; win.style.transition = ""; win.classList.remove("gone", "min"); wmin.textContent = "–";
+      win.classList.add("back"); setTimeout(function () { win.classList.remove("back"); }, 600);
       toast.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(function () { toast.classList.remove("show"); }, 7000);
       wclose.focus({ preventScroll: true });
-    }
-    addEventListener("keydown", function (e) { if (e.key === "Escape" && gag) done(); });
+    };
+    fix.addEventListener("click", function () {
+      exitFs();
+      if (rebooting) return; rebooting = true; bsod.classList.add("fixing");
+      setTimeout(function () { rebooting = false; closeBsod(); }, reduce ? 300 : 2500);
+    });
+    addEventListener("keydown", function (e) { if (e.key === "Escape" && !bsod.hidden && !rebooting) closeBsod(); });
   }
 
   /* Administrador de tareas: antes y después */
