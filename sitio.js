@@ -21,6 +21,11 @@
   /* Equipos modestos: menos cosas moviéndose */
   var lite = !!((nv.hardwareConcurrency && nv.hardwareConcurrency <= 4) || (nv.deviceMemory && nv.deviceMemory <= 2) || cn.saveData);
   var MENU_MQ = "(max-width: 960px)"; /* medido: con 9 enlaces el menú necesita unos 944 px */
+  /* Abeja-puntero (computador con mouse): en los campos de texto vuelve el cursor normal y la abeja
+     se hace a un lado; sobre lo que se puede tocar, la abeja se agranda y aletea lento.
+     .session-top (ventana del inicio) y .part (piezas de Aprende) tenían cursor propio. */
+  var TXT = "textarea,[contenteditable=true],[contenteditable=\"\"],input:not([type=button]):not([type=submit]):not([type=reset]):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]):not([type=image]):not([type=hidden])";
+  var ACT = "a[href],button,[role=button],summary,label,select,input,.btn,.session-top,.part";
   R.classList.add("bs-js");
   if (lite) R.classList.add("bs-lite");
 
@@ -37,6 +42,9 @@
     ".bee.bs-slow .wing{animation-duration:.5s}",
     ".bs-lite .bee svg{filter:drop-shadow(0 2px 2px #0006)}",
     ".bs-menu-open .bee{z-index:5}",
+    "html.bs-cursor,html.bs-cursor *{cursor:none!important}",
+    TXT.split(",").map(function (s) { return "html.bs-cursor " + s; }).join(",") + "{cursor:text!important}",
+    "html.bs-cursor .bee{z-index:2147483647}",
     ".bs-rv{opacity:0;translate:0 22px}",
     ".bs-rv.bs-in{opacity:1;translate:none;transition:opacity .55s ease var(--bs-d,0s),translate .7s cubic-bezier(.2,.8,.2,1) var(--bs-d,0s)}",
     ".bs-count{font-variant-numeric:tabular-nums}",
@@ -163,9 +171,29 @@
       try { var s = JSON.parse(sessionStorage.getItem(KEY) || "null"); if (s) restore(s); } catch (er) {}
     });
     W.addEventListener("resize", function () { vw = W.innerWidth; vh = W.innerHeight; });
-    W.addEventListener("pointermove", function (e) { if (e.pointerType === "mouse") { mx = e.clientX; my = e.clientY; mouseT = now(); } }, { passive: true });
+
+    /* Con mouse, la abeja es el puntero: llega volando, se pega a él (su cabeza marca el clic) y
+       esconde la flecha. Si el mouse se queda quieto IDLE ms, vuelve la flecha y la abeja se va a pasear. */
+    var IDLE = 3000, HX = 16, HY = 6; /* cabeza respecto al centro del dibujo de 54 px, mirando a la izquierda */
+    var cur = 0, chaseT = 0, hov = "", tb = 0, sc = 1, lpx = 0, lpy = 0; /* cur: 0 libre, 1 llegando, 2 es el puntero */
+    function mouseAct(e) { if (e.pointerType === "mouse") { mx = e.clientX; my = e.clientY; mouseT = now(); } }
+    function kind(t) { return !t || !t.closest ? "" : t.closest(TXT) ? "text" : t.closest(ACT) ? "act" : ""; }
+    function unlock() {
+      if (!cur) return;
+      cur = 0; R.classList.remove("bs-cursor");
+      if (!cmd) takeOff();
+    }
+    /* Dónde va el centro de la abeja para que su cabeza quede en el puntero (o a un lado en los campos de texto) */
+    function goal() {
+      var a = rot * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), ux = -HX * face * sc, uy = HY * sc;
+      var ax = -(ux * c - uy * s), ay = -(ux * s + uy * c);
+      return [mx + ax + (34 - ax) * tb, my + ay + (-30 - ay) * tb];
+    }
+    W.addEventListener("pointermove", mouseAct, { passive: true });
+    W.addEventListener("wheel", function () { if (cur === 2) mouseT = now(); }, { passive: true });
+    D.addEventListener("pointerover", function (e) { if (e.pointerType === "mouse") hov = kind(e.target); }, { passive: true });
     R.addEventListener("mouseleave", function () { mouseT = -1e9; });
-    W.addEventListener("pointerdown", function (e) { lastPT = e.pointerType; }, { passive: true });
+    W.addEventListener("pointerdown", function (e) { lastPT = e.pointerType; if (e.pointerType === "mouse") mouseAct(e); else unlock(); }, { passive: true });
     /* En el celular vuela a donde tocas (solo toques, no al desplazar) */
     D.addEventListener("click", function (e) {
       if (lastPT !== "touch" && lastPT !== "pen") return;
@@ -202,7 +230,7 @@
       var list = D.querySelectorAll("h1,h2,h3,.btn"), c = [], i, e, r, dd;
       for (i = 0; i < list.length; i++) {
         e = list[i];
-        if (e.closest(".nav,.fab,.toast,[hidden],.bs-rv,.jar,.oops")) continue;
+        if (e.closest(".nav,.fab,.toast,[hidden],.bs-rv")) continue;
         r = lineRect(e);
         if (!r || r.width < 44 || r.top < navB + 50 || r.top > vh - 90 || r.left < 8 || r.right > vw - 8) continue;
         dd = Math.hypot(r.left + r.width / 2 - nx, r.top - ny);
@@ -234,15 +262,25 @@
       var sY = W.pageYOffset || 0, dS = sY - lastSY, flying = true;
       lastSY = sY;
       if (t > navT) { navT = t + 1000; navB = navEl ? Math.max(0, navEl.getBoundingClientRect().bottom) : 0; }
+      var mouseOn = !cmd && t - mouseT < IDLE;
+      if (cur && !mouseOn) unlock();
       if (cmd) {
         var p = cmd.fn(t);
         if (cmd.snap) { vx = (p.x - x) / Math.max(dt, 0.5); vy = (p.y - y) / Math.max(dt, 0.5); x = p.x; y = p.y; cmd.d = 0; }
         else cmd.d = steer(p.x, p.y, cmd.v || 9, cmd.f || 0.6, cmd.r || 70, dt);
         if (cmd.rest && cmd.d < 3) { flying = false; vx = vy = 0; }
-      } else if (t - mouseT < 2600) {
-        if (st === "perch" || st === "toPerch") takeOff();
-        st = "wander"; hops = 0;
-        steer(mx + 28, my - 30, 11, 0.55, 110, dt);
+      } else if (mouseOn) {
+        st = "wander"; hops = 0; pEl = null;
+        tb += ((hov === "text" ? 1 : 0) - tb) * Math.min(1, 0.3 * dt);
+        if (cur !== 2) { /* llega volando; mientras tanto se ve la flecha normal */
+          if (!cur) { cur = 1; chaseT = t; }
+          var g = goal();
+          if (steer(g[0], g[1], 24, 3, 60, dt) < 20 || t - chaseT > 900) { cur = 2; lpx = mx; lpy = my; R.classList.add("bs-cursor"); }
+        }
+        if (cur === 2) { /* velocidad del puntero, para la inclinación y hacia dónde mira */
+          var k = Math.min(1, 0.35 * dt), md = Math.max(dt, 0.5);
+          vx += ((mx - lpx) / md - vx) * k; vy += ((my - lpy) / md - vy) * k; lpx = mx; lpy = my;
+        }
       } else if (st === "toPerch" || st === "perch") {
         if (t > pCheck) { pCheck = t + 700; if (!refreshPerch()) takeOff(); }
         var py = pDocY - sY;
@@ -272,15 +310,18 @@
         }
       }
       /* Dibujo: inclinación, mirada, aleteo y un leve vaivén */
-      var spd = Math.sqrt(vx * vx + vy * vy);
-      if (flying) { if (vx > 0.3) face = -1; else if (vx < -0.3) face = 1; }
-      var rt = flying ? clamp(vx * 2.4 - vy * 1.4 * face, -26, 26) : 0;
+      var spd = Math.sqrt(vx * vx + vy * vy), lock = cur === 2 && !cmd;
+      if (lock) { if (tb > 0.5) face = 1; else if (vx > 1.5) face = -1; else if (vx < -1.5) face = 1; } /* como puntero gira solo con movimientos claros */
+      else if (flying) { if (vx > 0.3) face = -1; else if (vx < -0.3) face = 1; }
+      var rt = !flying ? 0 : lock ? clamp(vx * 1.2 - vy * 0.8 * face, -20, 20) : clamp(vx * 2.4 - vy * 1.4 * face, -26, 26);
       rot += (rt - rot) * Math.min(1, 0.18 * dt);
+      sc += ((lock && hov === "act" ? 1.15 : 1) - sc) * Math.min(1, 0.25 * dt);
+      if (lock) { var gp = goal(); x = gp[0]; y = gp[1]; } /* pegada al puntero, sin retraso */
       var hx = 0, hy = 0;
-      if (flying) { var calm = Math.max(0.3, 1 - spd / 8); hx = Math.sin(t / 230 + ph) * 1.3 * calm; hy = Math.sin(t / 150) * 1.8 * calm; }
-      var w = !flying ? "bs-slow" : spd > 5.5 ? "bs-fast" : "";
+      if (flying && !lock) { var calm = Math.max(0.3, 1 - spd / 8); hx = Math.sin(t / 230 + ph) * 1.3 * calm; hy = Math.sin(t / 150) * 1.8 * calm; }
+      var w = !flying || (lock && hov === "act" && spd < 2) ? "bs-slow" : spd > 5.5 ? "bs-fast" : "";
       if (w !== wing) { if (wing) el.classList.remove(wing); if (w) el.classList.add(w); wing = w; }
-      var tf = "translate3d(" + (x + hx - 27).toFixed(1) + "px," + (y + hy - 27).toFixed(1) + "px,0) rotate(" + rot.toFixed(1) + "deg) scaleX(" + face + ")";
+      var tf = "translate3d(" + (x + hx - 27).toFixed(1) + "px," + (y + hy - 27).toFixed(1) + "px,0) rotate(" + rot.toFixed(1) + "deg) scaleX(" + face + ")" + (Math.abs(sc - 1) > 0.003 ? " scale(" + sc.toFixed(3) + ")" : "");
       if (tf !== lastTf) { el.style.transform = tf; lastTf = tf; }
     }
     loop(null, tick);
