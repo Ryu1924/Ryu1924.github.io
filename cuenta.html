@@ -99,6 +99,7 @@ td.r,th.r{text-align:right}
 
 @media (max-width:760px){.stats{grid-template-columns:1fr}}
 </style>
+<script src="sitio.js"></script>
 </head>
 <body>
 <div class="bee" id="bee" aria-hidden="true"><svg viewBox="0 0 48 48" width="54" height="54"><g transform="rotate(-18 22 22)"><ellipse class="wing" cx="22" cy="16" rx="5" ry="9" fill="#fff" fill-opacity=".9" stroke="#2b1a09" stroke-width=".9"/></g><g transform="rotate(18 31 22)"><ellipse class="wing" cx="31" cy="16" rx="5" ry="9" fill="#fff" fill-opacity=".9" stroke="#2b1a09" stroke-width=".9"/></g><ellipse cx="26" cy="29" rx="11" ry="8.5" fill="#ffb81c" stroke="#2b1a09" stroke-width="1.6"/><rect x="22" y="22" width="3.400" height="14" fill="#2b1a09"/><rect x="28" y="22" width="3.400" height="14" fill="#2b1a09"/><circle cx="13.500" cy="29" r="5" fill="#ffb81c" stroke="#2b1a09" stroke-width="1.600"/><circle cx="12" cy="28" r="1.200" fill="#2b1a09"/><path d="M11 25.500L8 21.500M15.500 25L14 20.500" stroke="#2b1a09" stroke-width="1.500" stroke-linecap="round" fill="none"/><path d="M36.500 26.500l5 2.500-5 2.500z" fill="#2b1a09"/></svg></div>
@@ -246,26 +247,6 @@ document.getElementById("y").textContent = new Date().getFullYear();
     else if (ev === "SIGNED_OUT") { setTimeout(render, 0); }
   });
   render();
-})();
-(function () {
-  var bee = document.getElementById("bee");
-  if (!bee || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var W = innerWidth, H = innerHeight, x = W * 0.3, y = H * 0.3, tx = x, ty = y, mx = null, my = 0, mt, face = 1, last = 0;
-  var pick = function () { tx = 40 + Math.random() * Math.max(60, W - 120); ty = 60 + Math.random() * Math.max(60, H - 140); }; pick();
-  addEventListener("resize", function () { W = innerWidth; H = innerHeight; });
-  addEventListener("pointermove", function (e) { mx = e.clientX; my = e.clientY; clearTimeout(mt); mt = setTimeout(function () { mx = null; }, 3000); }, { passive: true });
-  document.addEventListener("pointerleave", function () { mx = null; });
-  function frame(t) {
-    requestAnimationFrame(frame);
-    var dt = Math.min(40, t - last) / 16.7; last = t;
-    var gx = mx !== null ? mx + 30 : tx, gy = mx !== null ? my - 30 : ty, dx = gx - x, dy = gy - y;
-    if (mx === null && Math.hypot(dx, dy) < 30) pick();
-    var k = (mx !== null ? 0.07 : 0.016) * dt;
-    x += dx * k; y += dy * k + Math.sin(t / 160) * 0.6;
-    if (Math.abs(dx) > 12) face = dx > 0 ? -1 : 1;
-    bee.style.transform = "translate(" + (x - 27).toFixed(1) + "px," + (y - 27).toFixed(1) + "px) scaleX(" + face + ")";
-  }
-  requestAnimationFrame(frame);
 })();
 </script>
 </body>

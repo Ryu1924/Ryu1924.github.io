@@ -187,6 +187,7 @@ details p{margin-top:8px;color:var(--muted)}
 @media (max-width:900px){.parts,.legend{grid-template-columns:repeat(2,1fr)}.boot,.causes{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.ar{width:4px;height:36px;justify-self:center;background:repeating-linear-gradient(180deg,var(--tag) 0 8px,transparent 8px 14px)}.ar i{left:-6px;top:0;animation-name:pkv}.todo{columns:1}}
 @media (max-width:520px){.parts,.legend{grid-template-columns:1fr}}
 </style>
+<script src="sitio.js"></script>
 </head>
 <body>
 <div class="bee" id="bee" aria-hidden="true"><svg viewBox="0 0 48 48" width="54" height="54"><g transform="rotate(-18 22 22)"><ellipse class="wing" cx="22" cy="16" rx="5" ry="9" fill="#fff" fill-opacity=".9" stroke="#2b1a09" stroke-width=".9"/></g><g transform="rotate(18 31 22)"><ellipse class="wing" cx="31" cy="16" rx="5" ry="9" fill="#fff" fill-opacity=".9" stroke="#2b1a09" stroke-width=".9"/></g><ellipse cx="26" cy="29" rx="11" ry="8.5" fill="#ffb81c" stroke="#2b1a09" stroke-width="1.6"/><rect x="22" y="22" width="3.400" height="14" fill="#2b1a09"/><rect x="28" y="22" width="3.400" height="14" fill="#2b1a09"/><circle cx="13.500" cy="29" r="5" fill="#ffb81c" stroke="#2b1a09" stroke-width="1.600"/><circle cx="12" cy="28" r="1.200" fill="#2b1a09"/><path d="M11 25.500L8 21.500M15.500 25L14 20.500" stroke="#2b1a09" stroke-width="1.500" stroke-linecap="round" fill="none"/><path d="M36.500 26.500l5 2.500-5 2.500z" fill="#2b1a09"/></svg></div>
@@ -495,7 +496,7 @@ document.querySelectorAll("[data-wa]").forEach(function (a) {
 
   /* Abejas */
   var BEE = '<g transform="rotate(-18 22 22)"><ellipse class="wing" cx="22" cy="16" rx="5" ry="9" fill="#fff" fill-opacity=".92" stroke="#2b1a09" stroke-width=".9"/></g><g transform="rotate(18 31 22)"><ellipse class="wing" cx="31" cy="16" rx="5" ry="9" fill="#fff" fill-opacity=".92" stroke="#2b1a09" stroke-width=".9"/></g><ellipse cx="26" cy="29" rx="11" ry="8.5" fill="#ffb81c" stroke="#2b1a09" stroke-width="1.6"/><rect x="22" y="22" width="3.4" height="14" fill="#2b1a09"/><rect x="28" y="22" width="3.4" height="14" fill="#2b1a09"/><circle cx="13.5" cy="29" r="5" fill="#ffb81c" stroke="#2b1a09" stroke-width="1.6"/><circle cx="12" cy="28" r="1.2" fill="#2b1a09"/><path d="M11 25.5L8 21.5M15.5 25L14 20.5" stroke="#2b1a09" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M36.5 26.5l5 2.5-5 2.5z" fill="#2b1a09"/><circle class="pl" cx="26" cy="40" r="4.5" fill="#ffe45c" stroke="#2b1a09" stroke-width="1" opacity="0"/>';
-  var IN = [612, 200], OUT = [670, 200], hive = document.getElementById("hive"), gW = document.getElementById("workers"), crawl = [], vis = true, MAXB = 10;
+  var IN = [612, 200], OUT = [670, 200], hive = document.getElementById("hive"), gW = document.getElementById("workers"), crawl = [], MAXB = 10;
 
   var gCr = document.getElementById("crawl");
   for (i = 0; i < 6; i++) {
@@ -558,17 +559,16 @@ document.querySelectorAll("[data-wa]").forEach(function (a) {
     b.fc.setAttribute("transform", "scale(" + b.face + " 1)");
   }
   if (!reduce) {
-    if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { vis = en[0].isIntersecting; }).observe(document.getElementById("scene"));
-    var last = 0, monT = 0, eatT = 0;
-    (function loop(t) {
-      requestAnimationFrame(loop);
-      var dt = Math.min(40, t - last) / 16.7; last = t; if (!vis) return;
+    var monT = 0, eatT = 0;
+    /* Reloj compartido (sitio.js): la escena solo se anima mientras se ve */
+    var bsLoop = window.Bee ? Bee.loop : function (el, fn) { var l = 0; (function f(t) { requestAnimationFrame(f); var d = Math.min(40, t - l) / 16.7; l = t; fn(t, d); })(0); };
+    bsLoop(document.getElementById("scene"), function (t, dt) {
       crawlStep(t);
       wk.forEach(function (b) { work(b, t, dt); });
       if (t > monT) { monT = t + 1000; retarget(); }
       MON.forEach(function (m) { m.v += (m.to - m.v) * 0.05; }); monPaint();
       if (t > eatT) { eatT = t + 3200; var h = cells.filter(function (c) { return !c.e; }); if (h.length > 4 && Math.random() < 0.75) eat(pick(h)); }
-    })(0);
+    });
   }
   document.getElementById("bAdd").addEventListener("click", function () { if (!reduce) addWorker(); });
   document.getElementById("bSub").addEventListener("click", removeWorker);
@@ -603,26 +603,6 @@ document.querySelectorAll("[data-wa]").forEach(function (a) {
       setTimeout(nextStep, reduce ? 150 : 1200);
     })();
   });
-})();
-(function () {
-  var bee = document.getElementById("bee");
-  if (!bee || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var W = innerWidth, H = innerHeight, x = W * 0.3, y = H * 0.3, tx = x, ty = y, mx = null, my = 0, mt, face = 1, last = 0;
-  var pick = function () { tx = 40 + Math.random() * Math.max(60, W - 120); ty = 60 + Math.random() * Math.max(60, H - 140); }; pick();
-  addEventListener("resize", function () { W = innerWidth; H = innerHeight; });
-  addEventListener("pointermove", function (e) { mx = e.clientX; my = e.clientY; clearTimeout(mt); mt = setTimeout(function () { mx = null; }, 3000); }, { passive: true });
-  document.addEventListener("pointerleave", function () { mx = null; });
-  function frame(t) {
-    requestAnimationFrame(frame);
-    var dt = Math.min(40, t - last) / 16.7; last = t;
-    var gx = mx !== null ? mx + 30 : tx, gy = mx !== null ? my - 30 : ty, dx = gx - x, dy = gy - y;
-    if (mx === null && Math.hypot(dx, dy) < 30) pick();
-    var k = (mx !== null ? 0.07 : 0.016) * dt;
-    x += dx * k; y += dy * k + Math.sin(t / 160) * 0.6;
-    if (Math.abs(dx) > 12) face = dx > 0 ? -1 : 1;
-    bee.style.transform = "translate(" + (x - 27).toFixed(1) + "px," + (y - 27).toFixed(1) + "px) scaleX(" + face + ")";
-  }
-  requestAnimationFrame(frame);
 })();
 </script>
 </body>
