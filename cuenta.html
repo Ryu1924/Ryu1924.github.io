@@ -95,10 +95,12 @@ td.r,th.r{text-align:right}
 .how b{display:block;font-family:var(--head);margin-bottom:4px}
 .how span{color:var(--muted);font-size:.97rem}
 .ok{color:var(--ok);font-weight:600}
+.stats.s2{grid-template-columns:repeat(2,1fr)}
+.refh{margin:34px 0 6px}
 .linkb{display:block;background:none;border:0;color:var(--blue);font:600 .95rem var(--body);cursor:pointer;padding:4px 0;margin-top:12px;text-decoration:underline}
 .linkb:disabled{color:var(--muted);text-decoration:none;cursor:default}
 
-@media (max-width:760px){.stats{grid-template-columns:1fr}}
+@media (max-width:760px){.stats,.stats.s2{grid-template-columns:1fr}}
 </style>
 <script src="sitio.js"></script>
 </head>
@@ -137,6 +139,7 @@ td.r,th.r{text-align:right}
 <footer><div class="wrap">© <span id="y"></span> BeeSystems · Soporte técnico remoto · Colombia · <a href="index.html">Inicio</a> · <a href="computador.html">Cómo funciona un PC</a> · <a href="productos.html">Productos</a> · <a href="referidos.html">Referidos</a> · <a href="politicas.html">Políticas</a> · <a href="cuenta.html">Mi cuenta</a></div></footer>
 
 <script src="config.js"></script>
+<script src="panel-referidos.js"></script>
 <script>
 var WHATSAPP = "573206204196";
 document.getElementById("y").textContent = new Date().getFullYear();
@@ -189,14 +192,14 @@ document.getElementById("y").textContent = new Date().getFullYear();
     reloj = setInterval(ver, 1000); ver();
   }
   function profileView(d) {
-    var p = d.cliente, mine = d.servicios, refs = d.referidos;
+    var p = d.cliente, mine = d.servicios;
     var paid = mine.reduce(function (a, s) { return a + s.valor; }, 0);
     var svc = mine.length ? '<div class="tbl"><table><thead><tr><th>Fecha</th><th>Servicio</th><th class="r">Valor</th><th>Estado</th></tr></thead><tbody>' + mine.map(function (s) { return "<tr><td>" + fdate(s.fecha) + "</td><td>" + esc(s.nombre) + '</td><td class="r">' + money(s.valor) + '</td><td class="ok">Completado</td></tr>'; }).join("") + "</tbody></table></div>"
       : '<p class="empty">Aún no tienes servicios contratados. <a href="productos.html">Mira los productos</a> o escríbenos por WhatsApp.</p>';
     return '<div class="ph"><div><h2>Hola, ' + esc(p.nombre) + '</h2><p class="sub" style="margin:4px 0 0">' + esc(p.correo) + '</p></div><button type="button" class="btn line" data-act="out">Cerrar sesión</button></div>' +
-      '<div class="stats"><div class="st"><span>Servicios contratados</span><b>' + mine.length + '</b></div><div class="st"><span>Total pagado</span><b>' + money(paid) + '</b></div><div class="st hl"><span>Mis referidos</span><b>' + refs.length + "</b></div></div>" +
+      '<div class="stats s2"><div class="st"><span>Servicios contratados</span><b>' + mine.length + '</b></div><div class="st"><span>Total pagado</span><b>' + money(paid) + "</b></div></div>" +
       '<div class="box"><h3>Mis servicios</h3>' + svc + '<p class="fine">Los servicios los registra BeeSystems cuando se completan y se pagan.</p></div>' +
-      '<div class="box"><h3>Programa de referidos</h3><p>Tu código: <span class="code">' + esc(p.codigo) + '</span>. Recibes el <b>20%</b> del primer servicio de cada referido (tope de $40.000 COP por referido). Tu enlace, tus referidos y tus ganancias están en su propia página.</p><div class="crow"><a class="btn" href="referidos.html#panel">Ir a mis referidos</a></div></div>' +
+      '<h2 class="refh" id="mis-referidos">Mi panel de referidos</h2><p class="sub" style="margin:0 0 18px">Recomienda BeeSystems y gana. <a href="referidos.html">Mira cómo funciona el programa</a>.</p>' + window.beePanelReferidos(d) +
       '<p class="fine" style="text-align:center;margin-top:16px"><a href="https://wa.me/' + WHATSAPP + '">¿Quieres contratar un servicio? Escríbenos por WhatsApp</a></p>';
   }
   async function render(msg) {
