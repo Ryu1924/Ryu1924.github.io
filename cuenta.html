@@ -96,6 +96,7 @@ td.r,th.r{text-align:right}
 .how span{color:var(--muted);font-size:.97rem}
 .ok{color:var(--ok);font-weight:600}
 .linkb{display:block;background:none;border:0;color:var(--blue);font:600 .95rem var(--body);cursor:pointer;padding:4px 0;margin-top:12px;text-decoration:underline}
+.linkb:disabled{color:var(--muted);text-decoration:none;cursor:default}
 
 @media (max-width:760px){.stats{grid-template-columns:1fr}}
 </style>
@@ -135,117 +136,126 @@ td.r,th.r{text-align:right}
 </main>
 <footer><div class="wrap">© <span id="y"></span> BeeSystems · Soporte técnico remoto · Colombia · <a href="index.html">Inicio</a> · <a href="computador.html">Cómo funciona un PC</a> · <a href="productos.html">Productos</a> · <a href="referidos.html">Referidos</a> · <a href="politicas.html">Políticas</a> · <a href="cuenta.html">Mi cuenta</a></div></footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <script>
 var WHATSAPP = "573206204196";
 document.getElementById("y").textContent = new Date().getFullYear();
 (function () {
-  var REFK = "bee_ref", app = document.getElementById("app"), tab = "reg", recovery = false;
+  var REFK = "bee_ref", PASO = "bee_codigo", app = document.getElementById("app"), bee = window.beeCuenta, tab = "reg", paso = null, reloj = 0, turno = 0;
   var money = function (n) { return "$" + Math.round(n).toLocaleString("es-CO") + " COP"; };
-  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
-  var fdate = function (t) { return new Date(t).toLocaleDateString("es-CO"); };
-  var pageUrl = function () { return location.href.split("#")[0].split("?")[0]; };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var fdate = function (f) { return f ? new Date(f + "T12:00:00").toLocaleDateString("es-CO") : "—"; };
   function sget(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   var mr = location.search.match(/[?&]ref=([^&]+)/);
   if (mr) { try { localStorage.setItem(REFK, decodeURIComponent(mr[1]).toUpperCase()); } catch (e) {} }
-  var sb = window.beeClient ? window.beeClient() : null;
-  if (!sb) { app.innerHTML = '<div class="notice" role="alert"><b>No se pudo conectar.</b> Revisa tu conexión a internet y recarga la página.</div>'; return; }
+  if (!bee) { app.innerHTML = '<div class="notice" role="alert"><b>No se pudo conectar.</b> Revisa tu conexión a internet y recarga la página.</div>'; return; }
 
-  function errText(e) {
-    var m = (e && e.message) || "";
-    if (/Invalid login/i.test(m)) return "Correo o contraseña incorrectos.";
-    if (/not confirmed/i.test(m)) return "Primero confirma tu correo: te enviamos un enlace.";
-    if (/already (been )?registered/i.test(m)) return "Ya existe una cuenta con ese correo. Prueba ingresar.";
-    if (/at least/i.test(m)) return "La contraseña es muy corta (mínimo 6 caracteres).";
-    if (/rate limit|too many|security purposes/i.test(m)) return "Demasiados intentos. Espera unos minutos e inténtalo de nuevo.";
-    if (/fetch|network/i.test(m)) return "No hay conexión. Inténtalo de nuevo.";
-    return "Ocurrió un error. " + m;
+  /* El paso del código se recuerda 10 minutos: en el celular, al ir a mirar el correo, la página puede recargarse. */
+  function ponerPaso(p) {
+    paso = p;
+    try { if (p) sessionStorage.setItem(PASO, JSON.stringify(p)); else sessionStorage.removeItem(PASO); } catch (e) {}
   }
+  try { paso = JSON.parse(sessionStorage.getItem(PASO)); } catch (e) {}
+  if (paso && !(Date.now() - paso.t < 600000)) ponerPaso(null);
+
   function authView() {
     var ref = sget(REFK) || "";
     return '<div class="authbox"><div class="tabs" role="tablist"><button type="button" role="tab" data-tab="reg" aria-selected="' + (tab === "reg") + '">Crear cuenta</button><button type="button" role="tab" data-tab="login" aria-selected="' + (tab === "login") + '">Ingresar</button></div>' +
       (tab === "reg"
         ? '<form id="fReg" novalidate>' + (ref ? '<p class="hintref">Te recomendó el código <b>' + esc(ref) + "</b>.</p>" : "") +
-          '<label for="rn">Nombre</label><input id="rn" name="name" autocomplete="name" required>' +
+          '<label for="rn">Nombre</label><input id="rn" name="name" autocomplete="name" maxlength="60" required>' +
           '<label for="re">Correo electrónico</label><input id="re" name="email" type="email" autocomplete="email" required>' +
-          '<label for="rp">Contraseña (mínimo 6 caracteres)</label><input id="rp" name="pw" type="password" autocomplete="new-password" required>' +
-          '<label for="rr">Código de referido (opcional)</label><input id="rr" name="ref" value="' + esc(ref) + '" autocapitalize="characters">' +
+          '<label for="rr">Código de referido (opcional)</label><input id="rr" name="ref" value="' + esc(ref) + '" autocapitalize="characters" autocomplete="off">' +
           '<p class="err" role="alert"></p><button class="btn" type="submit">Crear mi cuenta</button></form>'
         : '<form id="fLogin" novalidate><label for="le">Correo electrónico</label><input id="le" name="email" type="email" autocomplete="email" required>' +
-          '<label for="lp">Contraseña</label><input id="lp" name="pw" type="password" autocomplete="current-password" required>' +
-          '<p class="err" role="alert"></p><button class="btn" type="submit">Ingresar</button><button type="button" class="linkb" data-act="forgot">¿Olvidaste tu contraseña?</button></form>') + "</div>";
+          '<p class="err" role="alert"></p><button class="btn" type="submit">Ingresar</button></form>') +
+      '<p class="fine">No necesitas contraseña: te enviamos un código a tu correo.</p></div>';
   }
-  function recView() {
-    return '<div class="authbox"><h2 style="margin-bottom:10px">Crea tu nueva contraseña</h2><form id="fRec" novalidate><label for="np">Nueva contraseña (mínimo 6 caracteres)</label><input id="np" name="pw" type="password" autocomplete="new-password" required><p class="err" role="alert"></p><button class="btn" type="submit">Guardar contraseña</button></form></div>';
+  function codeView() {
+    return '<div class="authbox"><h2 style="margin-bottom:10px">Revisa tu correo</h2><p style="margin-bottom:16px">Enviamos un código de 6 números a <b style="overflow-wrap:anywhere">' + esc(paso.correo) + '</b>. Si no lo ves, mira en la carpeta de spam.</p>' +
+      '<form id="fCode" novalidate><label for="cc">Código</label><input id="cc" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" style="font-size:1.5rem;letter-spacing:.25em;text-align:center" required>' +
+      '<p class="err" role="alert"></p><button class="btn" type="submit">Entrar</button></form>' +
+      '<button type="button" class="linkb" data-act="again">Enviar otro código</button><button type="button" class="linkb" data-act="back">Usar otro correo</button></div>';
   }
-  async function profileView(session) {
-    var uid = session.user.id;
-    var r = await Promise.all([sb.from("profiles").select("*").eq("id", uid).maybeSingle(), sb.from("services").select("*").eq("user_id", uid).order("date", { ascending: false }), sb.rpc("my_referrals")]);
-    if (r[0].error || r[1].error || r[2].error) throw new Error("load");
-    var p = r[0].data, mine = r[1].data || [], refs = r[2].data || [];
-    if (!p) return '<div class="notice" role="status">Tu perfil se está preparando. Recarga la página en unos segundos.</div>';
-    var paid = mine.reduce(function (a, s) { return a + s.amount; }, 0);
-    var svc = mine.length ? '<div class="tbl"><table><thead><tr><th>Fecha</th><th>Servicio</th><th class="r">Valor</th><th>Estado</th></tr></thead><tbody>' + mine.map(function (s) { return "<tr><td>" + fdate(s.date) + "</td><td>" + esc(s.name) + '</td><td class="r">' + money(s.amount) + '</td><td class="ok">Completado</td></tr>'; }).join("") + "</tbody></table></div>"
+  function contar() {
+    clearInterval(reloj);
+    var ver = function () {
+      var b = app.querySelector('[data-act="again"]'); if (!b || !paso) return clearInterval(reloj);
+      var s = Math.ceil((paso.t + 60000 - Date.now()) / 1000);
+      b.disabled = s > 0; b.textContent = s > 0 ? "Enviar otro código (en " + s + " s)" : "Enviar otro código";
+      if (s <= 0) clearInterval(reloj);
+    };
+    reloj = setInterval(ver, 1000); ver();
+  }
+  function profileView(d) {
+    var p = d.cliente, mine = d.servicios, refs = d.referidos;
+    var paid = mine.reduce(function (a, s) { return a + s.valor; }, 0);
+    var svc = mine.length ? '<div class="tbl"><table><thead><tr><th>Fecha</th><th>Servicio</th><th class="r">Valor</th><th>Estado</th></tr></thead><tbody>' + mine.map(function (s) { return "<tr><td>" + fdate(s.fecha) + "</td><td>" + esc(s.nombre) + '</td><td class="r">' + money(s.valor) + '</td><td class="ok">Completado</td></tr>'; }).join("") + "</tbody></table></div>"
       : '<p class="empty">Aún no tienes servicios contratados. <a href="productos.html">Mira los productos</a> o escríbenos por WhatsApp.</p>';
-    return '<div class="ph"><div><h2>Hola, ' + esc(p.name) + '</h2><p class="sub" style="margin:4px 0 0">' + esc(session.user.email) + '</p></div><button type="button" class="btn line" data-act="out">Cerrar sesión</button></div>' +
+    return '<div class="ph"><div><h2>Hola, ' + esc(p.nombre) + '</h2><p class="sub" style="margin:4px 0 0">' + esc(p.correo) + '</p></div><button type="button" class="btn line" data-act="out">Cerrar sesión</button></div>' +
       '<div class="stats"><div class="st"><span>Servicios contratados</span><b>' + mine.length + '</b></div><div class="st"><span>Total pagado</span><b>' + money(paid) + '</b></div><div class="st hl"><span>Mis referidos</span><b>' + refs.length + "</b></div></div>" +
       '<div class="box"><h3>Mis servicios</h3>' + svc + '<p class="fine">Los servicios los registra BeeSystems cuando se completan y se pagan.</p></div>' +
-      '<div class="box"><h3>Programa de referidos</h3><p>Tu código: <span class="code">' + esc(p.code) + '</span>. Recibes el <b>20%</b> de lo que se cobre por cada referido (tope de $40.000 COP por referido). Tu enlace, tus referidos y tus ganancias están en su propia página.</p><div class="crow"><a class="btn" href="referidos.html#panel">Ir a mis referidos</a>' + (p.is_admin ? '<a class="btn line" href="admin.html">Panel de administración</a>' : "") + "</div></div>" +
+      '<div class="box"><h3>Programa de referidos</h3><p>Tu código: <span class="code">' + esc(p.codigo) + '</span>. Recibes el <b>20%</b> de lo que se cobre por cada referido (tope de $40.000 COP por referido). Tu enlace, tus referidos y tus ganancias están en su propia página.</p><div class="crow"><a class="btn" href="referidos.html#panel">Ir a mis referidos</a></div></div>' +
       '<p class="fine" style="text-align:center;margin-top:16px"><a href="https://wa.me/' + WHATSAPP + '">¿Quieres contratar un servicio? Escríbenos por WhatsApp</a></p>';
   }
-  async function render() {
-    var r = await sb.auth.getSession(), session = r && r.data && r.data.session;
-    if (!session) { recovery = false; app.innerHTML = authView(); return; }
-    if (recovery) { app.innerHTML = recView(); return; }
-    app.innerHTML = '<p class="empty">Cargando tu cuenta…</p>';
-    try { app.innerHTML = await profileView(session); } catch (e) { app.innerHTML = '<div class="notice" role="alert">No pudimos cargar tu cuenta. Recarga la página e inténtalo de nuevo.</div>'; }
+  async function render(msg) {
+    var yo = ++turno;
+    if (!bee.haySesion()) {
+      app.innerHTML = paso ? codeView() : authView();
+      if (paso) contar();
+      if (msg) setErr(msg);
+      return;
+    }
+    app.innerHTML = '<p class="empty" role="status">Cargando tu cuenta…</p>';
+    try { var d = await bee.datos(); if (yo === turno) app.innerHTML = profileView(d); }
+    catch (e) {
+      if (yo !== turno) return;
+      if (e.tipo === "sesion") { tab = "login"; return render(e.message); }
+      app.innerHTML = '<div class="notice" role="alert">No pudimos cargar tu cuenta. Recarga la página e inténtalo de nuevo.</div>';
+    }
   }
   var setErr = function (m, ok) { var e = app.querySelector(".err"); if (e) { e.textContent = m; e.style.color = ok ? "var(--ok)" : ""; } };
-  var lock = function (f, on) { var b = f.querySelector("button[type=submit]"); if (b) b.disabled = on; };
+  var lock = function (f, txt) { var b = f.querySelector("button[type=submit]"); if (!b) return; if (txt) { b.dataset.t = b.textContent; b.textContent = txt; b.disabled = true; } else { b.textContent = b.dataset.t || b.textContent; b.disabled = false; } };
+  var foco = function () { var c = document.getElementById("cc"); if (c) c.focus(); };
 
   app.addEventListener("click", async function (e) {
     var b = e.target.closest("button"); if (!b) return;
     if (b.dataset.tab) { tab = b.dataset.tab; render(); }
-    else if (b.dataset.act === "out") { await sb.auth.signOut(); render(); }
-    else if (b.dataset.act === "forgot") {
-      var em = (document.getElementById("le").value || "").trim();
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return setErr("Escribe tu correo arriba y vuelve a pulsar el enlace.");
-      var rr = await sb.auth.resetPasswordForEmail(em, { redirectTo: pageUrl() });
-      setErr(rr.error ? errText(rr.error) : "Si ese correo tiene cuenta, te enviamos un enlace para crear una nueva contraseña.", !rr.error);
+    else if (b.dataset.act === "out") { bee.salir(); tab = "login"; render(); }
+    else if (b.dataset.act === "back") { ponerPaso(null); render(); }
+    else if (b.dataset.act === "again") {
+      b.disabled = true; b.textContent = "Enviando…";
+      try { await bee.pedirCodigo(paso); ponerPaso(Object.assign({}, paso, { t: Date.now() })); setErr("Te enviamos un código nuevo. El anterior ya no sirve.", true); foco(); }
+      catch (x) { setErr(x.message); }
+      contar();
     }
   });
   app.addEventListener("submit", async function (e) {
-    e.preventDefault(); var f = e.target; lock(f, true);
-    try {
-      if (f.id === "fReg") {
-        var name = f.name.value.trim(), email = f.email.value.trim().toLowerCase(), pw = f.pw.value, ref = f.ref.value.trim().toUpperCase();
-        if (name.length < 2) return setErr("Escribe tu nombre.");
-        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return setErr("Escribe un correo válido.");
-        if (pw.length < 6) return setErr("La contraseña debe tener al menos 6 caracteres.");
-        if (ref) { var c = await sb.rpc("check_ref", { ref_code: ref }); if (c.error) return setErr(errText(c.error)); if (!c.data) return setErr("Ese código de referido no existe."); }
-        var res = await sb.auth.signUp({ email: email, password: pw, options: { data: { name: name, ref: ref }, emailRedirectTo: pageUrl() } });
-        if (res.error) return setErr(errText(res.error));
-        if (res.data && res.data.user && res.data.user.identities && res.data.user.identities.length === 0) return setErr("Ya existe una cuenta con ese correo. Prueba ingresar.");
-        try { localStorage.removeItem(REFK); } catch (x) {}
-        if (res.data && res.data.session) render();
-        else app.innerHTML = '<div class="authbox"><h2 style="margin-bottom:10px">¡Casi listo!</h2><p>Te enviamos un correo a <b>' + esc(email) + '</b>. Ábrelo y confirma tu cuenta; luego vuelve aquí a ingresar.</p></div>';
-      } else if (f.id === "fLogin") {
-        var r2 = await sb.auth.signInWithPassword({ email: f.email.value.trim().toLowerCase(), password: f.pw.value });
-        if (r2.error) return setErr(errText(r2.error));
-        render();
-      } else if (f.id === "fRec") {
-        if (f.pw.value.length < 6) return setErr("La contraseña debe tener al menos 6 caracteres.");
-        var r3 = await sb.auth.updateUser({ password: f.pw.value });
-        if (r3.error) return setErr(errText(r3.error));
-        recovery = false; render();
-      }
-    } finally { lock(f, false); }
+    e.preventDefault(); var f = e.target;
+    if (f.querySelector("button[type=submit]").disabled) return;
+    setErr("");
+    if (f.id === "fCode") {
+      var cod = f.code.value.replace(/\D/g, "");
+      if (cod.length !== 6) return setErr("Escribe los 6 números del código.");
+      lock(f, "Entrando…");
+      try {
+        await bee.entrar(paso.correo, cod);
+        if (paso.modo === "crear") { try { localStorage.removeItem(REFK); } catch (x) {} }
+        ponerPaso(null); render();
+      } catch (x) { setErr(x.message); lock(f); f.code.select(); }
+      return;
+    }
+    var p = { modo: f.id === "fReg" ? "crear" : "entrar", correo: f.email.value.trim().toLowerCase() };
+    if (p.modo === "crear") {
+      p.nombre = f.name.value.trim(); p.ref = f.ref.value.trim().toUpperCase();
+      if (p.nombre.length < 2) return setErr("Escribe tu nombre.");
+    }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.correo)) return setErr("Escribe un correo válido.");
+    lock(f, "Enviando código…");
+    try { await bee.pedirCodigo(p); p.t = Date.now(); ponerPaso(p); await render(); foco(); }
+    catch (x) { setErr(x.message); lock(f); }
   });
-  sb.auth.onAuthStateChange(function (ev) {
-    if (ev === "PASSWORD_RECOVERY") { recovery = true; setTimeout(render, 0); }
-    else if (ev === "SIGNED_OUT") { setTimeout(render, 0); }
-  });
+  bee.alCambiar(function () { render(); });
   render();
 })();
 </script>

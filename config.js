@@ -1,19 +1,46 @@
-/* Conexión de BeeSystems con Supabase (Mi cuenta, Referidos y Admin).
-   Aquí va SOLO la clave pública («publishable»): está hecha para ir dentro de la página.
-   Los datos los protegen las reglas de la base de datos (RLS), no esta clave.
-   NUNCA pongas aquí la clave secreta (sb_secret_…) ni la «service_role». */
+/* Conexión de BeeSystems con la hoja de clientes (Mi cuenta y Referidos).
+   La página le pregunta a un programa de Google unido a la hoja; ese programa
+   entrega a cada cliente solo lo suyo. La hoja es privada y su enlace NUNCA va aquí. */
 (function () {
-  var SB_URL = "https://bnyddejacvbakjnfpazu.supabase.co";
-  var SB_KEY = "sb_publishable_LJ7uBqwk-tQD-4Jug9dNDg_FYMINA9I";
-  var client = null;
-  /* Crea la conexión una sola vez; si la librería de Supabase no cargó, devuelve null
-     y la página muestra «No se pudo conectar». */
-  window.beeClient = function () {
-    if (client) return client;
-    if (!window.supabase || !window.supabase.createClient) return null;
-    client = window.supabase.createClient(SB_URL, SB_KEY, {
-      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
-    });
-    return client;
+  /* Dirección del programa: la que termina en /exec */
+  var DIRECCION = "";
+  var CLAVE = "bee_sesion", memoria = null;
+
+  function leer() { try { return localStorage.getItem(CLAVE) || memoria; } catch (e) { return memoria; } }
+  function guardar(s) {
+    memoria = s;
+    try { if (s) localStorage.setItem(CLAVE, s); else localStorage.removeItem(CLAVE); } catch (e) {}
+  }
+  function error(mensaje, tipo) { var e = new Error(mensaje); e.tipo = tipo || ""; return e; }
+
+  async function pedir(accion, datos) {
+    if (!DIRECCION) throw error("No se pudo conectar. Escríbenos por WhatsApp.", "red");
+    var corte = new AbortController(), reloj = setTimeout(function () { corte.abort(); }, 40000), r;
+    try {
+      var resp = await fetch(DIRECCION, {
+        method: "POST", credentials: "omit", signal: corte.signal,
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(Object.assign({ accion: accion }, datos))
+      });
+      r = await resp.json();
+    } catch (e) {
+      throw error("No se pudo conectar. Revisa tu internet e inténtalo de nuevo.", "red");
+    } finally { clearTimeout(reloj); }
+    if (!r || !r.ok) {
+      if (r && r.tipo === "sesion") guardar(null);
+      throw error((r && r.error) || "Ocurrió un error. Inténtalo de nuevo.", r && r.tipo);
+    }
+    return r;
+  }
+
+  window.beeCuenta = {
+    haySesion: function () { return !!leer(); },
+    /* d = { modo: "crear" o "entrar", correo, nombre, ref } */
+    pedirCodigo: function (d) { return pedir("pedirCodigo", d); },
+    entrar: async function (correo, codigo) { guardar((await pedir("entrar", { correo: correo, codigo: codigo })).sesion); },
+    datos: function () { return pedir("cuenta", { sesion: leer() }); },
+    salir: function () { guardar(null); },
+    /* Avisa cuando la sesión se abre o se cierra en otra pestaña */
+    alCambiar: function (f) { window.addEventListener("storage", function (e) { if (e.key === CLAVE || e.key === null) { memoria = null; f(); } }); }
   };
 })();
