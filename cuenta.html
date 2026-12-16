@@ -195,7 +195,7 @@ document.getElementById("y").textContent = new Date().getFullYear();
     return '<div class="ph"><div><h2>Hola, ' + esc(p.nombre) + '</h2><p class="sub" style="margin:4px 0 0">' + esc(p.correo) + '</p></div><button type="button" class="btn line" data-act="out">Cerrar sesión</button></div>' +
       '<div class="stats"><div class="st"><span>Servicios contratados</span><b>' + mine.length + '</b></div><div class="st"><span>Total pagado</span><b>' + money(paid) + '</b></div><div class="st hl"><span>Mis referidos</span><b>' + refs.length + "</b></div></div>" +
       '<div class="box"><h3>Mis servicios</h3>' + svc + '<p class="fine">Los servicios los registra BeeSystems cuando se completan y se pagan.</p></div>' +
-      '<div class="box"><h3>Programa de referidos</h3><p>Tu código: <span class="code">' + esc(p.codigo) + '</span>. Recibes el <b>20%</b> de lo que se cobre por cada referido (tope de $40.000 COP por referido). Tu enlace, tus referidos y tus ganancias están en su propia página.</p><div class="crow"><a class="btn" href="referidos.html#panel">Ir a mis referidos</a></div></div>' +
+      '<div class="box"><h3>Programa de referidos</h3><p>Tu código: <span class="code">' + esc(p.codigo) + '</span>. Recibes el <b>20%</b> del primer servicio de cada referido (tope de $40.000 COP por referido). Tu enlace, tus referidos y tus ganancias están en su propia página.</p><div class="crow"><a class="btn" href="referidos.html#panel">Ir a mis referidos</a></div></div>' +
       '<p class="fine" style="text-align:center;margin-top:16px"><a href="https://wa.me/' + WHATSAPP + '">¿Quieres contratar un servicio? Escríbenos por WhatsApp</a></p>';
   }
   async function render(msg) {
