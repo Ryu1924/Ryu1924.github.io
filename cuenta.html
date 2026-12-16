@@ -172,7 +172,8 @@ document.getElementById("y").textContent = new Date().getFullYear();
       '<p class="fine">No necesitas contraseña: te enviamos un código a tu correo.</p></div>';
   }
   function codeView() {
-    return '<div class="authbox"><h2 style="margin-bottom:10px">Revisa tu correo</h2><p style="margin-bottom:16px">Enviamos un código de 6 números a <b style="overflow-wrap:anywhere">' + esc(paso.correo) + '</b>. Si no lo ves, mira en la carpeta de spam.</p>' +
+    return '<div class="authbox"><h2 style="margin-bottom:10px">Revisa tu correo</h2><p style="margin-bottom:16px">Enviamos un código de 6 números a <b style="overflow-wrap:anywhere">' + esc(paso.correo) + '</b>.</p>' +
+      '<p class="hintref" style="margin-bottom:16px"><b>¿No te llegó?</b> Búscalo en <b>spam</b> o <b>correo no deseado</b>. Lo envía <b>BeeSystems</b> y puede tardar un minuto.</p>' +
       '<form id="fCode" novalidate><label for="cc">Código</label><input id="cc" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" style="font-size:1.5rem;letter-spacing:.25em;text-align:center" required>' +
       '<p class="err" role="alert"></p><button class="btn" type="submit">Entrar</button></form>' +
       '<button type="button" class="linkb" data-act="again">Enviar otro código</button><button type="button" class="linkb" data-act="back">Usar otro correo</button></div>';
