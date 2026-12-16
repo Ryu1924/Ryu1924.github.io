@@ -3,7 +3,7 @@
    entrega a cada cliente solo lo suyo. La hoja es privada y su enlace NUNCA va aquí. */
 (function () {
   /* Dirección del programa: la que termina en /exec */
-  var DIRECCION = "https://script.google.com/macros/s/AKfycbxqOal4A_CU2Gym1F-VIBBNUWGpGAltFdJcU3wwhHRV5T9a-qZfpvoauJEDoCNyfw0-/exec";
+  var DIRECCION = "https://script.google.com/macros/s/AKfycbykxF3fI_nQcCvSAjau_M21mGCSSaU5tYPH1sM2OTwcQIFADrF-POIiIONRX1A7POAH/exec";
   var CLAVE = "bee_sesion", memoria = null;
 
   function leer() { try { return localStorage.getItem(CLAVE) || memoria; } catch (e) { return memoria; } }
