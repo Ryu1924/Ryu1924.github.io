@@ -8,6 +8,7 @@
  *  - Apariciones suaves al bajar, cifras que cuentan una vez, preguntas que se abren suave,
  *    paso suave entre páginas y respuesta al tocar los botones.
  *  - El menú compacto (botón «Menú») en pantallas angostas.
+ *  - La barra de desplazamiento de miel (computador con mouse) y el botón para subir al inicio.
  * Todo respeta la opción «reducir movimiento» del sistema. Si este archivo no carga,
  * la página funciona igual, solo que sin estos efectos.
  */
@@ -28,6 +29,11 @@
   var ACT = "a[href],button,[role=button],summary,label,select,input,.btn,.session-top,.part";
   R.classList.add("bs-js");
   if (lite) R.classList.add("bs-lite");
+  /* Barra de miel: solo con mouse y sin colores de alto contraste. Se decide ya, para que nada se corra al cargar */
+  var barMq = W.matchMedia ? W.matchMedia("(hover:hover) and (pointer:fine)") : null;
+  var hcMq = W.matchMedia ? W.matchMedia("(forced-colors:active)") : null;
+  function barOk() { return !!(barMq && barMq.matches && !hcMq.matches); }
+  if (barOk()) R.classList.add("bs-bar");
 
   /* ---------- Estilos comunes ---------- */
   var CSS = [
@@ -45,6 +51,27 @@
     "html.bs-cursor,html.bs-cursor *{cursor:none!important}",
     TXT.split(",").map(function (s) { return "html.bs-cursor " + s; }).join(",") + "{cursor:text!important}",
     "html.bs-cursor .bee{z-index:2147483647}",
+    /* Barra de miel (solo con mouse) y barras pequeñas de las listas */
+    "html.bs-bar{scrollbar-width:none}html.bs-bar::-webkit-scrollbar{display:none}",
+    ".bs-sbar{position:fixed;top:0;right:0;bottom:0;width:16px;z-index:90;touch-action:none;-webkit-user-select:none;user-select:none;view-transition-name:bs-bar}",
+    ".bs-sbar canvas{position:absolute;top:0;right:0;width:26px;pointer-events:none}",
+    "html:not(.bs-bar) .bs-sbar,.bs-sbar[hidden]{display:none}",
+    "html.bs-cursor .bs-sbar{cursor:default!important}",
+    "html.bs-bar body{scrollbar-color:#c47a12 #f3e2bd}html.bs-bar .nav ul{scrollbar-color:#ffb81c #4a3216}",
+    "html.bs-bar .nav{padding-right:12px}html.bs-bar .fija{right:12px}", /* el espacio que ocupa la barra */
+    /* Botón para subir */
+    ".bs-top{position:fixed;right:20px;bottom:18px;z-index:20;width:54px;height:58px;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 4px 7px #0006);visibility:hidden;opacity:0;translate:0 18px;scale:.6;transition:opacity .2s ease,translate .35s cubic-bezier(.3,1.5,.5,1),scale .35s cubic-bezier(.3,1.5,.5,1),bottom .3s ease,visibility 0s linear .35s}",
+    ".bs-top.bs-on{visibility:visible;opacity:1;translate:none;scale:1;transition-delay:0s}",
+    ".bs-top-fab{bottom:86px}",
+    ".bs-top svg{display:block;width:100%;height:100%}",
+    ".bs-top.bs-on:hover{scale:1.08}.bs-top.bs-on:active{scale:.94}",
+    "@keyframes bs-hop{50%{transform:translateY(-5px)}}",
+    ".bs-top:hover .bs-top-a,.bs-top:focus-visible .bs-top-a{animation:bs-hop .7s ease-in-out infinite}",
+    ".bs-menu-open .bs-top{visibility:hidden;opacity:0}",
+    /* Pantallas angostas: al lado del de WhatsApp, y con aire al final para no tapar los enlaces del pie */
+    "@media (max-width:1000px){.bs-top-fab{bottom:18px;right:88px}html.bs-js body:not(.con-fija) footer{padding-bottom:92px}}",
+    "@media (max-width:979px){.fija.ver~.bs-top{bottom:80px}}",
+    "@media (prefers-reduced-motion:reduce){.bs-top,.bs-top.bs-on{transition:none;translate:none}.bs-top.bs-on:hover,.bs-top.bs-on:active{scale:1}.bs-top .bs-top-a{animation:none!important}}",
     ".bs-rv{opacity:0;translate:0 22px}",
     ".bs-rv.bs-in{opacity:1;translate:none;transition:opacity .55s ease var(--bs-d,0s),translate .7s cubic-bezier(.2,.8,.2,1) var(--bs-d,0s)}",
     ".bs-count{font-variant-numeric:tabular-nums}",
@@ -77,7 +104,7 @@
     "  .bs-js .nav.bs-open li{animation:bs-li .32s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 28ms)}",
     "}",
     "@media (prefers-reduced-motion:reduce){.btn,.bs-burger i,.bs-js .nav ul,.bs-js .nav.bs-open ul{transition:none}.bs-js .nav.bs-open li{animation:none}.btn:active{scale:none}}",
-    "@media print{.bee{display:none}.bs-rv{opacity:1!important;translate:none!important}}"
+    "@media print{.bee,.bs-sbar,.bs-top{display:none}.bs-rv{opacity:1!important;translate:none!important}}"
   ].join("\n");
   var st = D.createElement("style");
   st.id = "bs-css";
@@ -175,19 +202,19 @@
     /* Con mouse, la abeja es el puntero: llega volando, se pega a él (su cabeza marca el clic) y
        esconde la flecha. Si el mouse se queda quieto IDLE ms, vuelve la flecha y la abeja se va a pasear. */
     var IDLE = 3000, HX = 16, HY = 6; /* cabeza respecto al centro del dibujo de 54 px, mirando a la izquierda */
-    var cur = 0, chaseT = 0, hov = "", tb = 0, sc = 1, lpx = 0, lpy = 0; /* cur: 0 libre, 1 llegando, 2 es el puntero */
+    var cur = 0, chaseT = 0, hov = "", tb = 0, sd = 34, sc = 1, lpx = 0, lpy = 0; /* cur: 0 libre, 1 llegando, 2 es el puntero */
     function mouseAct(e) { if (e.pointerType === "mouse") { mx = e.clientX; my = e.clientY; mouseT = now(); } }
-    function kind(t) { return !t || !t.closest ? "" : t.closest(TXT) ? "text" : t.closest(ACT) ? "act" : ""; }
+    function kind(t) { return !t || !t.closest ? "" : t.closest(".bs-sbar") ? "bar" : t.closest(TXT) ? "text" : t.closest(ACT) ? "act" : ""; }
     function unlock() {
       if (!cur) return;
       cur = 0; R.classList.remove("bs-cursor");
       if (!cmd) takeOff();
     }
-    /* Dónde va el centro de la abeja para que su cabeza quede en el puntero (o a un lado en los campos de texto) */
+    /* Dónde va el centro de la abeja para que su cabeza quede en el puntero (o a un lado en los campos de texto y en la barra) */
     function goal() {
       var a = rot * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), ux = -HX * face * sc, uy = HY * sc;
       var ax = -(ux * c - uy * s), ay = -(ux * s + uy * c);
-      return [mx + ax + (34 - ax) * tb, my + ay + (-30 - ay) * tb];
+      return [mx + ax + (sd - ax) * tb, my + ay + (-30 - ay) * tb];
     }
     W.addEventListener("pointermove", mouseAct, { passive: true });
     W.addEventListener("wheel", function () { if (cur === 2) mouseT = now(); }, { passive: true });
@@ -271,7 +298,8 @@
         if (cmd.rest && cmd.d < 3) { flying = false; vx = vy = 0; }
       } else if (mouseOn) {
         st = "wander"; hops = 0; pEl = null;
-        tb += ((hov === "text" ? 1 : 0) - tb) * Math.min(1, 0.3 * dt);
+        tb += ((hov === "text" || hov === "bar" ? 1 : 0) - tb) * Math.min(1, 0.3 * dt);
+        sd += ((hov === "bar" ? -46 : 34) - sd) * Math.min(1, 0.3 * dt);
         if (cur !== 2) { /* llega volando; mientras tanto se ve la flecha normal */
           if (!cur) { cur = 1; chaseT = t; }
           var g = goal();
@@ -311,7 +339,7 @@
       }
       /* Dibujo: inclinación, mirada, aleteo y un leve vaivén */
       var spd = Math.sqrt(vx * vx + vy * vy), lock = cur === 2 && !cmd;
-      if (lock) { if (tb > 0.5) face = 1; else if (vx > 1.5) face = -1; else if (vx < -1.5) face = 1; } /* como puntero gira solo con movimientos claros */
+      if (lock) { if (tb > 0.5) face = sd < 0 ? -1 : 1; else if (vx > 1.5) face = -1; else if (vx < -1.5) face = 1; } /* como puntero gira solo con movimientos claros */
       else if (flying) { if (vx > 0.3) face = -1; else if (vx < -0.3) face = 1; }
       var rt = !flying ? 0 : lock ? clamp(vx * 1.2 - vy * 0.8 * face, -20, 20) : clamp(vx * 2.4 - vy * 1.4 * face, -26, 26);
       rot += (rt - rot) * Math.min(1, 0.18 * dt);
@@ -431,9 +459,202 @@
     if (mq.addEventListener) mq.addEventListener("change", onMq); else if (mq.addListener) mq.addListener(onMq);
   }
 
+  /* ---------- Barra de desplazamiento de miel ---------- */
+  /* Solo con mouse: en celulares y tabletas queda la barra del aparato. La página se sigue desplazando
+     de forma normal (rueda, teclado, enlaces); aquí solo se dibuja dónde va y se puede arrastrar.
+     El dibujo corre únicamente mientras algo se mueve. */
+  function initBar() {
+    if (!barMq) return;
+    var box = D.createElement("div"), cv = D.createElement("canvas"), c = cv.getContext && cv.getContext("2d");
+    if (!c || !W.PointerEvent) { barMq = null; R.classList.remove("bs-bar"); return; }
+    box.className = "bs-sbar";
+    box.setAttribute("aria-hidden", "true");
+    box.appendChild(cv);
+    D.body.appendChild(box);
+    var CW = 26, PAD = 3, vh = 0, max = 0, base = 50, dpr = 1, dirty = true, anim = null, one = 0;
+    var ly = W.pageYOffset || 0, s = 0, sv = 0, amp = 0, ph = 0, hot = 0, over = false, grab = null, flash = 0, atEnd = true;
+
+    function measure() {
+      dirty = false;
+      var H = R.scrollHeight, r = Math.min(3, W.devicePixelRatio || 1);
+      vh = R.clientHeight; max = Math.max(0, H - vh);
+      base = clamp(vh * vh / H, 46, 104);
+      box.hidden = max < 4 || vh < 120;
+      var w = Math.round(CW * r), h = Math.round(vh * r);
+      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; cv.style.height = vh + "px"; }
+      dpr = r;
+    }
+    function room() { return Math.max(1, vh - PAD * 2 - base); }
+    function topOf(y) { return PAD + room() * clamp(max ? y / max : 0, 0, 1); }
+
+    /* Celda de panal alargada: punta arriba y punta abajo */
+    function cell(cx, y0, y1, hw, tip) {
+      c.beginPath();
+      c.moveTo(cx, y0); c.lineTo(cx + hw, y0 + tip); c.lineTo(cx + hw, y1 - tip);
+      c.lineTo(cx, y1); c.lineTo(cx - hw, y1 - tip); c.lineTo(cx - hw, y0 + tip);
+      c.closePath();
+    }
+    function comb(L, w, y0, y1) { /* panal de fondo: una celda por fila y dos medias en la siguiente */
+      var e = w / Math.sqrt(3), row = e * 1.5, i = Math.floor(y0 / row), cx = L + w / 2, y;
+      c.beginPath();
+      for (; (y = i * row) < y1 + row; i++) {
+        if (i % 2) { c.moveTo(cx, y - e / 2); c.lineTo(cx, y + e / 2); }
+        else { c.moveTo(cx, y - e); c.lineTo(L + w, y - e / 2); c.moveTo(cx, y - e); c.lineTo(L, y - e / 2); c.moveTo(cx, y + e); c.lineTo(L + w, y + e / 2); c.moveTo(cx, y + e); c.lineTo(L, y + e / 2); }
+      }
+      c.stroke();
+    }
+    function draw(y) {
+      var w = 12 + 3 * hot, L = CW - w, cx = L + w / 2, t0 = topOf(y), t1 = t0 + base, i, g;
+      if (s > 0) t0 = Math.max(1, t0 - s); else t1 = Math.min(vh - 1, t1 - s); /* se estira hacia donde venía */
+      var mid = (t0 + t1) / 2, hw = (w / 2 + 0.5) * (1 - Math.min(0.2, Math.abs(s) / 150));
+      c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      c.clearRect(0, 0, CW, vh);
+      /* Fondo */
+      c.fillStyle = "#2b1a09"; c.fillRect(L, 0, w, vh);
+      c.fillStyle = "#4a3216"; c.fillRect(L, 0, 1, vh);
+      c.lineWidth = 1; c.strokeStyle = "rgba(255,184,28,.2)"; comb(L, w, t1, vh);
+      /* Miel: desde arriba hasta la celda, con la orilla ondulada mientras te mueves */
+      g = c.createLinearGradient(L, 0, CW, 0);
+      g.addColorStop(0, "#f0a41a"); g.addColorStop(0.45, "#dd8c0c"); g.addColorStop(1, "#b96f06");
+      c.fillStyle = g;
+      c.save();
+      c.beginPath(); c.moveTo(CW, 0); c.lineTo(CW, mid);
+      for (i = mid; i > -5; i -= 5) c.lineTo(L + 1 + amp * (0.35 + 0.65 * Math.exp((i - mid) / 200)) * (0.7 + Math.sin(i * 0.1 - ph)), i);
+      c.lineTo(L + 1, 0); c.closePath(); c.fill(); c.clip();
+      c.strokeStyle = "rgba(43,26,9,.22)"; comb(L, w, 0, mid);
+      c.fillStyle = "rgba(255,240,190,.5)"; c.fillRect(L + 2.5 + amp, 0, 1.2, mid);
+      if (flash) { /* al llegar al final, un brillo sube por la miel */
+        var fy = mid * (1 - flash * flash * (3 - 2 * flash)), a = Math.sin(Math.PI * flash);
+        g = c.createLinearGradient(0, fy - 90, 0, fy + 90);
+        g.addColorStop(0, "rgba(255,244,200,0)"); g.addColorStop(0.5, "rgba(255,244,200," + (0.95 * a).toFixed(3) + ")"); g.addColorStop(1, "rgba(255,244,200,0)");
+        c.fillStyle = g; c.fillRect(L, fy - 90, w, 180);
+      }
+      c.restore();
+      /* Gota que cuelga de la celda */
+      var dl = clamp(9 - s * 0.5, 3, 22), dw = w * 0.24, db = Math.min(vh - 2, t1 + dl);
+      if (db > t1 - 2) {
+        c.fillStyle = "#dd8c0c";
+        c.beginPath(); c.moveTo(cx - hw * 0.8, t1 - 6); c.quadraticCurveTo(cx - dw, t1 - 1, cx - dw, db - dw);
+        c.arc(cx, db - dw, dw, Math.PI, 0, true); c.quadraticCurveTo(cx + dw, t1 - 1, cx + hw * 0.8, t1 - 6); c.fill();
+      }
+      /* Celda */
+      var glow = Math.max(hot * 0.55, flash ? Math.sin(Math.PI * flash) : 0);
+      g = c.createLinearGradient(0, t0, 0, t1);
+      g.addColorStop(0, "#ffe07a"); g.addColorStop(0.5, grab !== null ? "#ffd04d" : "#ffc53a"); g.addColorStop(1, "#ffb81c");
+      cell(cx, t0, t1, hw, 6);
+      c.save();
+      if (glow > 0.01) { c.shadowColor = "rgba(255,200,60," + Math.min(1, glow * 1.3).toFixed(3) + ")"; c.shadowBlur = 12 * glow * dpr; }
+      c.fillStyle = g; c.fill();
+      c.restore();
+      c.lineWidth = 1.5; c.lineJoin = "round"; c.strokeStyle = "#2b1a09"; c.stroke();
+      c.fillStyle = "#2b1a09";
+      for (i = -1; i < 2; i++) { cell(cx, mid + i * 9 - 3.2, mid + i * 9 + 3.2, 2.8, 1.6); c.globalAlpha = i ? 0.45 : 0.85; c.fill(); }
+      c.globalAlpha = 1;
+    }
+
+    function step(t, dt) {
+      if (dirty) measure();
+      var y = W.pageYOffset || 0, v = (y - ly) / Math.max(dt, 0.5), k = Math.min(1, 0.22 * dt), end = max > vh * 0.5 && y >= max - 2;
+      ly = y;
+      sv = (sv + (clamp(v * 0.45, -30, 30) - s) * 0.16 * dt) * Math.pow(0.74, dt);
+      s += sv * dt;
+      var am = Math.min(3, Math.abs(v) * 0.14);
+      amp = am > amp ? amp + (am - amp) * k : amp * Math.pow(0.95, dt);
+      ph += (v < 0 ? -1 : 1) * (0.16 + Math.min(0.2, Math.abs(v) * 0.006)) * dt;
+      hot += ((over || grab !== null ? 1 : 0) - hot) * k;
+      if (end && !atEnd && !flash) flash = 0.001;
+      atEnd = end;
+      if (flash) { flash += dt * 16.7 / 950; if (flash >= 1) flash = 0; }
+      var goal = over || grab !== null ? 1 : 0;
+      if (!v && !flash && Math.abs(s) < 0.06 && Math.abs(sv) < 0.06 && amp < 0.05 && Math.abs(hot - goal) < 0.01) {
+        s = sv = amp = 0; hot = goal;
+        anim.stop(); anim = null;
+      }
+      if (!box.hidden) draw(y);
+    }
+    function still() { /* «reducir movimiento»: solo se dibuja dónde va */
+      one = 0;
+      if (dirty) measure();
+      hot = over || grab !== null ? 1 : 0;
+      if (!box.hidden) draw(W.pageYOffset || 0);
+    }
+    function wake() {
+      if (!R.classList.contains("bs-bar")) return;
+      if (reduce) { if (!one) one = requestAnimationFrame(still); }
+      else if (!anim) anim = loop(null, step);
+    }
+    function remeasure() { dirty = true; wake(); }
+
+    /* Arrastrar la celda, o mantener el clic en la barra para ir de a una pantalla */
+    var pageT = 0, pageDir = 0, py = 0;
+    function go(y, how) { W.scrollTo({ top: y, behavior: how }); }
+    function pager(first) {
+      var a = topOf(W.pageYOffset || 0);
+      if (pageDir > 0 ? py <= a + base : py >= a) return;
+      go((W.pageYOffset || 0) + pageDir * vh * 0.88, reduce ? "instant" : "smooth");
+      pageT = setTimeout(pager, first ? 450 : 180);
+    }
+    function release() { clearTimeout(pageT); pageDir = 0; if (grab !== null) { grab = null; wake(); } }
+    box.addEventListener("pointerenter", function () { over = true; wake(); });
+    box.addEventListener("pointerleave", function () { over = false; wake(); });
+    box.addEventListener("mousedown", function (e) { e.preventDefault(); }); /* no quita el foco ni selecciona texto */
+    box.addEventListener("pointerdown", function (e) {
+      if (e.button || !max) return;
+      if (dirty) measure();
+      try { box.setPointerCapture(e.pointerId); } catch (er) {}
+      release();
+      py = e.clientY;
+      var a = topOf(W.pageYOffset || 0);
+      if (py >= a - 2 && py <= a + base + 2) { grab = py - a; go(W.pageYOffset || 0, "instant"); wake(); }
+      else { pageDir = py < a ? -1 : 1; pager(true); }
+    });
+    box.addEventListener("pointermove", function (e) {
+      py = e.clientY;
+      if (grab !== null) go((py - grab - PAD) / room() * max, "instant");
+    });
+    box.addEventListener("pointerup", release);
+    box.addEventListener("pointercancel", release);
+    box.addEventListener("lostpointercapture", release);
+
+    function sync() { R.classList.toggle("bs-bar", barOk()); remeasure(); }
+    [barMq, hcMq].forEach(function (m) { if (m.addEventListener) m.addEventListener("change", sync); else if (m.addListener) m.addListener(sync); });
+    W.addEventListener("scroll", wake, { passive: true });
+    W.addEventListener("resize", remeasure);
+    W.addEventListener("load", remeasure);
+    W.addEventListener("pageshow", remeasure);
+    if (W.ResizeObserver) new ResizeObserver(remeasure).observe(D.body);
+    sync();
+  }
+
+  /* ---------- Botón para subir al inicio ---------- */
+  function initTop() {
+    var b = D.createElement("button"), on = false;
+    b.type = "button";
+    b.className = "bs-top" + (D.querySelector(".fab") ? " bs-top-fab" : ""); /* encima del botón de WhatsApp */
+    b.setAttribute("aria-label", "Subir al inicio de la página");
+    b.title = "Subir";
+    b.innerHTML = '<svg viewBox="0 0 48 52" aria-hidden="true"><path d="M24 3l20 11.5v23L24 49 4 37.5v-23z" fill="#ffb81c" stroke="#2b1a09" stroke-width="3" stroke-linejoin="round"/><path class="bs-top-a" d="M24 37V17M15 25.5l9-9 9 9" fill="none" stroke="#2b1a09" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    D.body.appendChild(b);
+    function look() {
+      var v = (W.pageYOffset || 0) > W.innerHeight * 0.8;
+      if (v !== on) { on = v; b.classList.toggle("bs-on", v); }
+    }
+    b.addEventListener("click", function (e) {
+      W.scrollTo({ top: 0, behavior: reduce ? "instant" : "smooth" });
+      var l = !e.detail && D.querySelector(".nav .logo"); /* con teclado, el foco también sube */
+      if (l) l.focus({ preventScroll: true });
+    });
+    W.addEventListener("scroll", look, { passive: true });
+    W.addEventListener("resize", look);
+    W.addEventListener("pageshow", look);
+    look();
+  }
+
   /* ---------- Arranque ---------- */
   function ready() {
     try { initMenu(); } catch (e) { setTimeout(function () { throw e; }, 0); }
+    try { initBar(); } catch (e) { R.classList.remove("bs-bar"); setTimeout(function () { throw e; }, 0); }
+    try { initTop(); } catch (e) { setTimeout(function () { throw e; }, 0); }
     try { Bee.bee = initBee(); } catch (e) { setTimeout(function () { throw e; }, 0); }
     try { initReveal(); } catch (e) { setTimeout(function () { throw e; }, 0); }
     try { initCount(); } catch (e) { setTimeout(function () { throw e; }, 0); }
