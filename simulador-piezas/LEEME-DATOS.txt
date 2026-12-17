@@ -1,0 +1,55 @@
+DATOS DE PIEZAS DEL SIMULADOR BEESYSTEMS
+========================================
+
+Origen y licencia
+-----------------
+Los archivos de esta carpeta contienen datos de BuildCores OpenDB
+(https://github.com/buildcores/buildcores-open-db), versión del 5 de octubre de 2026
+(commit ef7e601b78875a931a4ad9fa1ccce7000f3e5ecf), publicada bajo la licencia
+Open Data Commons Attribution License (ODC-By) 1.0:
+https://opendatacommons.org/licenses/by/1-0/
+
+Las versiones de OpenDB posteriores a esa fecha usan otra licencia; no se usan aquí.
+
+Cambios hechos por BeeSystems
+-----------------------------
+- Traducción al español de tipos, colores y nombres de campos.
+- Filtro: quedan fuera las piezas para procesadores de antes de 2011, las de
+  servidor, la RAM DDR2 y la de portátil, los discos SAS/U.2/mSATA y los
+  ventiladores de menos de 80 mm.
+- Los modelos que solo cambian de color se juntan en uno con la lista de colores.
+- Los valores imposibles de la base (por ejemplo, un chasis con 9 mm para la
+  tarjeta gráfica) se dejan como "sin dato".
+- Datos que la base no trae se completan con estimaciones marcadas en el campo
+  "est" o explicadas al inicio de cada archivo: espacio para disipador según el
+  ancho del chasis, montajes de ventiladores típicos por tipo de chasis, calor que
+  saca cada disipador según su tipo y tamaño, caudal típico de ventiladores según
+  su tamaño y consumo máximo de procesadores según las reglas de Intel y AMD.
+- Rendimiento de procesadores y gráficas: no viene de OpenDB. Usa los mismos
+  índices de simulador-datos.js (PassMark y Notebookcheck, listas del 12 de
+  diciembre de 2026).
+
+Archivos
+--------
+procesadores.js  procesadores de escritorio agregados (y socket y consumo de los
+                 de simulador-datos.js, en "complementos")
+graficas.js      chips gráficos agregados (y consumo de los de simulador-datos.js)
+tarjetas.js      versiones de cada marca de las tarjetas gráficas
+placas.js        placas base
+chasis.js        chasis
+fuentes.js       fuentes de poder
+disipadores.js   disipadores de procesador
+ventiladores.js  ventiladores de chasis
+ram.js           memorias RAM
+discos.js        discos
+
+Cada archivo trae "campos" (los nombres de las columnas) y "filas" (una pieza por
+línea). La página carga cada archivo solo cuando se abre ese selector.
+
+Cómo se actualizan
+------------------
+Se generan con las herramientas de BeeSystems (piezas.py y revisar-piezas.js), no
+se editan a mano.
+
+Las marcas mencionadas pertenecen a sus dueños. No se usan logos ni imágenes
+oficiales.

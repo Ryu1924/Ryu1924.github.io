@@ -1,0 +1,1293 @@
+{
+ "nota": "FPS publicados por Notebookcheck (notebookcheck.net, consultado el 12 de diciembre de 2026) para gráficas que NO se usaron al ajustar el modelo. Warzone = Call of Duty: Black Ops 7 y FC 26 = EA Sports FC 25 (mismo motor). indiceProcesadorPrueba = índice por núcleo supuesto del equipo de prueba.",
+ "puntos": [
+  {
+   "grafica": "uhd770",
+   "juego": "cs2",
+   "resolucion": "1080p",
+   "calidad": "baja",
+   "fps": 51.7,
+   "indiceProcesadorPrueba": 120
+  },
+  {
+   "grafica": "uhd770",
+   "juego": "cs2",
+   "resolucion": "1080p",
+   "calidad": "media",
+   "fps": 34.0,
+   "indiceProcesadorPrueba": 120
+  },
+  {
+   "grafica": "uhd770",
+   "juego": "cs2",
+   "resolucion": "1080p",
+   "calidad": "alta",
+   "fps": 17.6,
+   "indiceProcesadorPrueba": 120
+  },
+  {
+   "grafica": "arc-b390",
+   "juego": "cs2",
+   "resolucion": "1080p",
+   "calidad": "ultra",
+   "fps": 54.7,
+   "indiceProcesadorPrueba": 120
+  },
+  {
+   "grafica": "arc-b390",
+   "juego": "cs2",
+   "resolucion": "1440p",
+   "calidad": "ultra",
+   "fps": 41.2,
+   "indiceProcesadorPrueba": 120
+  },
+  {
+   "grafica": "arc-b390",
+   "juego": "cs2",
+   "resolucion": "4k",
+   "calidad": "ultra",
+   "fps": 17.8,
+   "indiceProcesadorPrueba": 120
+  },
+  {
+   "grafica": "rx6700xt",
+   "juego": "cs2",
+   "resolucion": "1080p",
+   "calidad": "baja",
+   "fps": 349.0,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx6700xt",
+   "juego": "cs2",
+   "resolucion": "1080p",
+   "calidad": "media",
+   "fps": 347.0,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx6700xt",
+   "juego": "cs2",
+   "resolucion": "1080p",
+   "calidad": "alta",
+   "fps": 250.0,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx6700xt",
+   "juego": "cs2",
+   "resolucion": "1080p",
+   "calidad": "ultra",
+   "fps": 162.0,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx6700xt",
+   "juego": "cs2",
+   "resolucion": "1440p",
+   "calidad": "ultra",
+   "fps": 126.4,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx6700xt",
+   "juego": "cs2",
+   "resolucion": "4k",
+   "calidad": "ultra",
+   "fps": 64.8,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx7600",
+   "juego": "cs2",
+   "resolucion": "1080p",
+   "calidad": "baja",
+   "fps": 348.0,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx7600",
+   "juego": "cs2",
+   "resolucion": "1080p",
+   "calidad": "media",
+   "fps": 336.0,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx7600",
+   "juego": "cs2",
+   "resolucion": "1080p",
+   "calidad": "alta",
+   "fps": 219.0,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx7600",
+   "juego": "cs2",
+   "resolucion": "1080p",
+   "calidad": "ultra",
+   "fps": 138.0,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx7600",
+   "juego": "cs2",
+   "resolucion": "1440p",
+   "calidad": "ultra",
+   "fps": 89.6,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx7600",
+   "juego": "cs2",
+   "resolucion": "4k",
+   "calidad": "ultra",
+   "fps": 44.1,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "uhd770",
+   "juego": "cyberpunk",
+   "resolucion": "1080p",
+   "calidad": "baja",
+   "fps": 8.98,
+   "indiceProcesadorPrueba": 120
+  },
+  {
+   "grafica": "uhd770",
+   "juego": "cyberpunk",
+   "resolucion": "1080p",
+   "calidad": "media",
+   "fps": 6.88,
+   "indiceProcesadorPrueba": 120
+  },
+  {
+   "grafica": "uhd770",
+   "juego": "cyberpunk",
+   "resolucion": "1080p",
+   "calidad": "alta",
+   "fps": 5.98,
+   "indiceProcesadorPrueba": 120
+  },
+  {
+   "grafica": "uhd770",
+   "juego": "cyberpunk",
+   "resolucion": "1080p",
+   "calidad": "ultra",
+   "fps": 5.2,
+   "indiceProcesadorPrueba": 120
+  },
+  {
+   "grafica": "arc-b390",
+   "juego": "cyberpunk",
+   "resolucion": "1080p",
+   "calidad": "baja",
+   "fps": 77.2,
+   "indiceProcesadorPrueba": 120
+  },
+  {
+   "grafica": "arc-b390",
+   "juego": "cyberpunk",
+   "resolucion": "1080p",
+   "calidad": "media",
+   "fps": 62.7,
+   "indiceProcesadorPrueba": 120
+  },
+  {
+   "grafica": "arc-b390",
+   "juego": "cyberpunk",
+   "resolucion": "1080p",
+   "calidad": "alta",
+   "fps": 53.8,
+   "indiceProcesadorPrueba": 120
+  },
+  {
+   "grafica": "arc-b390",
+   "juego": "cyberpunk",
+   "resolucion": "1080p",
+   "calidad": "ultra",
+   "fps": 44.8,
+   "indiceProcesadorPrueba": 120
+  },
+  {
+   "grafica": "arc-b390",
+   "juego": "cyberpunk",
+   "resolucion": "1440p",
+   "calidad": "ultra",
+   "fps": 28.3,
+   "indiceProcesadorPrueba": 120
+  },
+  {
+   "grafica": "gtx1050ti",
+   "juego": "cyberpunk",
+   "resolucion": "1080p",
+   "calidad": "baja",
+   "fps": 29.3,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "gtx1050ti",
+   "juego": "cyberpunk",
+   "resolucion": "1080p",
+   "calidad": "media",
+   "fps": 22.7,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "gtx1050ti",
+   "juego": "cyberpunk",
+   "resolucion": "1080p",
+   "calidad": "alta",
+   "fps": 19.2,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "gtx1650",
+   "juego": "cyberpunk",
+   "resolucion": "1080p",
+   "calidad": "baja",
+   "fps": 50.4,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "gtx1650",
+   "juego": "cyberpunk",
+   "resolucion": "1080p",
+   "calidad": "media",
+   "fps": 38.9,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "gtx1650",
+   "juego": "cyberpunk",
+   "resolucion": "1080p",
+   "calidad": "alta",
+   "fps": 31.8,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "gtx1650",
+   "juego": "cyberpunk",
+   "resolucion": "1080p",
+   "calidad": "ultra",
+   "fps": 26.3,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx6700xt",
+   "juego": "cyberpunk",
+   "resolucion": "1080p",
+   "calidad": "baja",
+   "fps": 159.0,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx6700xt",
+   "juego": "cyberpunk",
+   "resolucion": "1080p",
+   "calidad": "media",
+   "fps": 123.2,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx6700xt",
+   "juego": "cyberpunk",
+   "resolucion": "1080p",
+   "calidad": "alta",
+   "fps": 103.5,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx6700xt",
+   "juego": "cyberpunk",
+   "resolucion": "1080p",
+   "calidad": "ultra",
+   "fps": 90.7,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx6700xt",
+   "juego": "cyberpunk",
+   "resolucion": "1440p",
+   "calidad": "ultra",
+   "fps": 53.9,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx6700xt",
+   "juego": "cyberpunk",
+   "resolucion": "4k",
+   "calidad": "ultra",
+   "fps": 20.6,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx7600",
+   "juego": "cyberpunk",
+   "resolucion": "1080p",
+   "calidad": "baja",
+   "fps": 135.2,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx7600",
+   "juego": "cyberpunk",
+   "resolucion": "1080p",
+   "calidad": "media",
+   "fps": 107.5,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx7600",
+   "juego": "cyberpunk",
+   "resolucion": "1080p",
+   "calidad": "alta",
+   "fps": 90.1,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx7600",
+   "juego": "cyberpunk",
+   "resolucion": "1080p",
+   "calidad": "ultra",
+   "fps": 81.0,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx7600",
+   "juego": "cyberpunk",
+   "resolucion": "1440p",
+   "calidad": "ultra",
+   "fps": 50.5,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx7600",
+   "juego": "cyberpunk",
+   "resolucion": "4k",
+   "calidad": "ultra",
+   "fps": 21.6,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx9060xt",
+   "juego": "cyberpunk",
+   "resolucion": "1080p",
+   "calidad": "baja",
+   "fps": 205.9,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx9060xt",
+   "juego": "cyberpunk",
+   "resolucion": "1080p",
+   "calidad": "media",
+   "fps": 163.7,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx9060xt",
+   "juego": "cyberpunk",
+   "resolucion": "1080p",
+   "calidad": "alta",
+   "fps": 129.9,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx9060xt",
+   "juego": "cyberpunk",
+   "resolucion": "1080p",
+   "calidad": "ultra",
+   "fps": 116.6,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx9060xt",
+   "juego": "cyberpunk",
+   "resolucion": "1440p",
+   "calidad": "ultra",
+   "fps": 74.05,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx9060xt",
+   "juego": "cyberpunk",
+   "resolucion": "4k",
+   "calidad": "ultra",
+   "fps": 32.0,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx9070",
+   "juego": "cyberpunk",
+   "resolucion": "1080p",
+   "calidad": "baja",
+   "fps": 284.0,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx9070",
+   "juego": "cyberpunk",
+   "resolucion": "1080p",
+   "calidad": "media",
+   "fps": 237.0,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx9070",
+   "juego": "cyberpunk",
+   "resolucion": "1080p",
+   "calidad": "alta",
+   "fps": 196.2,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx9070",
+   "juego": "cyberpunk",
+   "resolucion": "1080p",
+   "calidad": "ultra",
+   "fps": 178.6,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx9070",
+   "juego": "cyberpunk",
+   "resolucion": "1440p",
+   "calidad": "ultra",
+   "fps": 119.2,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx9070",
+   "juego": "cyberpunk",
+   "resolucion": "4k",
+   "calidad": "ultra",
+   "fps": 55.7,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "arc-b390",
+   "juego": "valorant",
+   "resolucion": "1080p",
+   "calidad": "alta",
+   "fps": 149.0,
+   "indiceProcesadorPrueba": 120
+  },
+  {
+   "grafica": "arc-b390",
+   "juego": "valorant",
+   "resolucion": "1440p",
+   "calidad": "ultra",
+   "fps": 95.9,
+   "indiceProcesadorPrueba": 120
+  },
+  {
+   "grafica": "arc-b390",
+   "juego": "valorant",
+   "resolucion": "4k",
+   "calidad": "ultra",
+   "fps": 45.1,
+   "indiceProcesadorPrueba": 120
+  },
+  {
+   "grafica": "gtx1650",
+   "juego": "valorant",
+   "resolucion": "1080p",
+   "calidad": "baja",
+   "fps": 341.7,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "gtx1650",
+   "juego": "valorant",
+   "resolucion": "1080p",
+   "calidad": "media",
+   "fps": 291.8,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "gtx1650",
+   "juego": "valorant",
+   "resolucion": "1080p",
+   "calidad": "alta",
+   "fps": 260.1,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "gtx1650",
+   "juego": "valorant",
+   "resolucion": "1440p",
+   "calidad": "ultra",
+   "fps": 176.6,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "gtx1650",
+   "juego": "valorant",
+   "resolucion": "4k",
+   "calidad": "ultra",
+   "fps": 82.8,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "arc-b390",
+   "juego": "rdr2",
+   "resolucion": "1080p",
+   "calidad": "ultra",
+   "fps": 51.3,
+   "indiceProcesadorPrueba": 120
+  },
+  {
+   "grafica": "gtx1050ti",
+   "juego": "rdr2",
+   "resolucion": "1080p",
+   "calidad": "baja",
+   "fps": 75.0,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "gtx1050ti",
+   "juego": "rdr2",
+   "resolucion": "1080p",
+   "calidad": "media",
+   "fps": 34.8,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "gtx1050ti",
+   "juego": "rdr2",
+   "resolucion": "1080p",
+   "calidad": "alta",
+   "fps": 22.3,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "gtx1050ti",
+   "juego": "rdr2",
+   "resolucion": "1080p",
+   "calidad": "ultra",
+   "fps": 14.3,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "gtx1650",
+   "juego": "rdr2",
+   "resolucion": "1080p",
+   "calidad": "baja",
+   "fps": 105.0,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "gtx1650",
+   "juego": "rdr2",
+   "resolucion": "1080p",
+   "calidad": "media",
+   "fps": 52.2,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "gtx1650",
+   "juego": "rdr2",
+   "resolucion": "1080p",
+   "calidad": "alta",
+   "fps": 33.7,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "gtx1650",
+   "juego": "rdr2",
+   "resolucion": "1080p",
+   "calidad": "ultra",
+   "fps": 21.75,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "gtx1650",
+   "juego": "rdr2",
+   "resolucion": "1440p",
+   "calidad": "ultra",
+   "fps": 17.1,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "gtx1050ti",
+   "juego": "apex",
+   "resolucion": "1080p",
+   "calidad": "baja",
+   "fps": 128.0,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "gtx1050ti",
+   "juego": "apex",
+   "resolucion": "1080p",
+   "calidad": "media",
+   "fps": 55.6,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "gtx1050ti",
+   "juego": "apex",
+   "resolucion": "1080p",
+   "calidad": "alta",
+   "fps": 46.7,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "gtx1050ti",
+   "juego": "apex",
+   "resolucion": "1080p",
+   "calidad": "ultra",
+   "fps": 45.0,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "gtx1050ti",
+   "juego": "apex",
+   "resolucion": "1440p",
+   "calidad": "ultra",
+   "fps": 28.8,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "gtx1050ti",
+   "juego": "apex",
+   "resolucion": "4k",
+   "calidad": "ultra",
+   "fps": 14.1,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "gtx1650",
+   "juego": "apex",
+   "resolucion": "1080p",
+   "calidad": "baja",
+   "fps": 144.0,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "gtx1650",
+   "juego": "apex",
+   "resolucion": "1080p",
+   "calidad": "media",
+   "fps": 100.5,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "gtx1650",
+   "juego": "apex",
+   "resolucion": "1080p",
+   "calidad": "alta",
+   "fps": 73.0,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "gtx1650",
+   "juego": "apex",
+   "resolucion": "1080p",
+   "calidad": "ultra",
+   "fps": 69.15,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "gtx1650",
+   "juego": "apex",
+   "resolucion": "1440p",
+   "calidad": "ultra",
+   "fps": 49.5,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "gtx1650",
+   "juego": "apex",
+   "resolucion": "4k",
+   "calidad": "ultra",
+   "fps": 27.05,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "gtx1050ti",
+   "juego": "fortnite",
+   "resolucion": "1080p",
+   "calidad": "alta",
+   "fps": 65.0,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "gtx1050ti",
+   "juego": "fortnite",
+   "resolucion": "1080p",
+   "calidad": "ultra",
+   "fps": 44.8,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "gtx1050ti",
+   "juego": "fortnite",
+   "resolucion": "4k",
+   "calidad": "ultra",
+   "fps": 12.5,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "gtx1650",
+   "juego": "fortnite",
+   "resolucion": "1080p",
+   "calidad": "baja",
+   "fps": 250.0,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "gtx1650",
+   "juego": "fortnite",
+   "resolucion": "1080p",
+   "calidad": "media",
+   "fps": 211.0,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "gtx1650",
+   "juego": "fortnite",
+   "resolucion": "1080p",
+   "calidad": "alta",
+   "fps": 85.0,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "gtx1650",
+   "juego": "fortnite",
+   "resolucion": "1080p",
+   "calidad": "ultra",
+   "fps": 61.0,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "gtx1650",
+   "juego": "fortnite",
+   "resolucion": "1440p",
+   "calidad": "ultra",
+   "fps": 41.7,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "gtx1650",
+   "juego": "fortnite",
+   "resolucion": "4k",
+   "calidad": "ultra",
+   "fps": 11.3,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "uhd770",
+   "juego": "gtav",
+   "resolucion": "1080p",
+   "calidad": "baja",
+   "fps": 102.4,
+   "indiceProcesadorPrueba": 120
+  },
+  {
+   "grafica": "uhd770",
+   "juego": "gtav",
+   "resolucion": "1080p",
+   "calidad": "media",
+   "fps": 90.8,
+   "indiceProcesadorPrueba": 120
+  },
+  {
+   "grafica": "uhd770",
+   "juego": "gtav",
+   "resolucion": "1080p",
+   "calidad": "alta",
+   "fps": 12.3,
+   "indiceProcesadorPrueba": 120
+  },
+  {
+   "grafica": "uhd770",
+   "juego": "gtav",
+   "resolucion": "1080p",
+   "calidad": "ultra",
+   "fps": 6.15,
+   "indiceProcesadorPrueba": 120
+  },
+  {
+   "grafica": "arc-b390",
+   "juego": "gtav",
+   "resolucion": "1080p",
+   "calidad": "baja",
+   "fps": 176.55,
+   "indiceProcesadorPrueba": 120
+  },
+  {
+   "grafica": "arc-b390",
+   "juego": "gtav",
+   "resolucion": "1080p",
+   "calidad": "media",
+   "fps": 171.0,
+   "indiceProcesadorPrueba": 120
+  },
+  {
+   "grafica": "arc-b390",
+   "juego": "gtav",
+   "resolucion": "1080p",
+   "calidad": "alta",
+   "fps": 99.7,
+   "indiceProcesadorPrueba": 120
+  },
+  {
+   "grafica": "arc-b390",
+   "juego": "gtav",
+   "resolucion": "1080p",
+   "calidad": "ultra",
+   "fps": 43.15,
+   "indiceProcesadorPrueba": 120
+  },
+  {
+   "grafica": "arc-b390",
+   "juego": "gtav",
+   "resolucion": "1440p",
+   "calidad": "ultra",
+   "fps": 31.2,
+   "indiceProcesadorPrueba": 120
+  },
+  {
+   "grafica": "gtx1050ti",
+   "juego": "gtav",
+   "resolucion": "1080p",
+   "calidad": "baja",
+   "fps": 176.0,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "gtx1050ti",
+   "juego": "gtav",
+   "resolucion": "1080p",
+   "calidad": "media",
+   "fps": 169.0,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "gtx1050ti",
+   "juego": "gtav",
+   "resolucion": "1080p",
+   "calidad": "alta",
+   "fps": 88.8,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "gtx1050ti",
+   "juego": "gtav",
+   "resolucion": "1080p",
+   "calidad": "ultra",
+   "fps": 38.8,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "gtx1050ti",
+   "juego": "gtav",
+   "resolucion": "1440p",
+   "calidad": "ultra",
+   "fps": 29.4,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "gtx1050ti",
+   "juego": "gtav",
+   "resolucion": "4k",
+   "calidad": "ultra",
+   "fps": 27.8,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "gtx1650",
+   "juego": "gtav",
+   "resolucion": "1080p",
+   "calidad": "baja",
+   "fps": 179.3,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "gtx1650",
+   "juego": "gtav",
+   "resolucion": "1080p",
+   "calidad": "media",
+   "fps": 176.3,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "gtx1650",
+   "juego": "gtav",
+   "resolucion": "1080p",
+   "calidad": "alta",
+   "fps": 109.25,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "gtx1650",
+   "juego": "gtav",
+   "resolucion": "1080p",
+   "calidad": "ultra",
+   "fps": 53.35,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "gtx1650",
+   "juego": "gtav",
+   "resolucion": "1440p",
+   "calidad": "ultra",
+   "fps": 39.9,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "gtx1650",
+   "juego": "gtav",
+   "resolucion": "4k",
+   "calidad": "ultra",
+   "fps": 32.95,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx6700xt",
+   "juego": "gtav",
+   "resolucion": "1080p",
+   "calidad": "baja",
+   "fps": 188.1,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx6700xt",
+   "juego": "gtav",
+   "resolucion": "1080p",
+   "calidad": "media",
+   "fps": 187.3,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx6700xt",
+   "juego": "gtav",
+   "resolucion": "1080p",
+   "calidad": "alta",
+   "fps": 185.9,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx6700xt",
+   "juego": "gtav",
+   "resolucion": "1080p",
+   "calidad": "ultra",
+   "fps": 137.0,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx6700xt",
+   "juego": "gtav",
+   "resolucion": "1440p",
+   "calidad": "ultra",
+   "fps": 102.4,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx6700xt",
+   "juego": "gtav",
+   "resolucion": "4k",
+   "calidad": "ultra",
+   "fps": 101.5,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx7600",
+   "juego": "gtav",
+   "resolucion": "1080p",
+   "calidad": "baja",
+   "fps": 187.8,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx7600",
+   "juego": "gtav",
+   "resolucion": "1080p",
+   "calidad": "media",
+   "fps": 188.0,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx7600",
+   "juego": "gtav",
+   "resolucion": "1080p",
+   "calidad": "alta",
+   "fps": 186.7,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx7600",
+   "juego": "gtav",
+   "resolucion": "1080p",
+   "calidad": "ultra",
+   "fps": 112.9,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx7600",
+   "juego": "gtav",
+   "resolucion": "1440p",
+   "calidad": "ultra",
+   "fps": 77.4,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx7600",
+   "juego": "gtav",
+   "resolucion": "4k",
+   "calidad": "ultra",
+   "fps": 82.3,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx9060xt",
+   "juego": "gtav",
+   "resolucion": "1080p",
+   "calidad": "baja",
+   "fps": 187.9,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx9060xt",
+   "juego": "gtav",
+   "resolucion": "1080p",
+   "calidad": "media",
+   "fps": 187.7,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx9060xt",
+   "juego": "gtav",
+   "resolucion": "1080p",
+   "calidad": "alta",
+   "fps": 187.7,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx9060xt",
+   "juego": "gtav",
+   "resolucion": "1080p",
+   "calidad": "ultra",
+   "fps": 120.0,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx9060xt",
+   "juego": "gtav",
+   "resolucion": "1440p",
+   "calidad": "ultra",
+   "fps": 83.4,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx9060xt",
+   "juego": "gtav",
+   "resolucion": "4k",
+   "calidad": "ultra",
+   "fps": 91.4,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "arc-b390",
+   "juego": "fc26",
+   "resolucion": "1080p",
+   "calidad": "ultra",
+   "fps": 68.5,
+   "indiceProcesadorPrueba": 120
+  },
+  {
+   "grafica": "arc-b390",
+   "juego": "warzone",
+   "resolucion": "1080p",
+   "calidad": "baja",
+   "fps": 131.0,
+   "indiceProcesadorPrueba": 120
+  },
+  {
+   "grafica": "arc-b390",
+   "juego": "warzone",
+   "resolucion": "1080p",
+   "calidad": "media",
+   "fps": 81.0,
+   "indiceProcesadorPrueba": 120
+  },
+  {
+   "grafica": "arc-b390",
+   "juego": "warzone",
+   "resolucion": "1080p",
+   "calidad": "alta",
+   "fps": 61.0,
+   "indiceProcesadorPrueba": 120
+  },
+  {
+   "grafica": "arc-b390",
+   "juego": "warzone",
+   "resolucion": "1080p",
+   "calidad": "ultra",
+   "fps": 21.0,
+   "indiceProcesadorPrueba": 120
+  },
+  {
+   "grafica": "gtx1650",
+   "juego": "warzone",
+   "resolucion": "1080p",
+   "calidad": "baja",
+   "fps": 64.0,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "gtx1650",
+   "juego": "warzone",
+   "resolucion": "1080p",
+   "calidad": "media",
+   "fps": 56.0,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "gtx1650",
+   "juego": "warzone",
+   "resolucion": "1080p",
+   "calidad": "alta",
+   "fps": 40.0,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx6700xt",
+   "juego": "warzone",
+   "resolucion": "1080p",
+   "calidad": "baja",
+   "fps": 193.0,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx6700xt",
+   "juego": "warzone",
+   "resolucion": "1080p",
+   "calidad": "media",
+   "fps": 168.0,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx6700xt",
+   "juego": "warzone",
+   "resolucion": "1080p",
+   "calidad": "alta",
+   "fps": 129.0,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx6700xt",
+   "juego": "warzone",
+   "resolucion": "1080p",
+   "calidad": "ultra",
+   "fps": 36.0,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx6700xt",
+   "juego": "warzone",
+   "resolucion": "1440p",
+   "calidad": "ultra",
+   "fps": 22.0,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx9060xt",
+   "juego": "warzone",
+   "resolucion": "1080p",
+   "calidad": "baja",
+   "fps": 248.0,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx9060xt",
+   "juego": "warzone",
+   "resolucion": "1080p",
+   "calidad": "media",
+   "fps": 222.0,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx9060xt",
+   "juego": "warzone",
+   "resolucion": "1080p",
+   "calidad": "alta",
+   "fps": 173.0,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx9060xt",
+   "juego": "warzone",
+   "resolucion": "1080p",
+   "calidad": "ultra",
+   "fps": 58.0,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx9060xt",
+   "juego": "warzone",
+   "resolucion": "1440p",
+   "calidad": "ultra",
+   "fps": 38.0,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx9060xt",
+   "juego": "warzone",
+   "resolucion": "4k",
+   "calidad": "ultra",
+   "fps": 19.0,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx9070",
+   "juego": "warzone",
+   "resolucion": "1080p",
+   "calidad": "baja",
+   "fps": 325.0,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx9070",
+   "juego": "warzone",
+   "resolucion": "1080p",
+   "calidad": "media",
+   "fps": 290.0,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx9070",
+   "juego": "warzone",
+   "resolucion": "1080p",
+   "calidad": "alta",
+   "fps": 234.0,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx9070",
+   "juego": "warzone",
+   "resolucion": "1080p",
+   "calidad": "ultra",
+   "fps": 87.0,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx9070",
+   "juego": "warzone",
+   "resolucion": "1440p",
+   "calidad": "ultra",
+   "fps": 58.0,
+   "indiceProcesadorPrueba": 143
+  },
+  {
+   "grafica": "rx9070",
+   "juego": "warzone",
+   "resolucion": "4k",
+   "calidad": "ultra",
+   "fps": 31.0,
+   "indiceProcesadorPrueba": 143
+  }
+ ]
+}

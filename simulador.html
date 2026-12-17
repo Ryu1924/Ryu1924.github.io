@@ -1,0 +1,2350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador de PC: ¿mi PC corre Revit, Fortnite o Cyberpunk? | BeeSystems</title>
+<meta name="description" content="Simulador gratuito de BeeSystems: elige las piezas de tu computador y mira cuántos FPS daría en Fortnite, Valorant, Cyberpunk y otros juegos, y si corre Revit, AutoCAD, Lumion o Premiere. Te decimos qué pieza frena el equipo y qué mejorar primero.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 2l19 11v22L24 46 5 35V13z' fill='%23ffb81c' stroke='%23ffb81c' stroke-width='4' stroke-linejoin='round'/%3E%3Cellipse cx='22' cy='16' rx='5' ry='9' transform='rotate(-18 22 22)' fill='%23fff'/%3E%3Cellipse cx='31' cy='16' rx='5' ry='9' transform='rotate(18 31 22)' fill='%23fff'/%3E%3Cellipse cx='26' cy='29' rx='11' ry='8.5' fill='%232b1a09'/%3E%3Crect x='22' y='22' width='3.4' height='14' fill='%23ffb81c'/%3E%3Crect x='28' y='22' width='3.4' height='14' fill='%23ffb81c'/%3E%3Ccircle cx='13.5' cy='29' r='5' fill='%232b1a09'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+
+:root{--ink:#2b1a09;--paper:#fff8ea;--white:#fff;--line:#ecd9b0;--blue:#a85f00;--tag:#ffb81c;--tag-ink:#2b1a09;--ok:#0b8f6f;--muted:#6b5a45;--wa:#128c4a;--head:"Bricolage Grotesque","Trebuchet MS",sans-serif;--body:"Source Sans 3","Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font:18px/1.55 var(--body);color:var(--ink);background:var(--paper)}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+h1,h2,h3,h4{font-family:var(--head);line-height:1.12;margin:0}
+h1{font-size:clamp(2.1rem,6vw,3.5rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.6rem,4vw,2.3rem);font-weight:700;letter-spacing:-.01em}
+h3{font-size:1.25rem;font-weight:700}
+p{margin:0}
+.sub{margin:10px 0 26px;color:var(--muted)}
+.fine{font-size:.88rem;color:var(--muted);margin-top:12px}
+svg.i{width:1.2em;height:1.2em;flex:none}
+svg.s{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:8px;font:600 1rem var(--body);text-decoration:none;background:var(--tag);color:var(--tag-ink);border:2px solid var(--tag);cursor:pointer;text-align:center}
+.btn:hover{background:#ffd04d}
+.btn:disabled{opacity:.6;cursor:default}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.line{background:transparent;border-color:var(--ink);color:var(--ink)}
+.btn.line:hover{background:var(--ink);color:#fff}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:#fff}
+.btn.wa:hover{background:#0e7440}
+.nav{position:sticky;top:0;z-index:10;background:var(--ink);color:#fff;border-bottom:1px solid #4a3216}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:9px 0;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:800;font-size:1.3rem;color:#fff;text-decoration:none}
+.logo svg{width:36px;height:36px}
+.nav ul{display:flex;gap:4px;margin:0;padding:0;list-style:none;flex-wrap:wrap}
+.nav li a{display:block;padding:8px 9px;border-radius:6px;color:#f1e3c6;text-decoration:none;font-weight:600;font-size:.92rem}
+.nav li a:hover{background:#4a3216;color:#fff}
+.nav li a[aria-current="page"]{background:#4a3216;color:#fff}
+.nav li a.navcta,.nav li a.navcta:hover{background:var(--tag);color:var(--tag-ink)}
+.nav li a.navcta:hover{background:#ffd04d}
+.hero{background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97'%3E%3Cpath d='M28 0l28 16.17v32.33L28 64.67 0 48.5V16.17zM28 64.67V97' fill='none' stroke='%23ffb81c' stroke-opacity='.14' stroke-width='1.5'/%3E%3C/svg%3E");color:#fff;padding:48px 0 56px}
+.hero .lead{margin:16px 0 0;font-size:1.2rem;color:#ecdcbc;max-width:40em}
+.bee{position:fixed;left:0;top:0;z-index:100;pointer-events:none;will-change:transform}
+.bee svg{display:block;filter:drop-shadow(0 0 7px #ffb81c) drop-shadow(0 3px 3px #0007)}
+.wing{transform-box:fill-box;transform-origin:50% 100%;animation:flap .16s ease-in-out infinite alternate}
+@keyframes flap{to{transform:scaleY(.45)}}
+footer{padding:26px 0 40px;text-align:center;color:var(--muted);font-size:.92rem}
+@media (prefers-reduced-motion:reduce){.wing{animation:none}.bee{display:none}}
+@media (max-width:520px){.logo{width:100%}.nav li a{padding:7px 9px}}
+
+
+/* ---------- Simulador ---------- */
+[hidden]{display:none!important}
+.aviso-est{display:flex;gap:10px;align-items:flex-start;margin:18px 0 0;padding:10px 14px;border:1px solid #6b4a1f;border-radius:10px;background:#3a250f;color:#f1e3c6;font-size:.95rem;max-width:46em}
+.aviso-prog{margin:12px 0 0;padding:10px 14px;border-radius:10px;background:var(--tag);color:var(--tag-ink);font-weight:600;max-width:46em}
+.sec{padding:40px 0;border-bottom:1px solid var(--line);scroll-margin-top:64px}
+.sec:last-of-type{border-bottom:0}
+.sec h2{margin-bottom:6px}
+.card{background:var(--white);border:2px solid var(--ink);border-radius:16px;padding:18px}
+@media (min-width:700px){.card{padding:24px}}
+.fila-tipo{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+.seg button{font:600 1rem var(--body);padding:9px 18px;border:0;background:#fff;color:var(--ink);cursor:pointer;min-height:44px}
+.seg button+button{border-left:2px solid var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.chico{padding:8px 14px;font-size:.95rem}
+.campo{display:flex;flex-direction:column;gap:6px;min-width:0}
+.campo>label,.campo>.lbl{font-weight:600;font-size:.95rem}
+.grid2{display:grid;gap:16px;margin-top:16px}
+@media (min-width:720px){.grid2{grid-template-columns:1fr 1fr}}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+select{font:inherit;font-size:1rem;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-height:46px;width:100%}
+select:disabled{background:#f6efe0;color:var(--muted)}
+.elegir{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:52px;padding:9px 14px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:1rem;text-align:left;cursor:pointer}
+.elegir:hover{border-color:var(--ink)}
+.elegir:disabled{cursor:default;background:#f6efe0;color:var(--muted)}
+.elegir:disabled:hover{border-color:var(--line)}
+.elegir .nom{display:block;font-weight:600;line-height:1.3}
+.elegir .det{display:block;font-size:.85rem;color:var(--muted);line-height:1.3;margin-top:2px}
+.elegir .fl{flex:none;width:1.1em;height:1.1em}
+.elegir.vacio .nom{font-weight:400;color:var(--muted)}
+.quitar{align-self:flex-start;background:none;border:0;padding:2px 0;color:var(--blue);font:600 .9rem var(--body);text-decoration:underline;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:8px 14px;border:2px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:600 .95rem var(--body);cursor:pointer;min-height:40px}
+.chip:hover{border-color:var(--ink);background:#fff3d6}
+.chip[aria-pressed="true"]{border-color:var(--ink);background:var(--tag)}
+.nota{font-size:.9rem;color:var(--muted);margin-top:6px}
+.alerta{font-size:.9rem;color:#8a1f17;margin-top:4px;font-weight:600}
+.detecta{margin:0 0 16px;padding:12px 16px;border-radius:12px;background:#fff3d6;border:2px dashed var(--ink);font-size:.95rem}
+.detecta ul{margin:6px 0;padding-left:20px}
+.detecta .btn{margin-top:8px}
+details.torre{margin-top:20px;border:2px dashed var(--ink);border-radius:14px;background:#fffdf7}
+details.torre>summary{padding:14px 18px;cursor:pointer;font-family:var(--head);font-weight:700;font-size:1.12rem;line-height:1.3}
+details.torre>summary span{display:block;font:400 .9rem var(--body);color:var(--muted);margin-top:2px}
+.torre-in{padding:0 18px 18px}
+.torre-in>.nota{margin-top:0}
+.vent{display:grid;grid-template-columns:1fr;gap:8px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;margin-bottom:8px}
+@media (min-width:720px){.vent{grid-template-columns:minmax(0,2fr) 7em minmax(0,1.4fr) auto;align-items:center}}
+.revision{margin-top:18px;display:grid;gap:12px}
+@media (min-width:720px){.revision{grid-template-columns:1fr 1fr}}
+.rbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.rbox h3{font-size:1.05rem;margin-bottom:8px}
+.rbox ul{margin:0;padding:0;list-style:none}
+.rbox li{position:relative;padding:4px 0 4px 26px;font-size:.95rem}
+.rbox li::before{position:absolute;left:0;top:4px;font-weight:800}
+.rbox li.err::before{content:"✕";color:#b3261e}
+.rbox li.av::before{content:"!";color:#a85f00;left:6px}
+.rbox li.ok::before{content:"✓";color:var(--ok)}
+.rbox li.inf::before{content:"•";color:var(--muted);left:6px}
+.rbox.ancho{grid-column:1/-1}
+.niveles{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
+.niv{display:inline-flex;flex-direction:column;padding:6px 12px;border-radius:10px;font-size:.85rem;line-height:1.25}
+.niv b{font-size:1rem}
+.cal0{background:#dbeafe;color:#1e3a8a}.cal1{background:#d1fae5;color:#065f46}.cal2{background:#ffedd5;color:#9a3412}.cal3{background:#b3261e;color:#fff}
+/* resultados */
+.res{display:grid;gap:20px}
+@media (min-width:980px){.res{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}.panel{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto}}
+.tabs{display:flex;gap:6px;border-bottom:2px solid var(--ink);margin-bottom:14px}
+.tabs button{font:700 1rem var(--head);padding:10px 14px;border:2px solid transparent;border-bottom:0;border-radius:10px 10px 0 0;background:transparent;color:var(--muted);cursor:pointer;margin-bottom:-2px;min-height:46px}
+.tabs button[aria-selected="true"]{background:#fff;border-color:var(--ink);color:var(--ink)}
+.tabs button:hover{color:var(--ink)}
+.item{background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;transition:border-color .2s,box-shadow .2s}
+.item.sel{border-color:var(--ink);box-shadow:4px 4px 0 var(--tag)}
+.item-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.item h3{font-size:1.1rem}
+.item h3 small{font:400 .85rem var(--body);color:var(--muted)}
+.item-mid{display:flex;justify-content:space-between;gap:10px 14px;align-items:flex-end;flex-wrap:wrap;margin-top:8px}
+.item .val{font-size:.95rem;color:var(--muted)}
+.item .val b{font:800 1.5rem var(--head);color:var(--ink);margin-right:2px}
+.item .ctl{display:flex;flex-direction:column;gap:2px;font-size:.85rem;font-weight:600;color:var(--muted);min-width:11em}
+.item .ctl select{min-height:40px;padding:6px 10px}
+.item-act{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-top:8px}
+.item-act .btn{flex:none}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:700;font-size:.85rem;white-space:nowrap}
+.n0{background:#b3261e;color:#fff}.n1{background:#c2410c;color:#fff}.n2{background:#ffb81c;color:#2b1a09}.n3{background:#0b8f6f;color:#fff}.n4{background:#086b53;color:#fff}.n5{background:#2b1a09;color:#ffd04d}
+.barra{position:relative;height:10px;border-radius:99px;background:#f3e6c8;margin:10px 0 4px}
+.barra i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;transition:width .4s}
+.barra .m60{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);opacity:.55}
+.b0 i{background:#b3261e}.b1 i{background:#c2410c}.b2 i{background:#e0a100}.b3 i{background:#0b8f6f}.b4 i,.b5 i{background:#086b53}
+details.porque{flex:1 1 14em;min-width:0}
+details.porque>summary{cursor:pointer;font-weight:600;color:var(--blue);padding:6px 0}
+.porque-in{font-size:.93rem;color:var(--muted);padding:4px 0 2px}
+.porque-in p{margin:0 0 6px}
+.porque-in ul{margin:0 0 6px;padding-left:18px}
+.porque-in b{color:var(--ink)}
+.intro-p{font-size:.92rem;color:var(--muted);margin:0 0 12px}
+/* panel */
+.panel{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:18px;scroll-margin-top:80px}
+.panel h3{font-size:1.2rem}
+.panel h4{font-family:var(--head);font-size:1rem;margin:16px 0 6px}
+.panel .sub2{font-size:.9rem;color:var(--muted);margin-top:2px}
+.gauge{display:block;width:100%;max-width:260px;margin:12px auto 0}
+.gauge text{font:600 11px var(--body);fill:#6b5a45}
+.aguja{transform-origin:100px 100px;transform-box:view-box;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.grande{text-align:center;margin-top:4px}
+.grande b{display:block;font:800 1.9rem var(--head);line-height:1.1}
+.grande .pill{margin-top:6px}
+.usos .u{display:grid;grid-template-columns:7.6em 1fr 3em;gap:8px;align-items:center;font-size:.92rem;margin:7px 0}
+.usos .ub{height:9px;border-radius:99px;background:#f3e6c8;position:relative;overflow:hidden}
+.usos .ub i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:#0b8f6f}
+.usos .ub i.alto{background:#e0a100}.usos .ub i.tope{background:#b3261e}
+.usos .u b{text-align:right}
+.mejoras{margin:0;padding:0;list-style:none;counter-reset:m}
+.mejoras li{counter-increment:m;position:relative;padding:10px 12px 10px 44px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:#fffdf7}
+.mejoras li::before{content:counter(m);position:absolute;left:12px;top:10px;width:22px;height:22px;border-radius:50%;background:var(--tag);color:var(--tag-ink);font:800 .85rem/22px var(--head);text-align:center}
+.mejoras b{display:block}
+.mejoras span{display:block;font-size:.88rem;color:var(--muted)}
+.mejoras .mas{display:inline-block;margin-top:2px;font-weight:700;color:var(--ok)}
+.panel .btn.wa{width:100%;margin-top:16px}
+/* «Así se vería» */
+.asi canvas{display:block;width:100%;border-radius:10px;border:1px solid var(--line);background:#fff8ea}
+.asi .asi-cv{height:112px;margin-top:8px}
+.asi .asi-ft{height:96px}
+.asi .asi-l{font-size:.85rem;font-weight:600;color:var(--muted);margin:10px 0 4px}
+/* Tu PC por dentro */
+.dentro{padding:14px}
+@media (min-width:700px){.dentro{padding:20px}}
+.v-barra{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:12px}
+.v-estado{margin:0;font-size:.92rem;font-weight:600;color:#8a4a00}
+.vista{position:relative;border:2px solid var(--line);border-radius:14px;background:#fffdf7;overflow:hidden}
+.v2d svg{display:block;width:100%;height:auto;max-height:72vh;margin:0 auto}
+.v2d text{font:600 1.7px var(--body);fill:#6b5a45}
+.v2d .v-mas{font:700 2.6px var(--body);fill:#a85f00;text-anchor:middle}
+.v2d .v-q{text-anchor:middle;fill:#7a3f33}
+.v2d .v-alerta{fill:#b3261e;font-weight:800}
+.v2d .pz{cursor:pointer}
+.v2d .pz:hover{opacity:.82}
+.v-flujo{animation:vflujo 1s linear infinite}
+@keyframes vflujo{to{stroke-dashoffset:-3}}
+.v-rotor{animation:vgiro 1.4s linear infinite}
+@keyframes vgiro{to{transform:rotate(360deg)}}
+.v2d.parado .v-flujo,.v2d.parado .v-rotor{animation-play-state:paused}
+.v3d{position:relative;height:min(72vh,560px);min-height:320px;touch-action:none;cursor:grab}
+.v3d.plano{height:min(56vh,420px);min-height:280px}
+.v3d canvas{display:block;width:100%;height:100%}
+.v3d:active{cursor:grabbing}
+.v-ayuda3d{position:absolute;left:8px;right:8px;bottom:8px;margin:0;font-size:.8rem;color:var(--muted);text-align:center;pointer-events:none}
+.v3d-tip{position:absolute;z-index:2;pointer-events:none;background:var(--ink);color:#fff;font-size:.85rem;padding:5px 9px;border-radius:8px;transform:translate(-50%,-140%);white-space:nowrap;max-width:90%;overflow:hidden;text-overflow:ellipsis}
+.v-ley{list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;padding:0;margin:12px 0 0;font-size:.88rem;color:var(--muted)}
+.v-ley li{display:flex;align-items:center;gap:7px}
+.ley-aire{width:34px;height:8px;border-radius:9px;background:linear-gradient(90deg,#3b8cff,#7fc8a9,#ffb81c,#e2412b)}
+.ley-quieto{width:18px;height:14px;border-radius:3px;background:repeating-linear-gradient(45deg,#d9a89c 0 2px,transparent 2px 5px);border:1px dashed #b86b5a}
+.ley-brillo{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle,#f97316 0,#f9731600 72%)}
+.ley-hueco{width:16px;height:16px;border:2px dashed #a85f00;border-radius:4px;background:#ffb81c24}
+.v-partes{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:14px}
+.v-partes .lbl{margin:0;font-weight:600;font-size:.95rem}
+.v-t{font-size:1.05rem;margin-top:16px}
+.v-aire{margin:6px 0 0;padding-left:20px;font-size:.95rem}
+.v-aire li{margin:3px 0}
+/* barra fija en el celular */
+.fija{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:8px;align-items:center;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--ink);color:#fff;border-top:2px solid var(--tag);transform:translateY(110%);transition:transform .3s;visibility:hidden}
+.fija.ver{transform:none;visibility:visible}
+.fija-txt{flex:1;min-width:0;font-size:.9rem;line-height:1.25}
+.fija-txt b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fija .btn{padding:8px 12px;font-size:.92rem;flex:none}
+.fija .btn.wa{width:44px;padding:8px}
+@media (min-width:980px){.fija{display:none}}
+/* lista para elegir */
+dialog.picker{border:0;padding:0;border-radius:16px;width:min(680px,calc(100vw - 24px));height:min(86vh,780px);max-height:none;background:var(--paper);color:var(--ink);box-shadow:0 20px 60px #0007;overflow:hidden}
+dialog.picker[open]{display:flex;flex-direction:column}
+dialog.picker::backdrop{background:#2b1a09b8}
+@media (max-width:640px){dialog.picker{width:100vw;max-width:100vw;height:100%;max-height:100%;border-radius:0;margin:0}}
+.pk-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;background:var(--ink);color:#fff}
+.pk-head h2{font-size:1.2rem;color:#fff}
+.pk-x{width:44px;height:44px;border-radius:10px;border:2px solid #5c3d16;background:transparent;color:#fff;font:700 1.2rem var(--body);cursor:pointer;flex:none}
+.pk-x:hover{background:#4a3216}
+.pk-busca{padding:12px 16px 4px}
+.pk-busca input[type=search]{width:100%;font:inherit;font-size:1rem;padding:11px 14px;border:2px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);min-height:48px}
+.pk-filtro{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:.92rem}
+.pk-filtro input{width:20px;height:20px;accent-color:var(--ink)}
+.pk-ayuda{font-size:.85rem;color:var(--muted);margin-top:6px}
+.pk-lista{list-style:none;margin:0;padding:6px 10px 16px;overflow:auto;flex:1}
+.pk-lista li{padding:9px 12px;border-radius:10px;cursor:pointer;border:2px solid transparent;line-height:1.3}
+.pk-lista li:hover{background:#fff3d6}
+.pk-lista li.act{background:#ffe9b0;border-color:var(--ink)}
+.pk-lista li[aria-selected="true"] .pk-n::after{content:"  ✓ elegido";color:var(--ok);font-weight:700;font-size:.85rem}
+.pk-lista .pk-n{display:block;font-weight:600}
+.pk-lista .det{display:block;font-size:.85rem;color:var(--muted)}
+.pk-lista .pk-pista{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;background:var(--ok);color:#fff;font-size:.75rem;font-weight:700}
+.pk-lista li.pk-msg{cursor:default;color:var(--muted)}
+.pk-lista li.pk-msg:hover{background:none}
+/* textos */
+.como{max-width:820px}
+.como h3{margin:22px 0 6px;font-size:1.12rem}
+.como p,.como li{color:var(--muted)}
+.como p{margin-bottom:10px}
+.como ul{margin:6px 0 12px;padding-left:20px}
+.como li{margin:4px 0}
+.fuentes{font-size:.92rem}
+.faq{max-width:820px}
+.faq details{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:13px 18px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:600}
+.faq details p{margin-top:8px;color:var(--muted)}
+.cta{background:var(--ink);color:#fff;border-radius:16px;padding:34px 24px;text-align:center;border:2px solid var(--tag);margin:30px 0 10px}
+.cta p{color:#ecdcbc;margin:10px auto 20px;max-width:34em}
+.marcas{font-size:.85rem;color:var(--muted);margin:14px 0 0}
+@media (max-width:979px){body.con-fija footer{padding-bottom:96px}}
+@media (prefers-reduced-motion:reduce){.aguja,.barra i,.fija,.item{transition:none}.v-rotor,.v-flujo{animation:none}}
+</style>
+<script src="sitio.js"></script>
+</head>
+<body>
+<div class="bee" id="bee" aria-hidden="true"><svg viewBox="0 0 48 48" width="54" height="54"><g transform="rotate(-18 22 22)"><ellipse class="wing" cx="22" cy="16" rx="5" ry="9" fill="#fff" fill-opacity=".9" stroke="#2b1a09" stroke-width=".9"/></g><g transform="rotate(18 31 22)"><ellipse class="wing" cx="31" cy="16" rx="5" ry="9" fill="#fff" fill-opacity=".9" stroke="#2b1a09" stroke-width=".9"/></g><ellipse cx="26" cy="29" rx="11" ry="8.5" fill="#ffb81c" stroke="#2b1a09" stroke-width="1.6"/><rect x="22" y="22" width="3.400" height="14" fill="#2b1a09"/><rect x="28" y="22" width="3.400" height="14" fill="#2b1a09"/><circle cx="13.500" cy="29" r="5" fill="#ffb81c" stroke="#2b1a09" stroke-width="1.600"/><circle cx="12" cy="28" r="1.200" fill="#2b1a09"/><path d="M11 25.500L8 21.500M15.500 25L14 20.500" stroke="#2b1a09" stroke-width="1.500" stroke-linecap="round" fill="none"/><path d="M36.500 26.500l5 2.500-5 2.500z" fill="#2b1a09"/></svg></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 48 48"><path d="M24 2l19 11v22L24 46 5 35V13z" fill="#ffb81c" stroke="#ffb81c" stroke-width="4" stroke-linejoin="round"/><ellipse cx="22" cy="16" rx="5" ry="9" transform="rotate(-18 22 22)" fill="#fff"/><ellipse cx="31" cy="16" rx="5" ry="9" transform="rotate(18 31 22)" fill="#fff"/><ellipse cx="26" cy="29" rx="11" ry="8.5" fill="#2b1a09"/><rect x="22" y="22" width="3.4" height="14" fill="#ffb81c"/><rect x="28" y="22" width="3.4" height="14" fill="#ffb81c"/><circle cx="13.5" cy="29" r="5" fill="#2b1a09"/><path d="M11 25.500L8 21.500M15.500 25L14 20.500" stroke="#2b1a09" stroke-width="1.500" stroke-linecap="round" fill="none"/><path d="M36.500 26.500l5 2.500-5 2.500z" fill="#2b1a09"/></symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><image href="data:image/png;base64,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" width="24" height="24"/></symbol>
+</svg>
+<nav class="nav" aria-label="Principal">
+  <div class="wrap bar">
+    <a class="logo" href="index.html"><svg aria-hidden="true"><use href="#logo"/></svg>BeeSystems</a>
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="productos.html">Productos</a></li>
+      <li><a href="index.html#plan">Plan anual</a></li>
+      <li><a href="index.html#nosotros">Nosotros</a></li>
+      <li><a href="index.html#contacto">Contacto</a></li>
+      <li><a href="computador.html">Aprende</a></li>
+      <li><a href="simulador.html" aria-current="page">Simulador</a></li>
+      <li><a href="referidos.html">Referidos</a></li>
+      <li><a class="navcta" href="cuenta.html">Mi cuenta</a></li>
+    </ul>
+  </div>
+</nav>
+<header class="hero">
+  <div class="wrap">
+    <h1>Simulador: ¿tu PC aguanta ese juego o programa?</h1>
+    <p class="lead">Elige las piezas de tu computador, o uno de los equipos de ejemplo, y mira cuántos FPS darían 12 juegos populares y qué tan bien correrían 13 programas de trabajo como Revit, AutoCAD o Lumion. Te decimos qué pieza frena el equipo y qué conviene mejorar primero.</p>
+    <p class="aviso-est"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Es una estimación orientativa; el rendimiento real depende de controladores, temperatura y versión del programa.</span></p>
+    <p class="aviso-prog" id="avisoProg" hidden></p>
+  </div>
+</header>
+<main class="wrap">
+
+<section class="sec" id="equipo" aria-labelledby="t-equipo">
+  <h2 id="t-equipo">1. Tu equipo</h2>
+  <p class="sub">Empieza con un equipo de ejemplo o elige pieza por pieza. Puedes cambiar todo cuando quieras: los resultados se actualizan solos.</p>
+  <div class="card">
+    <div class="fila-tipo">
+      <div class="seg" role="group" aria-label="Tipo de equipo">
+        <button type="button" data-tipo="escritorio" aria-pressed="true">Escritorio</button>
+        <button type="button" data-tipo="portatil" aria-pressed="false">Portátil</button>
+      </div>
+      <button type="button" class="btn line chico" id="btnDetectar"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Detectar mi equipo</button>
+    </div>
+    <div class="detecta" id="detecta" role="status" hidden></div>
+    <div class="campo">
+      <span class="lbl" id="l-ej">Equipos de ejemplo</span>
+      <div class="chips" id="ejemplos" role="group" aria-labelledby="l-ej"></div>
+    </div>
+    <div class="grid2">
+      <div class="campo">
+        <span class="lbl" id="l-cpu">Procesador</span>
+        <button type="button" class="elegir" id="bCpu" aria-haspopup="dialog" aria-describedby="l-cpu"></button>
+      </div>
+      <div class="campo">
+        <span class="lbl" id="l-gpu">Tarjeta gráfica</span>
+        <button type="button" class="elegir" id="bGpu" aria-haspopup="dialog" aria-describedby="l-gpu"></button>
+        <p class="alerta" id="sinGraficos" hidden>Este procesador no trae gráficos integrados: elige una tarjeta gráfica.</p>
+      </div>
+      <div class="campo">
+        <label for="sRam">Memoria RAM</label>
+        <div class="duo"><select id="sRam"></select><select id="sMod" aria-label="Módulos de RAM"></select></div>
+        <p class="nota" id="notaRam" hidden></p>
+      </div>
+      <div class="campo">
+        <label for="sAlm">Almacenamiento (disco)</label>
+        <select id="sAlm"></select>
+        <p class="nota" id="notaAlm" hidden></p>
+      </div>
+      <div class="campo">
+        <label for="sRes">Pantalla</label>
+        <div class="duo"><select id="sRes"></select><select id="sHz" aria-label="Frecuencia de la pantalla"></select></div>
+      </div>
+    </div>
+    <details class="torre" id="torre">
+      <summary>Arma la torre pieza por pieza<span>Opcional: placa base, chasis, fuente de poder, disipador, ventiladores y modelos exactos de RAM, disco y tarjeta.</span></summary>
+      <div class="torre-in">
+        <p class="nota">Con estas piezas revisamos si todo encaja, qué fuente necesitas y si el equipo se calienta. Las listas tienen miles de modelos: escribe para buscar.</p>
+        <div class="grid2" id="torrePiezas"></div>
+        <div class="campo" style="margin-top:16px">
+          <span class="lbl">Ventiladores del chasis</span>
+          <div id="vents"></div>
+          <button type="button" class="btn line chico" id="addVent" style="align-self:flex-start">+ Agregar ventiladores</button>
+        </div>
+        <div class="revision" id="revision"></div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section class="sec" id="resultados" aria-labelledby="t-res">
+  <h2 id="t-res">2. Resultados</h2>
+  <p class="sub" id="resumenEq">Elige tu equipo arriba para ver los resultados.</p>
+  <noscript><p class="detecta">El simulador necesita JavaScript activado para calcular los resultados.</p></noscript>
+  <div class="res">
+    <div>
+      <div class="tabs" role="tablist" aria-label="Tipo de resultado">
+        <button type="button" role="tab" id="tab-j" aria-controls="pan-j" aria-selected="true">Juegos</button>
+        <button type="button" role="tab" id="tab-p" aria-controls="pan-p" aria-selected="false" tabindex="-1">Programas de trabajo</button>
+      </div>
+      <div role="tabpanel" id="pan-j" aria-labelledby="tab-j" tabindex="0">
+        <p class="intro-p">Cada juego empieza en la calidad más alta que llega a 60 FPS (o a la frecuencia de tu pantalla, si es menor). Cámbiala para ver otras.</p>
+        <div id="listaJ"></div>
+      </div>
+      <div role="tabpanel" id="pan-p" aria-labelledby="tab-p" tabindex="0" hidden>
+        <p class="intro-p">Puntaje de 0 a 100 frente a lo recomendado. Proyecto liviano: planos y modelos pequeños. Mediano: el trabajo normal de una oficina. Pesado: modelos grandes, escenas complejas y render.</p>
+        <div id="listaP"></div>
+      </div>
+    </div>
+    <aside class="panel" id="panel" aria-labelledby="t-panel" tabindex="-1"><h3 id="t-panel">Análisis</h3></aside>
+  </div>
+</section>
+
+<section class="sec" id="dentro" aria-labelledby="t-dentro">
+  <h2 id="t-dentro">3. Tu PC por dentro</h2>
+  <p class="sub">Mira dónde va cada pieza, por dónde entra y sale el aire y qué tanto trabaja cada pieza con el juego o programa que elegiste. Toca una pieza para cambiarla.</p>
+  <div class="card dentro" id="vCaja">
+    <div class="v-barra">
+      <div class="seg" role="group" aria-label="Cómo ver el computador">
+        <button type="button" id="vBtn2d" aria-pressed="true">Dibujo</button>
+        <button type="button" id="vBtn3d" aria-pressed="false">3D</button>
+      </div>
+      <p class="v-estado" id="vEstado" role="status" hidden></p>
+    </div>
+    <div class="vista">
+      <div class="v2d" id="vista2d"></div>
+      <div class="v3d" id="vista3d" hidden><p class="v-ayuda3d">Arrastra para girar · usa la rueda o dos dedos para acercar · toca una pieza para cambiarla</p></div>
+    </div>
+    <ul class="v-ley" aria-label="Cómo leer el dibujo">
+      <li><span class="ley-aire" aria-hidden="true"></span>Aire: azul es frío, naranja tibio y rojo caliente</li>
+      <li><span class="ley-quieto" aria-hidden="true"></span>Zona con poco aire</li>
+      <li><span class="ley-brillo" aria-hidden="true"></span>Brillo: qué tanto trabaja la pieza; su color es su calor</li>
+      <li><span class="ley-hueco" aria-hidden="true"></span>Espacio libre para un ventilador: tócalo para agregar</li>
+    </ul>
+    <div class="v-partes"><span class="lbl" id="l-vpartes">Cambiar:</span><div class="chips" id="vPartes" role="group" aria-labelledby="l-vpartes"></div></div>
+    <h3 class="v-t">Lo que muestra</h3>
+    <ul class="v-aire" id="vAire"></ul>
+  </div>
+  <div class="card" id="vPortatil" hidden><p>La vista por dentro es para computadores de escritorio. En un portátil las piezas van muy juntas y casi todas soldadas: elige «Escritorio» arriba para verla.</p></div>
+</section>
+
+<section class="sec como" id="como" aria-labelledby="t-como">
+  <h2 id="t-como">Cómo calculamos esto</h2>
+  <p>El simulador no prueba tu computador: compara sus piezas con datos públicos de rendimiento y con los requisitos oficiales de cada juego y programa. Los datos se reunieron el 12 de diciembre de 2026.</p>
+  <h3>Procesadores y tarjetas gráficas</h3>
+  <p>A cada pieza le damos un índice propio de rendimiento. Entre los procesadores, el AMD Ryzen 5 5600 vale 100 (por núcleo y con todos sus núcleos); entre las tarjetas gráficas, la NVIDIA GeForce RTX 3060 de 12 GB vale 100. Los índices salen de los puntajes públicos de PassMark (procesadores) y de 3DMark Time Spy publicados por Notebookcheck (gráficas). No copiamos tablas de otros sitios: calculamos nuestros propios números.</p>
+  <h3>Juegos</h3>
+  <p>Calculamos los FPS que permite la tarjeta gráfica según la resolución y la calidad, y los que permite el procesador según cuántos núcleos usa el juego. El resultado es el menor de los dos, y baja si falta RAM o memoria de video, si los gráficos integrados tienen un solo módulo de RAM o si el juego pide SSD y el equipo tiene disco duro. Mostramos un rango de más o menos 15 %.</p>
+  <p>Ajustamos el cálculo con FPS medidos por Notebookcheck. Al compararlo con 161 mediciones de tarjetas que no usamos para ajustarlo, 7 de cada 10 quedan a menos de 20 % del valor real.</p>
+  <p>Juegos incluidos: Fortnite, Valorant, League of Legends, Counter-Strike 2, Minecraft (Java Edition), Roblox, GTA V (Enhanced), Call of Duty: Warzone, EA Sports FC 26, Apex Legends, Cyberpunk 2077 y Red Dead Redemption 2.</p>
+  <h3>Programas de trabajo</h3>
+  <p>Comparamos el equipo con los requisitos oficiales mínimos y recomendados de cada programa y le damos más peso a la pieza que más importa en cada uno: por ejemplo, la velocidad por núcleo del procesador en Revit y AutoCAD, o la tarjeta gráfica en Lumion y Enscape. Para proyectos pesados usamos un nivel más alto que el recomendado. También revisamos lo obligatorio: RAM y memoria de video mínimas, Windows de 64 bits o Windows 11, y trazado de rayos cuando el programa lo exige.</p>
+  <p>Programas incluidos: Office y navegador, AutoCAD, Revit, Civil 3D, SketchUp, Lumion, Enscape, 3ds Max, Photoshop, Premiere Pro, After Effects, DaVinci Resolve y Blender.</p>
+  <h3>Calor y fuente de poder (torres de escritorio)</h3>
+  <p>Comparamos lo que calienta cada pieza, en vatios, con lo que sacan el disipador y los ventiladores del chasis. No damos grados: damos niveles (Fresco, Tibio, Caliente y Muy caliente). Si el procesador o la tarjeta se pasan, avisamos que «se frena por calor» y bajamos los FPS. La fuente recomendada suma el consumo del procesador, la tarjeta y el resto del equipo, con un margen de 30 % (40 % en tarjetas muy potentes, que tienen picos de consumo).</p>
+  <h3>Tu PC por dentro y «Así se vería»</h3>
+  <p>El dibujo y la vista 3D ubican cada pieza con sus medidas publicadas o, si no las hay, con medidas típicas de su tipo. El aire va de los ventiladores que lo meten a los que lo sacan y se calienta al pasar cerca del procesador y de la tarjeta gráfica. Es una guía para entender el flujo, no una simulación exacta del aire. Las zonas con poco aire son las partes del chasis por donde casi no pasa ninguna corriente.</p>
+  <p>«Así se vería» mueve una abeja a los FPS calculados, sin pasar de los que muestra tu pantalla. Los tirones aparecen cuando falta RAM o memoria de video, o cuando el juego pide SSD y el equipo tiene disco duro.</p>
+  <h3>Lo que hay que saber</h3>
+  <ul>
+    <li>En Valorant y GTA V las mediciones publicadas varían mucho, así que el resultado es menos preciso.</li>
+    <li>De Minecraft, Roblox y League of Legends casi no hay mediciones publicadas: sus resultados son estimaciones nuestras.</li>
+    <li>En los portátiles la misma tarjeta rinde distinto según el modelo de portátil.</li>
+    <li>Cuántos ventiladores y radiadores caben en cada chasis lo estimamos por su tipo (media torre, mini torre…), y lo que saca cada disipador, por su tipo y tamaño. Verifica siempre en la ficha del fabricante antes de comprar.</li>
+  </ul>
+  <h3>Fuentes</h3>
+  <ul class="fuentes">
+    <li>PassMark CPU Benchmarks y Videocard Benchmarks: puntajes de procesadores y tarjetas (12 de diciembre de 2026).</li>
+    <li>Notebookcheck: listas de procesadores y tarjetas gráficas, y FPS medidos por juego (12 de diciembre de 2026).</li>
+    <li>Tom's Hardware, GPU Benchmarks Hierarchy (actualizada el 18 de noviembre de 2026).</li>
+    <li>Requisitos oficiales publicados por cada juego y programa, y fichas de Intel, AMD y Microsoft (consultados en diciembre de 2026).</li>
+    <li>Modelos exactos de placas, chasis, fuentes, disipadores, ventiladores, RAM, discos y versiones de tarjetas: <a href="https://github.com/buildcores/buildcores-open-db" rel="noopener">BuildCores OpenDB</a>, versión del 5 de octubre de 2026, con licencia <a href="https://opendatacommons.org/licenses/by/1-0/" rel="noopener">ODC-By 1.0</a>. BeeSystems los tradujo y adaptó.</li>
+    <li>Vista 3D hecha con <a href="https://threejs.org" rel="noopener">three.js</a> (licencia MIT). Las piezas están dibujadas con figuras simples, sin logos.</li>
+  </ul>
+  <details class="fuentes" id="todasFuentes"><summary>Ver todas las fuentes con sus enlaces</summary><ul id="listaFuentes"></ul></details>
+  <p class="marcas">Las marcas mencionadas pertenecen a sus dueños. Juegos, programas y marcas aparecen solo como texto, sin logos ni imágenes oficiales.</p>
+</section>
+
+<section class="sec faq" id="preguntas" aria-labelledby="t-faq">
+  <h2 id="t-faq">Preguntas frecuentes</h2>
+  <p class="sub">Lo básico para entender los resultados.</p>
+  <details><summary>¿Qué son los FPS?</summary><p>Son las imágenes por segundo que el computador dibuja en un juego. Con menos de 25 se ve a saltos; de 40 a 60 se ve fluido, y con más de 60, muy fluido. La pantalla también pone un límite: una de 60 Hz muestra hasta 60 imágenes por segundo, aunque el juego dé más.</p></details>
+  <details><summary>¿Qué es el cuello de botella?</summary><p>Es la pieza que pone el límite. Si el procesador solo alcanza a preparar 70 imágenes por segundo, no importa que la tarjeta gráfica pueda dibujar 150: verás unas 70. Por eso conviene mejorar primero la pieza que frena.</p></details>
+  <details><summary>¿Qué es la memoria de video (VRAM)?</summary><p>Es la memoria propia de la tarjeta gráfica, donde guarda las texturas y la imagen. Si falta mucha, el juego baja la calidad de las texturas o da tirones. Los gráficos integrados no tienen memoria propia: usan parte de la RAM, y por eso rinden más con la RAM en dos módulos.</p></details>
+  <details><summary>¿Por qué los portátiles rinden distinto?</summary><p>Un portátil tiene menos espacio para sacar el calor y menos energía, así que la misma tarjeta rinde menos que en un escritorio, y cambia de un portátil a otro según cómo lo diseñó el fabricante. Además, en la mayoría solo se pueden cambiar la RAM y el disco.</p></details>
+  <details><summary>¿Qué tan exacto es el resultado?</summary><p>Es una estimación: en nuestras pruebas, 7 de cada 10 resultados quedan a menos de 20 % de lo medido. El rendimiento real cambia con los controladores, la temperatura, la versión del juego o programa, Windows y los programas que tengas abiertos.</p></details>
+  <details><summary>¿El simulador guarda o envía mis datos?</summary><p>No. Todo se calcula dentro de tu navegador. «Detectar mi equipo» lee solo lo que el navegador permite y no lo envía a ninguna parte. Si tocas «Enviar mi configuración por WhatsApp», se abre WhatsApp con el mensaje y tú decides si lo envías.</p></details>
+  <div class="cta"><h2 style="font-size:1.6rem">¿Quieres mejorar tu equipo?</h2><p>Envíanos tu configuración y te decimos qué conviene cambiar o instalar, sin compromiso.</p><a class="btn wa" href="#" data-wa-sim><svg class="i"><use href="#wa"/></svg>Enviar mi configuración por WhatsApp</a></div>
+</section>
+
+</main>
+<div class="fija" id="fija" role="region" aria-label="Resultado elegido">
+  <div class="fija-txt" id="fijaTxt"></div>
+  <a class="btn" href="#panel" id="fijaVer">Ver análisis</a>
+  <a class="btn wa" href="#" data-wa-sim aria-label="Enviar mi configuración por WhatsApp"><svg class="i"><use href="#wa"/></svg></a>
+</div>
+<dialog class="picker" id="picker" aria-labelledby="pkTitulo">
+  <div class="pk-head"><h2 id="pkTitulo">Elige</h2><button type="button" class="pk-x" id="pkCerrar" aria-label="Cerrar">✕</button></div>
+  <div class="pk-busca">
+    <input type="search" id="pkBuscar" role="combobox" aria-expanded="true" aria-controls="pkLista" aria-autocomplete="list" aria-labelledby="pkTitulo" autocomplete="off" spellcheck="false" placeholder="Escribe para buscar: marca o modelo">
+    <label class="pk-filtro" id="pkFiltroL" hidden><input type="checkbox" id="pkFiltro" checked><span id="pkFiltroTxt"></span></label>
+    <p class="pk-ayuda" id="pkAyuda"></p>
+    <p class="pk-ayuda" id="pkInfo" aria-live="polite"></p>
+  </div>
+  <ul class="pk-lista" id="pkLista" role="listbox" aria-labelledby="pkTitulo"></ul>
+</dialog>
+<footer><div class="wrap">© <span id="y"></span> BeeSystems · Soporte técnico remoto · Colombia · <a href="index.html">Inicio</a> · <a href="computador.html">Cómo funciona un PC</a> · <a href="productos.html">Productos</a> · <a href="simulador.html">Simulador</a> · <a href="referidos.html">Referidos</a> · <a href="politicas.html">Políticas</a> · <a href="cuenta.html">Mi cuenta</a></div></footer>
+
+<script src="simulador-datos.js"></script>
+<script src="simulador-motor.js"></script>
+<script src="simulador-piezas/procesadores.js"></script>
+<script src="simulador-piezas/graficas.js"></script>
+<script>
+/* Simulador: pantalla. El cálculo está en simulador-motor.js; los datos, en simulador-datos.js
+   y en simulador-piezas/ (las listas grandes se cargan solo cuando se abren). */
+(function () {
+  'use strict';
+  var WHATSAPP = "573206204196";
+  document.getElementById("y").textContent = new Date().getFullYear();
+  var D = window.BeeSimDatos;
+  if (!D || !window.BeeSimMotor) return;
+  var M = window.BeeSimMotor.crear(D, window.BeeSimPiezas || {});
+  var A = M.ayudas;
+  function $(id) { return document.getElementById(id); }
+
+  // ------------------------------------------------------------ utilidades
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function norm(s) {
+    return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+      .replace(/\(r\)|\(tm\)|®|™/g, ' ').replace(/[(),/]+/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  function num(n) { return String(n).replace('.', ','); }
+  function unir(a) { return a.filter(function (x) { return x !== null && x !== undefined && x !== ''; }).join(' · '); }
+  function capacidad(gb) { return gb >= 1000 ? num(Math.round(gb / 100) / 10) + ' TB' : gb + ' GB'; }
+
+  var CAL = { baja: 'Baja', media: 'Media', alta: 'Alta', ultra: 'Ultra' };
+  var TAM = { liviano: 'Liviano', mediano: 'Mediano', pesado: 'Pesado' };
+  var ALM = {}; D.almacenamiento.forEach(function (a) { ALM[a.id] = a.nombre; });
+  var TIPO_CHASIS = { 'torre-completa': 'Torre completa', 'media-torre': 'Media torre', 'media-torre-matx': 'Media torre micro-ATX',
+    'mini-torre': 'Mini torre', itx: 'Mini-ITX', escritorio: 'Horizontal (de escritorio)', htpc: 'HTPC (para sala)', delgada: 'Delgado',
+    banco: 'Banco de pruebas', 'marco-abierto': 'Marco abierto' };
+  var TIPO_DIS = { liquida: 'Refrigeración líquida', torre: 'Torre de aire', 'perfil-bajo': 'Perfil bajo', pasivo: 'Pasivo (sin ventilador)' };
+  var TIPO_DISCO = { hdd: 'Disco duro (HDD)', 'ssd-sata': 'SSD SATA', nvme: 'SSD NVMe' };
+  var FORMATO_DISCO = { 'm2-2280': 'M.2 2280', 'm2-2230': 'M.2 2230', 'm2-2242': 'M.2 2242', 'm2-2260': 'M.2 2260', 'm2-22110': 'M.2 22110', '2.5': '2,5 pulgadas', '3.5': '3,5 pulgadas' };
+  var EFI = { estandar: 'sin certificación', bronze: '80 Plus Bronce', silver: '80 Plus Plata', gold: '80 Plus Oro', platinum: '80 Plus Platino', titanium: '80 Plus Titanio' };
+  var MODULAR = { total: 'modular', semi: 'semimodular', no: 'no modular' };
+  var POS = { frente: 'Al frente (mete aire)', abajo: 'Abajo (mete aire)', arriba: 'Arriba (saca aire)', atras: 'Atrás (saca aire)' };
+  var VENT_T = { pasiva: 'sin ventiladores', turbina: 'tipo turbina', liquida: 'con líquida', hibrida: 'híbrida' };
+  var POCO_PRECISO = { valorant: 1, gtav: 1 };
+  var nf = A.nombreFormato;
+
+  // ------------------------------------------------------------ estado
+  var S = {
+    tipo: 'escritorio', procesador: null, grafica: null, ramGB: 16, modulos: 2, almacenamiento: 'nvme', pantalla: '1080p', hz: 60,
+    tarjeta: null, placa: null, chasis: null, fuente: null, disipador: null, ram: null, disco: null, ventiladores: [],
+    calidades: {}, tamanos: {}, pestana: 'j', selJ: D.juegos[0].id, selP: D.programas[0].id, ejemplo: null, pista: null
+  };
+  var PIEZAS_TORRE = ['tarjeta', 'placa', 'chasis', 'fuente', 'disipador', 'ram', 'disco'];
+
+  function cpu() { return M.procesador(S.procesador); }
+  function gpuDedicada() { return S.grafica ? M.grafica(S.grafica) : null; }
+  function gpuIntegrada() { var c = cpu(); return c && c.graficaIntegrada ? M.grafica(c.graficaIntegrada) : null; }
+  function pieza(k) {
+    var lista = { tarjeta: 'tarjetas', placa: 'placas', chasis: 'chasis', fuente: 'fuentes', disipador: 'disipadores', ram: 'ram', disco: 'discos' }[k];
+    return S[k] ? M.pieza(lista, S[k]) : null;
+  }
+  function hayTorre() {
+    return S.tipo === 'escritorio' && !!(S.chasis || S.disipador || S.placa || S.fuente || S.ventiladores.some(function (v) { return v.id; }));
+  }
+  function equipo() {
+    var e = { tipo: S.tipo, procesador: S.procesador, grafica: S.grafica, ramGB: S.ramGB, modulos: S.modulos,
+      almacenamiento: S.almacenamiento, pantalla: S.pantalla, hz: S.hz };
+    if (S.tipo === 'escritorio') {
+      PIEZAS_TORRE.forEach(function (k) { if (S[k]) e[k] = S[k]; });
+      var v = S.ventiladores.filter(function (x) { return x.id; });
+      if (v.length) e.ventiladores = v.map(function (x) { return { id: x.id, cantidad: x.cantidad, posicion: x.posicion }; });
+    }
+    return e;
+  }
+
+  // ------------------------------------------------------------ listas que se cargan al abrirlas
+  var cargas = {};
+  function cargar(nombre) {
+    if (M.lista(nombre).length) return Promise.resolve();
+    if (cargas[nombre]) return cargas[nombre];
+    cargas[nombre] = new Promise(function (ok, mal) {
+      var s = document.createElement('script');
+      s.src = 'simulador-piezas/' + nombre + '.js';
+      s.onload = function () { M.agregarPiezas(nombre, (window.BeeSimPiezas || {})[nombre]); ok(); };
+      s.onerror = function () { delete cargas[nombre]; s.remove(); mal(new Error(nombre)); };
+      document.head.appendChild(s);
+    });
+    return cargas[nombre];
+  }
+  var ordenadas = {};
+  function listaOrdenada(nombre) {
+    if (!ordenadas[nombre]) {
+      ordenadas[nombre] = M.lista(nombre).slice().sort(function (a, b) {
+        return (a.marca + ' ' + a.modelo).localeCompare(b.marca + ' ' + b.modelo, 'es');
+      });
+    }
+    return ordenadas[nombre];
+  }
+
+  // ------------------------------------------------------------ cómo se describe cada pieza
+  function nombreParte(p) { return p.marca + ' ' + p.modelo; }
+  var DESCRIBE = {
+    procesador: function (c) {
+      return { nombre: c.nombre, det: unir([c.nucleos + ' núcleos, ' + c.hilos + ' hilos', c.anio, c.socket ? 'socket ' + c.socket : null,
+        'por núcleo ' + c.indicePorNucleo + ' · total ' + c.indiceMultinucleo]) };
+    },
+    grafica: function (g) {
+      return { nombre: g.nombre, det: unir([g.vramGB ? g.vramGB + ' GB' : null, g.anio, 'rendimiento ' + num(g.indice),
+        g.tipo === 'portatil' ? 'varía según el portátil' : null, g.profesional ? 'para trabajo profesional' : null]) };
+    },
+    placa: function (p) {
+      return { nombre: nombreParte(p), det: unir([p.socket, p.chipset, nf(p.formato), p.ram, p.ranurasRam ? p.ranurasRam + ' ranuras de RAM' : null,
+        p.m2 != null ? p.m2 + ' M.2' : null, p.wifi ? 'Wi-Fi' : null]) };
+    },
+    chasis: function (c) {
+      return { nombre: nombreParte(c), det: unir([TIPO_CHASIS[c.tipo] || c.tipo, c.placas && c.placas.length ? 'placas ' + c.placas.map(nf).join(', ') : null,
+        c.largoGraficaMm ? 'tarjeta hasta ' + c.largoGraficaMm + ' mm' : null,
+        c.altoDisipadorMm ? 'disipador hasta ' + ((c.est || '').indexOf('alto') >= 0 ? 'unos ' : '') + c.altoDisipadorMm + ' mm' : null,
+        c.fuenteIncluidaW ? 'trae fuente de ' + c.fuenteIncluidaW + ' W' : null]) };
+    },
+    fuente: function (f) {
+      return { nombre: nombreParte(f), det: unir([f.vatios + ' W', nf(f.formato), EFI[f.eficiencia], MODULAR[f.modular], f.largoMm ? f.largoMm + ' mm de largo' : null]) };
+    },
+    disipador: function (d) {
+      return { nombre: nombreParte(d), det: unir([TIPO_DIS[d.tipo] || d.tipo, d.radiadorMm ? 'radiador de ' + d.radiadorMm + ' mm' : (d.altoMm ? d.altoMm + ' mm de alto' : null),
+        d.capacidadW ? 'saca unos ' + d.capacidadW + ' W' : null]) };
+    },
+    ventilador: function (v) {
+      return { nombre: nombreParte(v), det: unir([v.tamMm + ' mm', v.caudalCfm ? v.caudalCfm + ' CFM de aire' : null, v.cantidad > 1 ? 'paquete de ' + v.cantidad : null, v.ruidoDb ? v.ruidoDb + ' dB' : null]) };
+    },
+    ram: function (k) {
+      return { nombre: nombreParte(k), det: unir([k.tipo, k.totalGB + ' GB (' + k.modulos + ' × ' + k.gbPorModulo + ' GB)', k.velocidadMts ? k.velocidadMts + ' MT/s' : null, k.latenciaCl ? 'CL' + k.latenciaCl : null]) };
+    },
+    disco: function (d) {
+      return { nombre: nombreParte(d), det: unir([TIPO_DISCO[d.tipo], d.capacidadGB ? capacidad(d.capacidadGB) : null, FORMATO_DISCO[d.formato] || d.formato]) };
+    },
+    tarjeta: function (t) {
+      var con = [];
+      if (t.conectores16) con.push(t.conectores16 + ' de 16 pines');
+      if ((t.conectores8 || 0) + (t.conectores6 || 0)) con.push(((t.conectores8 || 0) + (t.conectores6 || 0)) + ' de 8 pines');
+      return { nombre: nombreParte(t), det: unir([t.largoMm ? t.largoMm + ' mm de largo' : null, t.ranuras ? t.ranuras + ' ranuras' : null, t.tdpW ? t.tdpW + ' W' : null,
+        typeof t.ventiladores === 'number' ? t.ventiladores + ' ventilador' + (t.ventiladores > 1 ? 'es' : '') : VENT_T[t.ventiladores], con.length ? 'conectores: ' + con.join(' y ') : null]) };
+    }
+  };
+
+  // ------------------------------------------------------------ ventana para elegir de una lista
+  var dlg = $('picker'), pkLista = $('pkLista'), pkBuscar = $('pkBuscar');
+  var pk = { cfg: null, items: [], vista: [], act: -1, quien: null, t: 0 };
+  var MAX_VISTA = 150;
+
+  function abrirLista(cfg, quien) {
+    pk.cfg = cfg; pk.quien = quien; pk.items = []; pk.vista = []; pk.act = -1;
+    $('pkTitulo').textContent = cfg.titulo;
+    $('pkAyuda').textContent = cfg.ayuda || '';
+    pkBuscar.value = '';
+    $('pkFiltroL').hidden = !cfg.filtro;
+    if (cfg.filtro) { $('pkFiltro').checked = true; $('pkFiltroTxt').textContent = cfg.filtroTexto; }
+    pkLista.innerHTML = '<li class="pk-msg">Cargando la lista…</li>';
+    $('pkInfo').textContent = '';
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    pkBuscar.focus();
+    Promise.resolve(cfg.cargar ? cfg.cargar() : null).then(function () {
+      if (pk.cfg !== cfg) return;
+      pk.items = cfg.items();
+      pintarLista();
+    }, function () {
+      pkLista.innerHTML = '<li class="pk-msg">No se pudo cargar la lista. Revisa tu conexión e intenta otra vez.</li>';
+    });
+  }
+  function textoBusqueda(it) {
+    if (!it.__q) { var d = pk.cfg.describe(it); it.__q = norm(d.nombre + ' ' + d.det); }
+    return it.__q;
+  }
+  function pintarLista() {
+    var cfg = pk.cfg;
+    var q = norm(pkBuscar.value).split(' ').filter(Boolean);
+    var base = pk.items;
+    if (cfg.filtro && $('pkFiltro').checked) base = base.filter(cfg.filtro);
+    var res = q.length ? base.filter(function (it) {
+      var t = textoBusqueda(it);
+      for (var i = 0; i < q.length; i++) if (t.indexOf(q[i]) < 0) return false;
+      return true;
+    }) : base.slice();
+    if (q.length) {
+      var frase = ' ' + q.join(' ') + ' ', exactos = [], otros = [];
+      res.forEach(function (it) { (((' ' + norm(cfg.describe(it).nombre) + ' ').indexOf(frase) >= 0) ? exactos : otros).push(it); });
+      res = exactos.concat(otros);
+    }
+    if (cfg.prefiere) {
+      var si = [], no = [];
+      res.forEach(function (it) { (cfg.prefiere(it) ? si : no).push(it); });
+      res = si.concat(no);
+    }
+    var total = res.length;
+    var vista = res.slice(0, MAX_VISTA);
+    if (cfg.arriba && !q.length) vista.unshift(cfg.arriba);
+    pk.vista = vista;
+    pk.act = -1;
+    var html = '';
+    vista.forEach(function (it, i) {
+      var d = it.__arriba ? it : cfg.describe(it);
+      var sel = it.__arriba ? cfg.actual === null : it.id === cfg.actual;
+      var pista = !it.__arriba && cfg.prefiere && cfg.prefiere(it) ? '<span class="pk-pista">coincide con lo detectado</span>' : '';
+      html += '<li role="option" id="pk-o-' + i + '" data-i="' + i + '" aria-selected="' + sel + '"' + (it.desactivado ? ' aria-disabled="true" class="pk-msg"' : '') + '>' +
+        '<span class="pk-n">' + esc(d.nombre) + pista + '</span>' + (d.det ? '<span class="det">' + esc(d.det) + '</span>' : '') + '</li>';
+    });
+    if (!vista.length) html = '<li class="pk-msg">' + esc(!q.length && cfg.vacio ? cfg.vacio : 'No hay resultados. Prueba con otra palabra, por ejemplo solo el número del modelo.') + '</li>';
+    pkLista.innerHTML = html;
+    pkLista.scrollTop = 0;
+    pkBuscar.removeAttribute('aria-activedescendant');
+    $('pkInfo').textContent = total > MAX_VISTA ? 'Mostrando ' + MAX_VISTA + ' de ' + total.toLocaleString('es-CO') + ' modelos: escribe para buscar.' :
+      total.toLocaleString('es-CO') + (total === 1 ? ' modelo.' : ' modelos.');
+  }
+  function marcarActivo(i) {
+    var lis = pkLista.querySelectorAll('li[role=option]');
+    if (!lis.length) return;
+    i = Math.max(0, Math.min(lis.length - 1, i));
+    if (pk.act >= 0 && lis[pk.act]) lis[pk.act].classList.remove('act');
+    pk.act = i;
+    lis[i].classList.add('act');
+    lis[i].scrollIntoView({ block: 'nearest' });
+    pkBuscar.setAttribute('aria-activedescendant', lis[i].id);
+  }
+  function elegirDeLista(i) {
+    var it = pk.vista[i];
+    if (!it || it.desactivado) return;
+    var cfg = pk.cfg;
+    cerrarLista();
+    cfg.alElegir(it.__arriba ? null : it);
+  }
+  function cerrarLista() { if (dlg.open) { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); } }
+  pkBuscar.addEventListener('input', function () {
+    clearTimeout(pk.t);
+    pk.t = setTimeout(pintarLista, pk.items.length > 1000 ? 90 : 0);
+  });
+  pkBuscar.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown') { e.preventDefault(); marcarActivo(pk.act + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); marcarActivo(pk.act - 1); }
+    else if (e.key === 'Home' && pk.act >= 0) { e.preventDefault(); marcarActivo(0); }
+    else if (e.key === 'End' && pk.act >= 0) { e.preventDefault(); marcarActivo(1e6); }
+    else if (e.key === 'Enter') {
+      e.preventDefault();
+      if (pk.act >= 0) elegirDeLista(pk.act);
+      else if (pk.vista.length === 1 || (pkBuscar.value && pk.vista.length)) elegirDeLista(0);
+    }
+  });
+  $('pkFiltro').addEventListener('change', pintarLista);
+  pkLista.addEventListener('click', function (e) {
+    var li = e.target.closest('li[data-i]');
+    if (li) elegirDeLista(+li.getAttribute('data-i'));
+  });
+  $('pkCerrar').addEventListener('click', cerrarLista);
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) cerrarLista(); });
+  dlg.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); cerrarLista(); } });
+  dlg.addEventListener('close', function () {
+    var cfg = pk.cfg; pk.cfg = null;
+    if (cfg && cfg.alCerrar) cfg.alCerrar();
+    if (pk.quien && document.body.contains(pk.quien)) pk.quien.focus({ preventScroll: true });
+  });
+
+  // ------------------------------------------------------------ procesador y tarjeta gráfica
+  function listaCpus() {
+    return M.lista('procesadores').filter(function (c) { return c.tipo === S.tipo; }).sort(function (a, b) {
+      return (b.anio || 0) - (a.anio || 0) || b.indiceMultinucleo - a.indiceMultinucleo;
+    });
+  }
+  function listaGpus() {
+    return M.lista('graficas').filter(function (g) { return g.tipo === S.tipo; }).sort(function (a, b) {
+      return (b.anio || 0) - (a.anio || 0) || b.indice - a.indice;
+    });
+  }
+  function abrirCpu(quien) {
+    var p = S.pista;
+    abrirLista({
+      titulo: 'Elige el procesador', describe: DESCRIBE.procesador, actual: S.procesador, items: listaCpus,
+      ayuda: '«Por núcleo» y «total» comparan la velocidad: el AMD Ryzen 5 5600 vale 100.',
+      prefiere: p ? function (c) { return (!p.hilos || c.hilos === p.hilos) && (!p.integrada || c.graficaIntegrada === p.integrada); } : null,
+      alElegir: function (c) { S.procesador = c.id; S.ejemplo = null; actualizar(); }
+    }, quien);
+  }
+  $('bCpu').addEventListener('click', function () { abrirCpu(this); });
+  $('bGpu').addEventListener('click', function () { abrirGpu(this); });
+  function abrirGpu(quien) {
+    var ig = gpuIntegrada();
+    abrirLista({
+      titulo: 'Elige la tarjeta gráfica', describe: DESCRIBE.grafica, actual: S.grafica, items: listaGpus,
+      ayuda: '«Rendimiento» compara la velocidad: la NVIDIA GeForce RTX 3060 de 12 GB vale 100.',
+      arriba: ig ? { __arriba: true, nombre: 'Usar los gráficos integrados del procesador', det: ig.nombre + ' · sin tarjeta aparte' } :
+        { __arriba: true, nombre: 'Gráficos integrados: este procesador no los trae', det: 'Elige una tarjeta de la lista', desactivado: true },
+      alElegir: function (g) {
+        var antes = S.grafica;
+        S.grafica = g ? g.id : null;
+        if (S.grafica !== antes) S.tarjeta = null;
+        S.ejemplo = null; actualizar();
+      }
+    }, quien);
+  }
+  function pintarElegir(btn, nombre, det, vacio) {
+    btn.classList.toggle('vacio', !!vacio);
+    btn.innerHTML = '<span><span class="nom">' + esc(nombre) + '</span>' + (det ? '<span class="det">' + esc(det) + '</span>' : '') + '</span>' +
+      '<svg class="fl s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>';
+  }
+
+  // ------------------------------------------------------------ RAM, disco y pantalla
+  var sRam = $('sRam'), sMod = $('sMod'), sAlm = $('sAlm'), sRes = $('sRes'), sHz = $('sHz');
+  function opciones(sel, lista) {
+    sel.innerHTML = lista.map(function (o) { return '<option value="' + esc(o[0]) + '">' + esc(o[1]) + '</option>'; }).join('');
+  }
+  opciones(sMod, [['1', 'En 1 módulo'], ['2', 'En 2 módulos']]);
+  opciones(sAlm, D.almacenamiento.map(function (a) { return [a.id, a.nombre]; }));
+  opciones(sRes, D.pantalla.resoluciones.map(function (r) { return [r.id, r.nombre]; }));
+  opciones(sHz, D.pantalla.frecuenciasHz.map(function (h) { return [String(h), h + ' Hz']; }));
+  function opcionesRam(extra) {
+    var t = D.ram.tamanosGB.slice();
+    if (extra && t.indexOf(extra) < 0) { t.push(extra); t.sort(function (a, b) { return a - b; }); }
+    opciones(sRam, t.map(function (g) { return [String(g), g + ' GB']; }));
+  }
+  opcionesRam();
+  sRam.addEventListener('change', function () { S.ramGB = +sRam.value; S.ejemplo = null; actualizar(); });
+  sMod.addEventListener('change', function () { S.modulos = +sMod.value; S.ejemplo = null; actualizar(); });
+  sAlm.addEventListener('change', function () { S.almacenamiento = sAlm.value; S.ejemplo = null; actualizar(); });
+  sRes.addEventListener('change', function () { S.pantalla = sRes.value; S.ejemplo = null; actualizar(); });
+  sHz.addEventListener('change', function () { S.hz = +sHz.value; S.ejemplo = null; actualizar(); });
+
+  // ------------------------------------------------------------ tipo de equipo y ejemplos
+  var botonesTipo = document.querySelectorAll('[data-tipo]');
+  Array.prototype.forEach.call(botonesTipo, function (b) {
+    b.addEventListener('click', function () {
+      var t = b.getAttribute('data-tipo');
+      if (t === S.tipo) return;
+      var ej = D.equiposEjemplo.filter(function (e) { return e.tipo === t; })[0];
+      if (ej) aplicarEjemplo(ej); else { S.tipo = t; actualizar(); }
+    });
+  });
+  function aplicarEjemplo(e) {
+    S.tipo = e.tipo; S.procesador = e.procesador;
+    var g = M.grafica(e.grafica);
+    S.grafica = g && g.tipo !== 'integrada' ? g.id : null;
+    S.ramGB = e.ramGB; S.modulos = e.modulos; S.almacenamiento = e.almacenamiento; S.pantalla = e.pantalla; S.hz = e.hz;
+    PIEZAS_TORRE.forEach(function (k) { S[k] = null; });
+    S.ventiladores = [];
+    S.ejemplo = e.id;
+    actualizar();
+  }
+  var cajaEj = $('ejemplos');
+  cajaEj.innerHTML = D.equiposEjemplo.map(function (e) {
+    return '<button type="button" class="chip" data-ej="' + esc(e.id) + '" aria-pressed="false">' + esc(e.nombre) + '</button>';
+  }).join('');
+  cajaEj.addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-ej]');
+    if (!b) return;
+    var e = D.equiposEjemplo.filter(function (x) { return x.id === b.getAttribute('data-ej'); })[0];
+    if (e) aplicarEjemplo(e);
+  });
+
+  // ------------------------------------------------------------ la torre pieza por pieza
+  var TORRE = [
+    { k: 'placa', lista: 'placas', titulo: 'Placa base (board)', describe: DESCRIBE.placa,
+      filtroTexto: 'Solo las que reciben tu procesador y tu RAM',
+      filtro: function () { var c = cpu(), k = pieza('ram'); return function (p) {
+        if (c && c.socket && !A.socketCompatible(c.socket, p.socket)) return false;
+        if (k && p.ram && p.ram !== k.tipo) return false;
+        return true;
+      }; } },
+    { k: 'chasis', lista: 'chasis', titulo: 'Chasis (la caja)', describe: DESCRIBE.chasis,
+      filtroTexto: 'Solo los que reciben tu placa y tu tarjeta',
+      filtro: function () { var p = pieza('placa'), t = pieza('tarjeta'); return function (ch) {
+        if (p && ch.placas && ch.placas.length && !A.placaCabe(p.formato, ch.placas)) return false;
+        if (t && t.largoMm && ch.largoGraficaMm && t.largoMm > ch.largoGraficaMm) return false;
+        return true;
+      }; } },
+    { k: 'fuente', lista: 'fuentes', titulo: 'Fuente de poder', describe: DESCRIBE.fuente,
+      filtroTexto: 'Solo las que alcanzan y caben en tu chasis',
+      filtro: function () { var ch = pieza('chasis'), consumo = M.fuente(equipo()).consumoW; return function (f) {
+        if (ch && ch.fuentes && ch.fuentes.length && ch.fuentes.indexOf(f.formato) < 0) return false;
+        if (ch && ch.largoFuenteMm && f.largoMm && f.largoMm > ch.largoFuenteMm) return false;
+        return f.vatios >= consumo;
+      }; } },
+    { k: 'disipador', lista: 'disipadores', titulo: 'Disipador del procesador', describe: DESCRIBE.disipador,
+      filtroTexto: 'Solo los que sirven para tu procesador y caben en tu chasis',
+      ayuda: 'Lo que saca cada disipador (en vatios) es aproximado, según su tipo y tamaño.',
+      filtro: function () { var c = cpu(), ch = pieza('chasis'); return function (d) {
+        if (c && c.socket && d.sockets && A.disipadorSirve(d, c.socket) === 'no') return false;
+        if (ch && d.tipo !== 'liquida' && d.altoMm && ch.altoDisipadorMm && d.altoMm > ch.altoDisipadorMm) return false;
+        return true;
+      }; } },
+    { k: 'ram', lista: 'ram', titulo: 'Memoria RAM (modelo exacto)', describe: DESCRIBE.ram,
+      filtroTexto: 'Solo las que acepta tu placa o tu procesador',
+      filtro: function () { var p = pieza('placa'), c = cpu(); return function (r) {
+        if (p && p.ram && r.tipo !== p.ram) return false;
+        if (!p && c && c.memoria && c.memoria.length && c.memoria.indexOf(r.tipo) < 0) return false;
+        if (p && p.ranurasRam && r.modulos > p.ranurasRam) return false;
+        return true;
+      }; } },
+    { k: 'disco', lista: 'discos', titulo: 'Disco (modelo exacto)', describe: DESCRIBE.disco,
+      filtroTexto: 'Solo los que se conectan en tu placa',
+      filtro: function () { var p = pieza('placa'); return function (d) { return !(p && p.m2 === 0 && /^m2/.test(d.formato)); }; } },
+    { k: 'tarjeta', lista: 'tarjetas', titulo: 'Versión de la tarjeta gráfica', describe: DESCRIBE.tarjeta,
+      ayuda: 'Cada marca fabrica su versión de la misma tarjeta: cambian el largo, los ventiladores y los conectores.',
+      vacio: 'No tenemos versiones de marca de esta tarjeta en la lista. Puedes dejarla sin elegir: el cálculo usa los datos de la tarjeta.',
+      soloDe: function (t) { return t.grafica === S.grafica; } }
+  ];
+  var cajaTorre = $('torrePiezas');
+  cajaTorre.innerHTML = TORRE.map(function (f) {
+    return '<div class="campo"><span class="lbl" id="l-' + f.k + '">' + esc(f.titulo) + '</span>' +
+      '<button type="button" class="elegir" id="b-' + f.k + '" aria-haspopup="dialog" aria-describedby="l-' + f.k + '"></button>' +
+      '<button type="button" class="quitar" id="q-' + f.k + '" hidden>Quitar</button></div>';
+  }).join('');
+  function abrirPieza(f, quien) {
+    abrirLista({
+      titulo: f.titulo, describe: f.describe, actual: S[f.k], ayuda: f.ayuda,
+      filtro: f.filtro ? f.filtro() : null, filtroTexto: f.filtroTexto, vacio: f.vacio,
+      cargar: function () { return cargar(f.lista); },
+      items: function () { var l = listaOrdenada(f.lista); return f.soloDe ? l.filter(f.soloDe) : l; },
+      alElegir: function (p) { S[f.k] = p.id; S.ejemplo = null; actualizar(); }
+    }, quien);
+  }
+  TORRE.forEach(function (f) {
+    $('b-' + f.k).addEventListener('click', function () { abrirPieza(f, this); });
+    $('q-' + f.k).addEventListener('click', function () {
+      S[f.k] = null; actualizar(); $('b-' + f.k).focus();
+    });
+  });
+  function pintarTorre() {
+    TORRE.forEach(function (f) {
+      var b = $('b-' + f.k), p = pieza(f.k);
+      if (f.k === 'tarjeta' && !S.grafica) {
+        b.disabled = true;
+        pintarElegir(b, 'Elige primero una tarjeta gráfica', null, true);
+      } else {
+        b.disabled = false;
+        if (p) { var d = f.describe(p); pintarElegir(b, d.nombre, d.det); }
+        else pintarElegir(b, f.k === 'disipador' && cpu() && cpu().disipadorIncluido ? 'El que trae el procesador' : 'Sin elegir', 'Toca para buscar', true);
+      }
+      $('q-' + f.k).hidden = !p;
+    });
+    pintarVentiladores();
+  }
+
+  // ventiladores: modelo, cuántos y dónde
+  var cajaVents = $('vents');
+  function pintarVentiladores() {
+    cajaVents.innerHTML = S.ventiladores.map(function (v, i) {
+      var p = v.id ? M.pieza('ventiladores', v.id) : null;
+      var d = p ? DESCRIBE.ventilador(p) : { nombre: 'Elige el modelo', det: 'Toca para buscar' };
+      var cant = '';
+      for (var n = 1; n <= 6; n++) cant += '<option value="' + n + '"' + (n === v.cantidad ? ' selected' : '') + '>' + n + (p && p.cantidad > 1 ? (n > 1 ? ' paquetes' : ' paquete') : '') + '</option>';
+      var pos = Object.keys(POS).map(function (k) { return '<option value="' + k + '"' + (k === v.posicion ? ' selected' : '') + '>' + POS[k] + '</option>'; }).join('');
+      return '<div class="vent" data-v="' + i + '">' +
+        '<button type="button" class="elegir' + (p ? '' : ' vacio') + '" data-vpick aria-label="Modelo del ventilador ' + (i + 1) + ': ' + esc(d.nombre) + '"><span><span class="nom">' + esc(d.nombre) + '</span><span class="det">' + esc(d.det) + '</span></span></button>' +
+        '<select data-vcant aria-label="Cuántos">' + cant + '</select>' +
+        '<select data-vpos aria-label="Dónde van">' + pos + '</select>' +
+        '<button type="button" class="quitar" data-vquitar>Quitar</button></div>';
+    }).join('');
+  }
+  function elegirVentilador(i, quien, nuevo) {
+    abrirLista({
+      titulo: 'Elige los ventiladores', describe: DESCRIBE.ventilador, actual: S.ventiladores[i] && S.ventiladores[i].id,
+      ayuda: 'CFM es el aire que mueve cada ventilador: más CFM, más aire.',
+      cargar: function () { return cargar('ventiladores'); },
+      items: function () { return listaOrdenada('ventiladores'); },
+      alElegir: function (p) {
+        var v = S.ventiladores[i];
+        if (!v) return;
+        v.id = p.id; nuevo = false;
+        if (p.cantidad > 1) v.cantidad = 1;
+        S.ejemplo = null; actualizar();
+      },
+      alCerrar: function () {
+        if (nuevo && S.ventiladores[i] && !S.ventiladores[i].id) { S.ventiladores.splice(i, 1); pintarVentiladores(); }
+      }
+    }, quien);
+  }
+  $('addVent').addEventListener('click', function () {
+    var usadas = S.ventiladores.map(function (v) { return v.posicion; });
+    var pos = ['frente', 'atras', 'arriba', 'abajo'].filter(function (p) { return usadas.indexOf(p) < 0; })[0] || 'frente';
+    S.ventiladores.push({ id: null, cantidad: pos === 'frente' ? 2 : 1, posicion: pos });
+    pintarVentiladores();
+    elegirVentilador(S.ventiladores.length - 1, this, true);
+  });
+  cajaVents.addEventListener('click', function (e) {
+    var fila = e.target.closest('[data-v]');
+    if (!fila) return;
+    var i = +fila.getAttribute('data-v');
+    if (e.target.closest('[data-vpick]')) elegirVentilador(i, e.target.closest('[data-vpick]'), false);
+    else if (e.target.closest('[data-vquitar]')) { S.ventiladores.splice(i, 1); actualizar(); $('addVent').focus(); }
+  });
+  cajaVents.addEventListener('change', function (e) {
+    var fila = e.target.closest('[data-v]');
+    if (!fila) return;
+    var v = S.ventiladores[+fila.getAttribute('data-v')];
+    if (e.target.hasAttribute('data-vcant')) v.cantidad = +e.target.value;
+    if (e.target.hasAttribute('data-vpos')) v.posicion = e.target.value;
+    actualizar(true);
+  });
+
+  // revisión de la torre: compatibilidad, fuente y calor
+  function nivelCalor(nombre, n, w) {
+    return '<span class="niv cal' + n + '"><span>' + esc(nombre) + '</span><b>' + esc(['Fresco', 'Tibio', 'Caliente', 'Muy caliente'][n]) + '</b>' + (w != null ? '<span>' + w + ' W</span>' : '') + '</span>';
+  }
+  function pintarRevision() {
+    var caja = $('revision');
+    if (S.tipo !== 'escritorio') { caja.innerHTML = ''; return; }
+    var eq = equipo(), html = '';
+    var compat = M.compatibilidad(eq);
+    var algo = PIEZAS_TORRE.some(function (k) { return S[k]; }) || S.ventiladores.some(function (v) { return v.id; });
+    html += '<div class="rbox"><h3>¿Todo encaja?</h3><ul>';
+    if (compat.length) compat.forEach(function (c) { html += '<li class="' + (c.nivel === 'error' ? 'err' : 'av') + '">' + esc(c.texto) + '</li>'; });
+    else html += algo ? '<li class="ok">Todo lo que elegiste encaja.</li>' : '<li class="inf">Elige piezas para revisar si encajan entre sí.</li>';
+    html += '</ul></div>';
+    var f = M.fuente(eq), fp = pieza('fuente');
+    html += '<div class="rbox"><h3>Fuente de poder</h3><ul>';
+    html += '<li class="inf">El equipo puede consumir unos <b>' + f.consumoW + ' W</b>. Recomendamos una fuente de <b>' + f.recomendadoW + ' W</b> o más.</li>';
+    if (fp) {
+      var est = { bien: ['ok', 'alcanza bien'], justa: ['av', 'alcanza, pero muy justa'], 'no alcanza': ['err', 'no alcanza'] }[f.estado];
+      html += '<li class="' + est[0] + '">Tu fuente de ' + fp.vatios + ' W ' + est[1] + '.</li>';
+    }
+    html += '</ul></div>';
+    if (hayTorre()) {
+      var c = M.calor(eq);
+      if (c) {
+        html += '<div class="rbox ancho"><h3>Calor con el equipo trabajando a fondo</h3><div class="niveles">' +
+          nivelCalor('Procesador', c.nivelesNum.procesador, c.vatios.procesador) +
+          (c.nivelesNum.grafica !== null ? nivelCalor('Tarjeta gráfica', c.nivelesNum.grafica, c.vatios.grafica) : '') +
+          nivelCalor('Chasis', c.nivelesNum.chasis, null) + '</div><ul>';
+        html += '<li class="inf">Disipador: ' + esc(c.disipador.nombre || 'ninguno') + (c.disipador.w ? ' (saca unos ' + c.disipador.w + ' W).' : '.') + '</li>';
+        if (c.flujo.abierto) html += '<li class="inf">El chasis es abierto: el aire circula libre.</li>';
+        else html += '<li class="inf">Aire del chasis: unos ' + c.flujo.cfm + ' CFM útiles de ' + c.flujo.necesita + ' que necesita.' +
+          (c.flujo.supuesto ? ' Como no elegiste ventiladores, supusimos uno atrás.' : '') + '</li>';
+        c.recomendaciones.forEach(function (r) { html += '<li class="av">' + esc(r) + '</li>'; });
+        if (!c.recomendaciones.length) html += '<li class="ok">La refrigeración alcanza para este equipo.</li>';
+        html += '</ul></div>';
+      }
+    } else {
+      html += '<div class="rbox ancho"><h3>Calor</h3><ul><li class="inf">Elige el chasis, el disipador o los ventiladores para calcular si el equipo se calienta.</li></ul></div>';
+    }
+    caja.innerHTML = html;
+  }
+
+  // ------------------------------------------------------------ resultados: juegos
+  var listaJ = $('listaJ'), listaP = $('listaP');
+  var tarjetasJ = {}, tarjetasP = {};
+  D.juegos.forEach(function (j) {
+    var el = document.createElement('article');
+    el.className = 'item';
+    el.innerHTML = '<div class="item-top"><h3>' + esc(j.nombre) + '</h3><span class="pill"></span></div>' +
+      '<div class="item-mid"><p class="val"></p><label class="ctl">Calidad <select data-cal="' + j.id + '"></select></label></div>' +
+      '<div class="barra" aria-hidden="true"><i></i><span class="m60"></span></div><p class="nota rec"></p>' +
+      '<div class="item-act"><details class="porque"><summary>¿Por qué?</summary><div class="porque-in"></div></details>' +
+      '<button type="button" class="btn line chico" data-ver="' + j.id + '">Ver análisis</button></div>';
+    listaJ.appendChild(el);
+    tarjetasJ[j.id] = { el: el, pill: el.querySelector('.pill'), val: el.querySelector('.val'), sel: el.querySelector('select'),
+      barra: el.querySelector('.barra'), rel: el.querySelector('.barra i'), m60: el.querySelector('.m60'), rec: el.querySelector('.rec'), por: el.querySelector('.porque-in') };
+  });
+  D.programas.forEach(function (p) {
+    var el = document.createElement('article');
+    el.className = 'item';
+    el.innerHTML = '<div class="item-top"><h3>' + esc(p.nombre) + (p.version ? ' <small>' + esc(p.version) + '</small>' : '') + '</h3><span class="pill"></span></div>' +
+      '<div class="item-mid"><p class="val"></p><label class="ctl">Tamaño del proyecto <select data-tam="' + p.id + '">' +
+      Object.keys(TAM).map(function (t) { return '<option value="' + t + '">' + TAM[t] + '</option>'; }).join('') + '</select></label></div>' +
+      '<div class="barra" aria-hidden="true"><i></i></div><p class="nota rec"></p>' +
+      '<div class="item-act"><details class="porque"><summary>¿Por qué?</summary><div class="porque-in"></div></details>' +
+      '<button type="button" class="btn line chico" data-ver="' + p.id + '">Ver análisis</button></div>';
+    listaP.appendChild(el);
+    tarjetasP[p.id] = { el: el, pill: el.querySelector('.pill'), val: el.querySelector('.val'), sel: el.querySelector('select'),
+      barra: el.querySelector('.barra'), rel: el.querySelector('.barra i'), rec: el.querySelector('.rec'), por: el.querySelector('.porque-in') };
+  });
+  var JUEGO = {}; D.juegos.forEach(function (j) { JUEGO[j.id] = j; });
+  var PROG = {}; D.programas.forEach(function (p) { PROG[p.id] = p; });
+
+  function requisitosJuego(j) {
+    function nivel(n, t) {
+      if (!n) return '';
+      return '<li><b>' + t + ':</b> ' + esc(unir([n.procesador, n.grafica, n.ramGB ? n.ramGB + ' GB de RAM' : null, n.ssd ? 'SSD' : null]).replace(/ · /g, '; ')) + '</li>';
+    }
+    return '<p><b>Requisitos oficiales</b></p><ul>' + nivel(j.minimo, 'Mínimo') + nivel(j.recomendado, 'Recomendado') +
+      nivel(j.alto, j.alto && j.alto.nombreNivel ? j.alto.nombreNivel : 'Alto') + '</ul>';
+  }
+  function maxBarra() { return Math.max(120, S.hz); }
+
+  var R = { j: {}, p: {} };
+  function calcularJuegos(eq) {
+    D.juegos.forEach(function (j) {
+      var rec = M.calidadRecomendada(eq, j.id);
+      var cal = S.calidades[j.id] || rec.calidad;
+      R.j[j.id] = { r: M.juego(eq, j.id, { calidad: cal }), rec: rec };
+    });
+  }
+  function textoFps(r) { return r.noCorre ? 'No corre' : (r.min === r.max ? r.fps : r.min + '–' + r.max) + ' FPS'; }
+  function pintarJuegos() {
+    var mx = maxBarra();
+    D.juegos.forEach(function (j) {
+      var t = tarjetasJ[j.id], x = R.j[j.id], r = x.r, rec = x.rec;
+      t.pill.className = 'pill n' + r.nivel; t.pill.textContent = r.etiqueta;
+      t.val.innerHTML = r.noCorre ? '<b>No corre</b>' : '<b>' + (r.min === r.max ? r.fps : r.min + '–' + r.max) + '</b> FPS';
+      t.sel.innerHTML = M.CALIDADES.map(function (q) {
+        return '<option value="' + q + '"' + (q === r.calidad ? ' selected' : '') + '>' + CAL[q] + (q === rec.calidad && !rec.noAlcanza ? ' (recomendada)' : '') + '</option>';
+      }).join('');
+      t.barra.className = 'barra b' + r.nivel;
+      t.rel.style.width = (r.noCorre ? 0 : Math.min(100, 100 * r.fps / mx)) + '%';
+      t.m60.style.left = (100 * 60 / mx) + '%';
+      t.barra.title = 'La raya marca 60 FPS';
+      var nota = [];
+      if (rec.noAlcanza) nota.push('Ni en calidad baja llega a ' + Math.min(60, S.hz) + ' FPS.');
+      else if (r.calidad !== rec.calidad) nota.push('Calidad recomendada: ' + CAL[rec.calidad].toLowerCase() + '.');
+      if (r.estimado) nota.push('Estimación nuestra: hay pocas mediciones publicadas de este juego.');
+      if (POCO_PRECISO[j.id]) nota.push('Menos preciso: las mediciones publicadas de este juego varían mucho.');
+      t.rec.textContent = nota.join(' ');
+      t.rec.hidden = !nota.length;
+      var h = '<p><b>' + esc(r.cuello) + '</b></p>';
+      if (r.noCorre && r.motivos.length > 1) h += '<ul>' + r.motivos.slice(1).map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul>';
+      if (!r.noCorre && r.cuello.indexOf('podría dar') < 0) h += '<p>La tarjeta gráfica permite unos ' + r.fpsGrafica + ' FPS y el procesador unos ' + r.fpsProcesador + ' FPS: manda el menor.</p>';
+      var notas = r.notas.filter(function (n) { return n.indexOf('Tu pantalla') !== 0; });
+      if (notas.length) h += '<ul>' + notas.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>';
+      h += requisitosJuego(j);
+      t.por.innerHTML = h;
+      t.el.classList.toggle('sel', S.pestana === 'j' && S.selJ === j.id);
+    });
+  }
+
+  // ------------------------------------------------------------ resultados: programas
+  var NOMBRE_COMP = { cpuPorNucleo: 'Procesador (por núcleo)', cpuMultinucleo: 'Procesador (todos los núcleos)', grafica: 'Tarjeta gráfica',
+    ram: 'RAM', vram: 'Memoria de video', nucleos: 'Núcleos', hilos: 'Hilos', anio: 'Año del procesador' };
+  function calcularProgramas(eq) {
+    D.programas.forEach(function (p) {
+      R.p[p.id] = { r: M.programa(eq, p.id, { tamano: S.tamanos[p.id] || 'mediano' }) };
+    });
+  }
+  function pintarProgramas() {
+    D.programas.forEach(function (p) {
+      var t = tarjetasP[p.id], r = R.p[p.id].r;
+      var n = r.nivel;
+      t.pill.className = 'pill n' + n; t.pill.textContent = r.etiqueta;
+      t.val.innerHTML = '<b>' + r.puntaje + '</b> de 100';
+      t.sel.value = r.tamano;
+      t.barra.className = 'barra b' + n;
+      t.rel.style.width = r.puntaje + '%';
+      var nota = [];
+      if (r.render) nota.push('Render: ' + r.render.texto + '.');
+      t.rec.textContent = nota.join(' ');
+      t.rec.hidden = !nota.length;
+      var h = '<p><b>' + esc(r.cuello) + '</b></p>';
+      if (r.motivos.length > 1) h += '<ul>' + r.motivos.slice(1).map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul>';
+      var comps = r.componentes.filter(function (c) { return c.id !== 'anio'; });
+      if (comps.length) {
+        h += '<p>Tu equipo frente a lo recomendado para un proyecto ' + TAM[r.tamano].toLowerCase() + ':</p><ul>' + comps.map(function (c) {
+          var u = c.unidad ? ' ' + c.unidad : '';
+          return '<li>' + esc(NOMBRE_COMP[c.id] || c.id) + ': ' + num(Math.round(c.tiene * 10) / 10) + u + ' de ' + num(Math.round(c.necesita * 10) / 10) + u + (c.ratio >= 1 ? ' ✓' : '') + '</li>';
+        }).join('') + '</ul>';
+      }
+      r.notas.forEach(function (x) { h += '<p>' + esc(x) + '</p>'; });
+      var prog = PROG[p.id];
+      h += '<p><b>Requisitos oficiales</b></p><ul>' + ['minimo', 'recomendado', 'pesado'].map(function (k) {
+        return prog[k] && prog[k].texto ? '<li><b>' + { minimo: 'Mínimo', recomendado: 'Recomendado', pesado: 'Pesado' }[k] + ':</b> ' + esc(prog[k].texto) + '</li>' : '';
+      }).join('') + '</ul>';
+      t.por.innerHTML = h;
+      t.el.classList.toggle('sel', S.pestana === 'p' && S.selP === p.id);
+    });
+  }
+  listaJ.addEventListener('change', function (e) {
+    var id = e.target.getAttribute('data-cal');
+    if (!id) return;
+    S.calidades[id] = e.target.value; S.selJ = id;
+    actualizar(true);
+  });
+  listaP.addEventListener('change', function (e) {
+    var id = e.target.getAttribute('data-tam');
+    if (!id) return;
+    S.tamanos[id] = e.target.value; S.selP = id;
+    actualizar(true);
+  });
+  function verAnalisis(e) {
+    var b = e.target.closest('[data-ver]');
+    if (!b) return;
+    if (S.pestana === 'j') S.selJ = b.getAttribute('data-ver'); else S.selP = b.getAttribute('data-ver');
+    pintarSeleccion();
+    if (window.innerWidth < 980) {
+      var panel = $('panel');
+      panel.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      panel.focus({ preventScroll: true });
+    }
+  }
+  listaJ.addEventListener('click', verAnalisis);
+  listaP.addEventListener('click', verAnalisis);
+
+  // pestañas
+  var tabJ = $('tab-j'), tabP = $('tab-p');
+  function ponerPestana(p, foco) {
+    S.pestana = p;
+    tabJ.setAttribute('aria-selected', p === 'j'); tabP.setAttribute('aria-selected', p === 'p');
+    tabJ.tabIndex = p === 'j' ? 0 : -1; tabP.tabIndex = p === 'p' ? 0 : -1;
+    $('pan-j').hidden = p !== 'j'; $('pan-p').hidden = p !== 'p';
+    if (foco) (p === 'j' ? tabJ : tabP).focus();
+    pintarSeleccion();
+  }
+  tabJ.addEventListener('click', function () { ponerPestana('j'); });
+  tabP.addEventListener('click', function () { ponerPestana('p'); });
+  [tabJ, tabP].forEach(function (t) {
+    t.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'Home' || e.key === 'End') {
+        e.preventDefault();
+        ponerPestana(e.key === 'Home' ? 'j' : e.key === 'End' ? 'p' : (S.pestana === 'j' ? 'p' : 'j'), true);
+      }
+    });
+  });
+
+  // ------------------------------------------------------------ panel del resultado elegido
+  function medidor(valor, max, cortes, colores, etiqueta, marcas) {
+    function p(v) {
+      var t = Math.PI * (1 - Math.min(v, max) / max);
+      return (100 + 80 * Math.cos(t)).toFixed(1) + ' ' + (100 - 80 * Math.sin(t)).toFixed(1);
+    }
+    var s = '';
+    for (var i = 0; i < cortes.length - 1; i++) {
+      if (cortes[i] >= max) break;
+      s += '<path d="M' + p(cortes[i]) + ' A80 80 0 0 1 ' + p(Math.min(cortes[i + 1], max)) + '" stroke="' + colores[i] + '"/>';
+    }
+    var ang = -90 + 180 * Math.min(Math.max(valor, 0), max) / max;
+    var txt = (marcas || []).map(function (m) {
+      var t = Math.PI * (1 - m[0] / max);
+      return '<text x="' + (100 + 100 * Math.cos(t)).toFixed(1) + '" y="' + (104 - 100 * Math.sin(t)).toFixed(1) + '" text-anchor="middle">' + m[1] + '</text>';
+    }).join('');
+    return '<svg class="gauge" viewBox="-12 -6 224 124" role="img" aria-label="' + esc(etiqueta) + '"><g fill="none" stroke-width="16">' + s + '</g>' + txt +
+      '<g class="aguja" style="transform:rotate(' + ang.toFixed(1) + 'deg)"><path d="M96 100 L100 28 L104 100 Z" fill="#2b1a09"/></g><circle cx="100" cy="100" r="8" fill="#2b1a09"/></svg>';
+  }
+  function usos(u, extra, falta) {
+    falta = falta || {};
+    var filas = [['Procesador', u.procesador], ['Tarjeta gráfica', u.grafica], ['RAM', u.ram, 'ram'], ['Memoria de video', u.vram, 'vram']];
+    return '<div class="usos">' + filas.map(function (f) {
+      var v = f[1] || 0, cls = f[2] && falta[f[2]] ? 'tope' : v >= 95 ? 'alto' : '';
+      return '<div class="u"><span>' + f[0] + '</span><span class="ub"><i class="' + cls + '" style="width:' + v + '%"></i></span><b>' + v + ' %</b></div>';
+    }).join('') + '</div>' + (extra ? '<p class="nota">' + extra + '</p>' : '');
+  }
+  function bloqueMejoras(obj) {
+    var m = M.mejoras(equipo(), obj);
+    var h = '<h4>Qué mejorar primero</h4>';
+    if (!m.mejoras.length) h += '<p class="nota">No encontramos un cambio sencillo que mejore mucho este resultado.</p>';
+    else h += '<ol class="mejoras">' + m.mejoras.map(function (x) {
+      return '<li><b>' + esc(x.texto) + '</b><span>Antes: ' + esc(x.antes) + ' → Después: ' + esc(x.despues) + '</span><span class="mas">+' + x.mejora + ' %</span></li>';
+    }).join('') + '</ol>';
+    m.notas.forEach(function (n) { h += '<p class="nota">' + esc(n) + '</p>'; });
+    return { html: h, primera: m.mejoras[0] };
+  }
+  var sel = { texto: '', resumen: '', mejora: null };
+  function pintarSeleccion() {
+    var panel = $('panel'), h, mj;
+    Object.keys(tarjetasJ).forEach(function (id) { tarjetasJ[id].el.classList.toggle('sel', S.pestana === 'j' && S.selJ === id); });
+    Object.keys(tarjetasP).forEach(function (id) { tarjetasP[id].el.classList.toggle('sel', S.pestana === 'p' && S.selP === id); });
+    if (S.pestana === 'j') {
+      var r = R.j[S.selJ].r, mx = maxBarra();
+      h = '<h3 id="t-panel">' + esc(r.nombre) + '</h3><p class="sub2">Calidad ' + CAL[r.calidad].toLowerCase() + ' · ' + esc(r.resolucion) + ' · pantalla de ' + r.hz + ' Hz</p>';
+      h += medidor(r.fps, mx, [0, 25, 40, 60, 1e6], ['#b3261e', '#c2410c', '#e0a100', '#0b8f6f'], 'Medidor: ' + textoFps(r) + ', ' + r.etiqueta,
+        [[0, '0'], [60, '60'], [mx, mx + '+']]);
+      h += '<div class="grande"><b>' + esc(textoFps(r)) + '</b><span class="pill n' + r.nivel + '">' + esc(r.etiqueta) + '</span></div>';
+      if (r.noCorre) h += '<h4>Por qué no corre</h4><ul class="nota">' + r.motivos.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul>';
+      else {
+        var faltaJ = {};
+        r.penalizaciones.forEach(function (p) { if (p.factor < 1) faltaJ[p.causa] = true; });
+        h += '<h4>Uso de cada pieza</h4>' + usos(r.uso, 'Qué tanto trabaja cada pieza en este juego. Entre el procesador y la tarjeta gráfica, la que llega a 100 % pone el límite. En RAM y memoria de video, 100 % es que se usa toda; si falta, la barra sale en rojo.', faltaJ);
+        h += '<h4>Qué frena el equipo</h4><p>' + esc(r.cuello) + '</p>';
+        var hz = r.notas.filter(function (n) { return n.indexOf('Tu pantalla') === 0; })[0];
+        if (hz) h += '<p class="nota">' + esc(hz) + '</p>';
+        h += '<div id="asiHueco"></div>';
+      }
+      if (r.calor) {
+        h += '<h4>Calor jugando</h4><div class="niveles">' + nivelCalor('Procesador', r.calor.nivelesNum.procesador, r.calor.vatios.procesador) +
+          (r.calor.nivelesNum.grafica !== null ? nivelCalor('Tarjeta gráfica', r.calor.nivelesNum.grafica, r.calor.vatios.grafica) : '') + '</div>';
+        var frena = r.notas.filter(function (n) { return n.indexOf('Se frena por calor') === 0; })[0];
+        if (frena) h += '<p class="alerta">' + esc(frena) + '</p>';
+      }
+      mj = bloqueMejoras({ tipo: 'juego', id: r.juego, calidad: r.calidad });
+      sel.texto = r.nombre + ' en calidad ' + CAL[r.calidad].toLowerCase() + ' (' + r.resolucion + '): ' + (r.noCorre ? 'no corre' : textoFps(r) + ' (' + r.etiqueta + ')');
+      sel.cuello = r.cuello;
+      $('fijaTxt').innerHTML = '<b>' + esc(r.nombre + ' · ' + CAL[r.calidad]) + '</b>' + esc(textoFps(r) + ' · ' + r.etiqueta);
+    } else {
+      var q = R.p[S.selP].r;
+      h = '<h3 id="t-panel">' + esc(q.nombre) + '</h3><p class="sub2">Proyecto ' + TAM[q.tamano].toLowerCase() + '</p>';
+      h += medidor(q.puntaje, 100, [0, 40, 60, 80, 100], ['#b3261e', '#c2410c', '#e0a100', '#0b8f6f'], 'Medidor: ' + q.puntaje + ' de 100, ' + q.etiqueta,
+        [[0, '0'], [50, '50'], [100, '100']]);
+      h += '<div class="grande"><b>' + q.puntaje + ' de 100</b><span class="pill n' + q.nivel + '">' + esc(q.etiqueta) + '</span></div>';
+      if (q.render) h += '<p class="nota" style="text-align:center">Render: ' + esc(q.render.texto) + '.</p>';
+      if (q.motivos.length) h += '<h4>Lo que falta</h4><ul class="nota">' + q.motivos.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul>';
+      var faltaP = {};
+      q.componentes.forEach(function (c) { if ((c.id === 'ram' || c.id === 'vram') && c.ratio < 1) faltaP[c.id] = true; });
+      h += '<h4>Uso de cada pieza</h4>' + usos(q.uso, 'Qué tan exigida queda cada pieza con este programa: cerca de 100 % es que está al límite. Si falta RAM o memoria de video, la barra sale en rojo.', faltaP);
+      h += '<h4>Qué frena el equipo</h4><p>' + esc(q.cuello) + '</p>';
+      mj = bloqueMejoras({ tipo: 'programa', id: q.programa, tamano: q.tamano });
+      sel.texto = q.nombre + ' (proyecto ' + TAM[q.tamano].toLowerCase() + '): ' + q.puntaje + ' de 100 (' + q.etiqueta + ')';
+      sel.cuello = q.cuello;
+      $('fijaTxt').innerHTML = '<b>' + esc(q.nombre + ' · proyecto ' + TAM[q.tamano].toLowerCase()) + '</b>' + esc(q.puntaje + ' de 100 · ' + q.etiqueta);
+    }
+    h += mj.html;
+    sel.mejora = mj.primera;
+    h += '<a class="btn wa" href="#" data-wa-sim><svg class="i"><use href="#wa"/></svg>Enviar mi configuración por WhatsApp</a>';
+    panel.innerHTML = h;
+    var hueco = $('asiHueco');
+    if (hueco) { hueco.parentNode.replaceChild(ASI.el, hueco); ASI.poner(R.j[S.selJ].r, S.hz); }
+    else ASI.apagar();
+    enlacesWhatsApp();
+    pintarPorDentro();
+  }
+
+  // ------------------------------------------------------------ «Así se vería»: una abeja a los FPS calculados
+  var Bee = window.Bee || { reduce: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), lite: false,
+    loop: function (el, fn) {
+      var on = true, ult = 0;
+      function f(t) { if (!on) return; fn(t, ult ? Math.min(40, t - ult) / 16.7 : 1); ult = t; requestAnimationFrame(f); }
+      requestAnimationFrame(f);
+      return { stop: function () { on = false; } };
+    },
+    watch: function (el, fn) { fn(true); } };
+  var ASI = (function () {
+    var el = document.createElement('div');
+    el.className = 'asi';
+    el.innerHTML = '<h4>Así se vería</h4><p class="nota asi-txt"></p><canvas class="asi-cv" aria-hidden="true"></canvas>' +
+      '<p class="asi-l">Cuánto tarda cada imagen en llegar a la pantalla</p><canvas class="asi-ft" aria-hidden="true"></canvas><p class="nota asi-pie"></p>';
+    var cv = el.querySelector('.asi-cv'), ft = el.querySelector('.asi-ft'), txt = el.querySelector('.asi-txt'), pie = el.querySelector('.asi-pie');
+    var CRUCE = 2600, ALTO_CV = 112, ALTO_FT = 96, LETRA = '600 12px "Source Sans 3", system-ui, sans-serif';
+    var st = { on: false, carriles: [], hist: [], base: 16.7, hz: 0, dts: [], ult: 0, texto: '' };
+    function sumarTirones(a, b) { return a ? { p: a.p + b.p, a: Math.max(a.a, b.a), b: Math.max(a.b, b.b), por: a.por + ' y ' + b.por } : b; }
+    function azarFijo(n) { var s = Math.round(n * 7919) % 233280; return function () { s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
+    function duracion(c, azar) {
+      var d = 1000 / c.fps;
+      if (c.tir && azar() < c.tir.p) d *= c.tir.a + azar() * (c.tir.b - c.tir.a);
+      return d;
+    }
+    function poner(r, hz) {
+      var fps = Math.max(1, Math.min(r.fps, hz)), ref = fps >= 60 ? 30 : 60, t = null;
+      r.penalizaciones.forEach(function (p) {
+        if (p.causa === 'ram' && p.factor < 1) t = sumarTirones(t, { p: 0.03, a: 3, b: 7, por: 'falta RAM' });
+        if (p.causa === 'vram' && p.factor < 1) t = sumarTirones(t, { p: 0.02, a: 2.5, b: 5, por: 'falta memoria de video' });
+        if (p.causa === 'hdd') t = sumarTirones(t, { p: 0.015, a: 5, b: 10, por: 'el disco duro tarda en cargar' });
+      });
+      st.carriles = [
+        { et: 'Tu equipo · ' + Math.round(fps) + ' FPS', fps: fps, tir: t, hist: true, n: 0, pos: 0, prox: 0 },
+        { et: 'Para comparar · ' + ref + ' FPS', fps: ref, tir: null, n: 0, pos: 0, prox: 0 }];
+      st.base = 1000 / fps;
+      st.hist = [];
+      st.texto = 'La abeja de arriba se mueve como se vería ' + r.nombre + ' en tu equipo: unas ' + Math.round(fps) +
+        ' imágenes por segundo. La de abajo va a ' + ref + ', para comparar.' + (r.fps > hz ? ' Tu pantalla de ' + hz + ' Hz no muestra más de ' + hz + '.' : '');
+      txt.textContent = st.texto + notaPantalla();
+      pie.textContent = t ? 'Las barras rojas son tirones: la imagen se queda quieta un momento porque ' + t.por + '.' :
+        'Cada imagen tarda casi lo mismo: no hay tirones.';
+      st.on = true;
+      if (Bee.reduce) foto();
+    }
+    function notaPantalla() {
+      var c = st.carriles[0];
+      return st.hz && c && st.hz + 3 < Math.max(c.fps, st.carriles[1].fps) ?
+        ' Esta pantalla muestra unas ' + st.hz + ' imágenes por segundo: por encima de eso no se nota la diferencia.' : '';
+    }
+    function preparar(c, alto) {
+      var dpr = Math.min(2, window.devicePixelRatio || 1), w = c.clientWidth || 300;
+      if (c.width !== Math.round(w * dpr) || c.height !== Math.round(alto * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(alto * dpr); }
+      var x = c.getContext('2d');
+      x.setTransform(dpr, 0, 0, dpr, 0, 0);
+      x.clearRect(0, 0, w, alto);
+      return { x: x, w: w };
+    }
+    function abeja(x, cx, cy, ala, alfa) {
+      x.save();
+      x.globalAlpha = alfa;
+      x.translate(cx, cy);
+      x.fillStyle = 'rgba(255,255,255,.9)';
+      x.strokeStyle = 'rgba(43,26,9,.45)';
+      x.lineWidth = 1;
+      x.beginPath(); x.ellipse(-2, -7, 4.5, ala ? 7.5 : 4.5, ala ? -0.5 : -0.15, 0, Math.PI * 2); x.fill(); x.stroke();
+      x.beginPath(); x.ellipse(0, 0, 10, 6.5, 0, 0, Math.PI * 2); x.fillStyle = '#ffb81c'; x.fill();
+      x.save(); x.clip(); x.fillStyle = '#2b1a09'; x.fillRect(-4, -7, 2.6, 14); x.fillRect(1.4, -7, 2.6, 14); x.restore();
+      x.beginPath(); x.arc(10, -0.5, 4, 0, Math.PI * 2); x.fillStyle = '#2b1a09'; x.fill();
+      x.restore();
+    }
+    function carriles(quieta) {
+      var k = preparar(cv, ALTO_CV), x = k.x, w = k.w;
+      st.carriles.forEach(function (c, i) {
+        var y0 = i * 56, ancho = w - 44;
+        x.fillStyle = i ? '#fff8ea' : '#fff3d6';
+        x.fillRect(0, y0 + 2, w, 52);
+        x.fillStyle = '#6b5a45';
+        x.font = LETRA;
+        x.fillText(c.et, 8, y0 + 16);
+        function y(p) { return y0 + 35 + Math.sin(p * Math.PI * 4) * 7; }
+        if (quieta) {
+          // con «menos movimiento»: un punto por cada imagen en un segundo; más puntos, más fluido
+          var n = Math.max(2, Math.min(90, Math.round(c.fps))), paso = 1000 / CRUCE / n;
+          x.fillStyle = '#a85f00';
+          for (var j = 0; j < n; j++) { var p = 0.05 + j * paso; x.beginPath(); x.arc(22 + p * ancho, y(p), 2, 0, Math.PI * 2); x.fill(); }
+          abeja(x, 22 + (0.05 + (n - 1) * paso) * ancho, y(0.05 + (n - 1) * paso), 0, 1);
+        } else abeja(x, 22 + c.pos * ancho, y(c.pos), c.n % 2, 1);
+      });
+    }
+    function tiempos() {
+      var k = preparar(ft, ALTO_FT), x = k.x, w = k.w, max = 70, piso = ALTO_FT - 4, e = (ALTO_FT - 14) / max, n = 90, bw = (w - 52) / n;
+      x.font = LETRA;
+      [[16.7, '60 FPS'], [33.3, '30 FPS']].forEach(function (g) {
+        var y = piso - g[0] * e;
+        x.strokeStyle = '#ecd9b0'; x.lineWidth = 1;
+        x.beginPath(); x.moveTo(0, y); x.lineTo(w - 50, y); x.stroke();
+        x.fillStyle = '#6b5a45'; x.fillText(g[1], w - 46, y + 4);
+      });
+      st.hist.forEach(function (d, i) {
+        var hh = Math.max(2, Math.min(max, d) * e);
+        x.fillStyle = d > st.base * 1.8 ? '#b3261e' : '#0b8f6f';
+        x.fillRect((n - st.hist.length + i) * bw, piso - hh, Math.max(1, bw - 1), hh);
+      });
+    }
+    function foto() {
+      if (!st.on || !el.isConnected) return;
+      var azar = azarFijo(st.base);
+      st.hist = [];
+      for (var i = 0; i < 90; i++) st.hist.push(duracion(st.carriles[0], azar));
+      carriles(true);
+      tiempos();
+    }
+    function avanzar(c, t) {
+      if (!c.prox || t - c.prox > 400) c.prox = t;
+      var vueltas = 0;
+      while (t >= c.prox && vueltas++ < 400) {
+        c.pos = (c.prox % CRUCE) / CRUCE;
+        c.n++;
+        var d = duracion(c, Math.random);
+        if (c.hist) { st.hist.push(d); if (st.hist.length > 90) st.hist.shift(); }
+        c.prox += d;
+      }
+    }
+    function tick(t) {
+      if (!st.on || !el.isConnected) return;
+      if (st.ult && !st.hz) {
+        var d = t - st.ult;
+        if (d > 3 && d < 60) st.dts.push(d);
+        if (st.dts.length >= 60) {
+          var o = st.dts.slice().sort(function (a, b) { return a - b; });
+          st.hz = Math.round(1000 / o[30]);
+          txt.textContent = st.texto + notaPantalla();
+        }
+      }
+      st.ult = t;
+      st.carriles.forEach(function (c) { avanzar(c, t); });
+      carriles(false);
+      tiempos();
+    }
+    if (Bee.reduce) window.addEventListener('resize', foto);
+    else Bee.loop(el, tick);
+    return { el: el, poner: poner, apagar: function () { st.on = false; } };
+  })();
+
+  // ------------------------------------------------------------ 3. Tu PC por dentro: dibujo y 3D
+  // Medidas en centímetros, con la torre de pie: x va de atrás (0) al frente, y de abajo hacia arriba,
+  // z de la pared de la placa (0) hacia la tapa de vidrio. Los chasis horizontales se dibujan vistos desde arriba.
+  var COLOR_CALOR = ['#3b82f6', '#10b981', '#f97316', '#dc2626'];
+  var MEDIDAS_TIPO = { 'torre-completa': [24, 60, 58], 'media-torre': [22, 48, 46], 'media-torre-matx': [21, 42, 41], 'mini-torre': [19, 40, 38],
+    itx: [20, 34, 36], escritorio: [42, 16, 40], htpc: [43, 15, 38], delgada: [10, 36, 34], banco: [36, 30, 42], 'marco-abierto': [30, 50, 44] };  // ancho, alto, fondo
+  var PLACA_CM = { atx: [24.4, 30.5], eatx: [33, 30.5], 'xl-atx': [26.2, 34.5], matx: [24.4, 24.4], itx: [17, 17], 'itx-delgada': [17, 17], 'mini-dtx': [17, 20.3] };  // fondo, alto
+  var FUENTE_CM = { atx: [15, 8.6, 14], sfx: [12.5, 6.35, 10], 'sfx-l': [12.5, 6.35, 13], tfx: [8.5, 6.5, 17.5], 'flex-atx': [8.15, 4.05, 15], itx: [8.15, 4.05, 15] };  // ancho, alto, largo
+  var M2_CM = { 'm2-2230': 3, 'm2-2242': 4.2, 'm2-2260': 6, 'm2-2280': 8, 'm2-22110': 11 };
+  var COLORES = { negro: '#1d1d21', blanco: '#e9e9ee', gris: '#70757e', rojo: '#b3261e', azul: '#2f5bd3', verde: '#1f8a4c', dorado: '#c9a227',
+    'café': '#6b4a2b', naranja: '#e06a00', amarillo: '#e0b000', rosado: '#e77fb0', morado: '#7b4cc2', rgb: '#2b2b33' };
+  var ESCALA_AIRE = [[0, [0.231, 0.549, 1]], [0.35, [0.498, 0.784, 0.663]], [0.65, [1, 0.722, 0.11]], [1, [0.886, 0.255, 0.169]]];  // frío → caliente
+  var DONDE = { frente: 'al frente', atras: 'atrás', arriba: 'arriba', abajo: 'abajo' };
+
+  function colorAire(t) {
+    for (var i = 1; i < ESCALA_AIRE.length; i++) if (t <= ESCALA_AIRE[i][0]) {
+      var a = ESCALA_AIRE[i - 1], b = ESCALA_AIRE[i], f = Math.max(0, (t - a[0]) / (b[0] - a[0]));
+      return [0, 1, 2].map(function (k) { return a[1][k] + (b[1][k] - a[1][k]) * f; });
+    }
+    return ESCALA_AIRE[ESCALA_AIRE.length - 1][1].slice();
+  }
+  function hex(c) { return '#' + c.map(function (v) { return ('0' + Math.round(Math.max(0, Math.min(1, v)) * 255).toString(16)).slice(-2); }).join(''); }
+  function colorDe(p, def) { var c = p && p.colores && p.colores[0]; return COLORES[c] || def; }
+  function tono(color, f) {  // aclara (f > 0) u oscurece (f < 0)
+    var n = parseInt(color.slice(1), 16);
+    return hex([n >> 16, (n >> 8) & 255, n & 255].map(function (v) { return (f > 0 ? v + (255 - v) * f : v * (1 + f)) / 255; }));
+  }
+  function esClaro(color) { var n = parseInt(color.slice(1), 16); return (n >> 16) * 0.3 + ((n >> 8) & 255) * 0.59 + (n & 255) * 0.11 > 150; }
+  function suma(a, b) { return [a[0] + b[0], a[1] + b[1], a[2] + b[2]]; }
+  function por(a, k) { return [a[0] * k, a[1] * k, a[2] * k]; }
+  function mezcla(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
+  function dist(a, b) { var x = a[0] - b[0], y = a[1] - b[1], z = a[2] - b[2]; return Math.sqrt(x * x + y * y + z * z); }
+  function curva(ctrl, n) {
+    // curva suave por los puntos de control y luego n puntos repartidos parejo a lo largo
+    var fino = [], i, k;
+    for (i = 0; i < ctrl.length - 1; i++) {
+      var p0 = ctrl[Math.max(0, i - 1)], p1 = ctrl[i], p2 = ctrl[i + 1], p3 = ctrl[Math.min(ctrl.length - 1, i + 2)];
+      for (k = 0; k < 12; k++) {
+        var t = k / 12, t2 = t * t, t3 = t2 * t;
+        fino.push([0, 1, 2].map(function (c) {
+          return 0.5 * (2 * p1[c] + (p2[c] - p0[c]) * t + (2 * p0[c] - 5 * p1[c] + 4 * p2[c] - p3[c]) * t2 + (3 * p1[c] - p0[c] - 3 * p2[c] + p3[c]) * t3);
+        }));
+      }
+    }
+    fino.push(ctrl[ctrl.length - 1]);
+    var acum = [0];
+    for (i = 1; i < fino.length; i++) acum.push(acum[i - 1] + dist(fino[i], fino[i - 1]));
+    var total = acum[acum.length - 1] || 1, out = [], s = 0;
+    for (k = 0; k < n; k++) {
+      var meta = total * k / (n - 1);
+      while (s < acum.length - 2 && acum[s + 1] < meta) s++;
+      out.push(mezcla(fino[s], fino[s + 1], Math.max(0, Math.min(1, (meta - acum[s]) / ((acum[s + 1] - acum[s]) || 1)))));
+    }
+    return out;
+  }
+
+  // qué tanto trabaja cada pieza con el juego o programa elegido (para el brillo y el calor del aire)
+  function cargasVista() {
+    var eq = equipo(), r = null, falta = {}, nombre = '';
+    if (S.pestana === 'j') {
+      r = R.j[S.selJ] && R.j[S.selJ].r;
+      if (r) {
+        r.penalizaciones.forEach(function (p) { if (p.factor < 1 || p.causa === 'hdd') falta[p.causa] = true; });
+        nombre = r.nombre + ' en calidad ' + CAL[r.calidad].toLowerCase();
+      }
+    } else {
+      r = R.p[S.selP] && R.p[S.selP].r;
+      if (r) {
+        r.componentes.forEach(function (c) { if (c.id === 'ram' && c.ratio < 1) falta.ram = true; });
+        nombre = r.nombre + ' (proyecto ' + TAM[r.tamano].toLowerCase() + ')';
+      }
+    }
+    var u = r ? r.uso : { procesador: 50, grafica: 50, ram: 40 };
+    var integrada = !gpuDedicada(), uc = u.procesador / 100, ug = u.grafica / 100;
+    var calor = (r && r.calor) || M.calor(eq, { cpu: Math.max(0.2, uc) * 0.75, gpu: integrada ? 0 : Math.max(0.2, ug) });
+    var nc = calor ? calor.nivelesNum : { procesador: null, grafica: null, chasis: 0 };
+    return {
+      nombre: nombre, calor: calor,
+      procesador: { color: COLOR_CALOR[nc.procesador != null ? nc.procesador : 1], fuerza: 0.2 + 0.7 * Math.max(uc, integrada ? ug : 0) },
+      grafica: integrada ? null : { color: COLOR_CALOR[nc.grafica != null ? nc.grafica : 1], fuerza: 0.2 + 0.7 * ug },
+      ram: { color: falta.ram ? '#dc2626' : '#ffb81c', fuerza: 0.1 + 0.5 * (u.ram || 0) / 100 },
+      disco: falta.hdd ? { color: '#dc2626', fuerza: 0.45 } : null,
+      giro: 0.25 + 0.75 * Math.max(uc, ug),
+      wCpu: calor ? calor.vatios.procesador : 60, wGpu: calor ? calor.vatios.grafica : 0, nivelCaja: nc.chasis || 0
+    };
+  }
+
+  // dónde va cada pieza y por dónde pasa el aire
+  function disposicion(C) {
+    var ch = pieza('chasis'), pl = pieza('placa'), fu = pieza('fuente'), di = pieza('disipador'), rm = pieza('ram'), dc = pieza('disco'), tj = pieza('tarjeta');
+    var c = cpu(), g = gpuDedicada(), k;
+    var tipo = ch ? ch.tipo : (pl && (pl.formato === 'eatx' || pl.formato === 'xl-atx') ? 'torre-completa' : 'media-torre');
+    if (!MEDIDAS_TIPO[tipo]) tipo = 'media-torre';
+    var horizontal = tipo === 'escritorio' || tipo === 'htpc' || tipo === 'banco';
+    var abierto = tipo === 'banco' || tipo === 'marco-abierto';
+    var med = MEDIDAS_TIPO[tipo], ancho = med[0], alto = med[1], fondo = med[2];
+    if (ch && ch.medidasMm && ch.medidasMm.length === 3 && ch.medidasMm.every(function (v) { return v > 50 && v < 1200; })) {
+      var s = ch.medidasMm.map(function (v) { return v / 10; }).sort(function (a, b) { return a - b; });
+      if (horizontal) { alto = s[0]; fondo = s[1]; ancho = s[2]; } else { ancho = s[0]; fondo = s[1]; alto = s[2]; }
+    }
+    var P = fondo, A = horizontal ? ancho : alto, W = horizontal ? alto : ancho;
+    var colCaja = colorDe(ch, '#26262c');
+    var L = { P: P, A: A, W: W, horizontal: horizontal, abierto: abierto, tipo: tipo, prim: [], vents: [], rutas: [], quietas: [],
+      caja: { color: colCaja, bandeja: tono(colCaja, esClaro(colCaja) ? -0.06 : 0.1), vidrio: !ch || ch.panel === 'vidrio' || ch.panel === 'acrilico',
+        malla: !!(ch && ch.panel === 'malla'), generico: !ch },
+      res: { entra: [], sale: [], noCaben: {}, supuesto: false, sinDisipador: false } };
+    var prim = L.prim;
+    function caja(parte, x, y, z, w, h, d, color, o) {
+      var b = { t: 'caja', parte: parte, x: x, y: y, z: z, w: w, h: h, d: d, color: color };
+      if (o) for (var q in o) b[q] = o[q];
+      prim.push(b);
+      return b;
+    }
+    function vent(o) { L.vents.push(o); return o; }
+
+    // placa base y fuente de poder
+    var formato = pl ? pl.formato : null;
+    if (!formato) {
+      var acepta = ch && ch.placas && ch.placas.length ? ch.placas : null;
+      formato = acepta ? (['atx', 'matx', 'itx'].filter(function (f) { return acepta.indexOf(f) >= 0; })[0] || acepta[0]) :
+        (tipo === 'delgada' || tipo === 'mini-torre' || tipo === 'media-torre-matx' ? 'matx' : tipo === 'itx' || tipo === 'htpc' ? 'itx' : 'atx');
+    }
+    var pc = PLACA_CM[formato] || PLACA_CM.atx;
+    var esItx = formato === 'itx' || formato === 'itx-delgada' || formato === 'mini-dtx';
+    var ff = fu ? fu.formato : (tipo === 'delgada' ? 'tfx' : tipo === 'itx' || tipo === 'htpc' ? 'sfx' : 'atx');
+    var fd = FUENTE_CM[ff] || FUENTE_CM.atx;
+    var fLargo = fu && fu.largoMm ? fu.largoMm / 10 : fd[2];
+    var bp = Math.min(pc[0], P - 3), ba = Math.min(pc[1], A - 2.5);
+    var xb = 1.5, zt = 1.2, zb = 1.45, yTop = A - 1.8, F;
+    if (horizontal) {
+      F = { x: Math.max(0.6, P - 1 - fLargo), y: 0.6, z: 0.6, w: Math.min(fLargo, P - 1.2), h: Math.min(fd[0], A - 1.2), d: Math.min(fd[1], W - 1.2) };
+    } else {
+      var fw = Math.min(fd[0], W - 1), fArriba = !abierto && A - 1.8 - ba < fd[1] + 1.2;
+      F = { x: 0.6, y: fArriba ? A - 0.6 - fd[1] : 0.6, z: Math.max(0.5, (W - fw) / 2), w: Math.min(fLargo, P - 2), h: fd[1], d: fw, arriba: fArriba };
+      if (fArriba) yTop = A - fd[1] - 1.8;
+    }
+    var fuenteAbajo = !horizontal && !F.arriba;
+    var y0 = Math.max(0.6, yTop - ba);
+    var hayAbajo = S.ventiladores.some(function (v) { return v.id && v.posicion === 'abajo'; });
+    var ySh = F.y + F.h + 1.2;
+    var cubierta = fuenteAbajo && !abierto && !hayAbajo && A >= 38 && y0 >= ySh + 0.4;
+    if (cubierta) caja('chasis', 0, ySh, 0, P - 3.2, 0.4, W, tono(colCaja, esClaro(colCaja) ? -0.1 : 0.16));
+
+    caja('placa', xb, y0, zt, bp, yTop - y0, zb - zt, colorDe(pl, '#1f2622'));
+    var hIo = Math.min(15.5, (yTop - y0) * 0.6);
+    caja('placa', xb, yTop - hIo, zb, 2.4, hIo, 3.4, '#3a3f46', { metal: 0.5 });
+    var cpuX = xb + (esItx ? bp * 0.45 : Math.min(bp * 0.47, 12)), cpuY = yTop - (esItx ? 6.2 : 8.2);
+    caja('placa', cpuX - 4.6, cpuY + 3.6, zb, 8.2, 1.8, 2.2, '#4a4f58', { metal: 0.5 });
+    caja('placa', xb + 2.8, cpuY - 4, zb, 1.6, 7.4, 2.2, '#4a4f58', { metal: 0.5 });
+    var slotY = esItx ? y0 + 2.4 : formato === 'matx' ? yTop - 12.4 : yTop - 16.6;
+    var nSlots = esItx ? 1 : formato === 'matx' ? 4 : 7;
+    for (k = 0; k < nSlots; k++) {
+      var ys = slotY - k * 2.03;
+      if (ys < y0 + 0.8) break;
+      caja('placa', xb + 4.4, ys - 0.35, zb, k % 2 ? 4 : 8.9, 0.7, 1.1, '#3d4249');
+    }
+    if (!esItx) caja('placa', xb + bp - 6.5, y0 + 2.5, zb, 4.6, 4.6, 1, '#4a4f58', { metal: 0.5 });
+    caja('placa', xb + bp - 1.6, cpuY - 7.5, zb, 1, 5.2, 1.4, '#2a2a2e');
+
+    // RAM
+    var nRan = pl && pl.ranurasRam ? Math.min(8, pl.ranurasRam) : (esItx ? 2 : 4);
+    var nMod = Math.max(1, Math.min(nRan, rm ? rm.modulos : S.modulos));
+    var altoRam = Math.min(rm && rm.altoMm ? rm.altoMm / 10 : (rm && rm.rgb ? 4.4 : 3.3), W - zb - 1.6);
+    var xr = Math.min(cpuX + 6, xb + bp - 2.2 - nRan), yr = cpuY - 6.6, xs = [];
+    for (k = 0; k < nRan; k++) xs.push(xr + k * 0.95 + (k >= nRan / 2 ? 0.5 : 0));
+    xs.forEach(function (x) { caja('placa', x, yr, zb, 0.6, 13.3, 0.8, '#3d4249'); });
+    var usar = nMod >= nRan ? xs.map(function (x, i) { return i; }) : nMod === 1 ? [Math.min(1, nRan - 1)] : nMod === 2 ? (nRan >= 4 ? [1, 3] : [0, 1]) : nMod === 3 ? [0, 1, 3] : [0, 1, 2, 3].slice(0, nMod);
+    var colRam = colorDe(rm, '#2b2d33');
+    usar.forEach(function (i) {
+      if (xs[i] == null) return;
+      caja('ram', xs[i] - 0.05, yr - 0.05, zb + 0.6, 0.7, 13.4, altoRam, colRam, { brillo: 'ram' });
+      if (rm && rm.rgb) caja('ram', xs[i] - 0.05, yr - 0.05, zb + 0.6 + altoRam, 0.7, 13.4, 0.45, '#fff1cf', { brillo: 'ram', rugoso: 0.3 });
+    });
+
+    // procesador y disipador
+    caja('procesador', cpuX - 2, cpuY - 2, zb, 4, 4, 0.5, '#b9bec6', { brillo: 'procesador', metal: 0.6 });
+    var tipoDis = di ? di.tipo : (c && c.disipadorIncluido ? 'caja' : 'ninguno');
+    var lim = W - zb - 0.8, centroCpu = [cpuX, cpuY, zb + 2], colDis = colorDe(di, '#c9ccd2');
+    if (tipoDis === 'torre' || tipoDis === 'pasivo') {
+      var hz = Math.max(4, Math.min(lim, di && di.altoMm ? di.altoMm / 10 : 15.5));
+      var nv = tipoDis === 'pasivo' ? 0 : (di && di.ventiladores) || 1;
+      var tv = Math.max(4, Math.min(hz - 2.6, di && di.tamVentiladorMm ? di.tamVentiladorMm / 10 : 12));
+      var fx = tipoDis === 'pasivo' ? 10 : nv >= 2 ? 6 : 5.2, fy = tipoDis === 'pasivo' ? 13 : Math.max(10, tv + 0.6);
+      caja('disipador', cpuX - 2.6, cpuY - 2.6, zb + 0.5, 5.2, 5.2, 1.2, '#c9ccd2', { metal: 0.7, rugoso: 0.35 });
+      for (k = 0; k < 4; k++) prim.push({ t: 'cil', parte: 'disipador', x: cpuX - 1.8 + k * 1.2, y: cpuY, z: zb + 1.7 + (hz - 2.2) / 2, r: 0.32, largo: hz - 2.2, eje: 'z', color: '#c58a4b', metal: 0.8, rugoso: 0.3 });
+      prim.push({ t: 'aletas', parte: 'disipador', brillo: 'procesador', x: cpuX - fx / 2, y: cpuY - fy / 2, z: zb + 2.6, w: fx, h: fy, d: hz - 2.6, eje: 'z', n: Math.max(6, Math.round((hz - 2.6) / 0.5)), color: colDis });
+      var zc = zb + 2.6 + (hz - 2.6) / 2;
+      centroCpu = [cpuX, cpuY, zc];
+      if (nv >= 1) vent({ parte: 'disipador', x: cpuX + fx / 2 + 1.25, y: cpuY, z: zc, diam: tv, eje: 'x', flujo: [-1, 0, 0] });
+      if (nv >= 2) vent({ parte: 'disipador', x: cpuX - fx / 2 - 1.25, y: cpuY, z: zc, diam: tv, eje: 'x', flujo: [-1, 0, 0] });
+    } else if (tipoDis === 'perfil-bajo') {
+      var hb = Math.max(1, Math.min(lim, di && di.altoMm ? di.altoMm / 10 : 4.7) - 2.2);
+      caja('disipador', cpuX - 4.75, cpuY - 4.75, zb + 0.5, 9.5, 9.5, hb, colDis, { brillo: 'procesador', metal: 0.6 });
+      centroCpu = [cpuX, cpuY, zb + 0.5 + hb / 2];
+      vent({ parte: 'disipador', x: cpuX, y: cpuY, z: zb + 0.5 + hb + 0.9, diam: Math.min(9.2, di && di.tamVentiladorMm ? di.tamVentiladorMm / 10 : 9.2), eje: 'z', flujo: [0, 0, -1], esp: 1.6 });
+    } else if (tipoDis === 'caja') {
+      prim.push({ t: 'cil', parte: 'disipador', brillo: 'procesador', x: cpuX, y: cpuY, z: zb + 2.1, r: 4.8, largo: 3.2, eje: 'z', color: '#9aa0a8', metal: 0.6 });
+      centroCpu = [cpuX, cpuY, zb + 2.1];
+      vent({ parte: 'disipador', x: cpuX, y: cpuY, z: zb + 4.5, diam: 8.6, eje: 'z', flujo: [0, 0, -1], esp: 1.6, color: '#1b1b1f' });
+    } else if (tipoDis === 'liquida') {
+      caja('disipador', cpuX - 3, cpuY - 3, zb + 0.5, 6, 6, 3.2, colorDe(di, '#202024'), { brillo: 'procesador' });
+      prim.push({ t: 'cil', parte: 'disipador', x: cpuX, y: cpuY, z: zb + 3.9, r: 2.4, largo: 0.4, eje: 'z', color: '#3a3a44', metal: 0.5 });
+    } else L.res.sinDisipador = true;
+
+    // tarjeta gráfica: cuelga de la ranura con los ventiladores hacia abajo
+    var G = null;
+    if (g) {
+      var tdp = (tj && tj.tdpW) || g.tdpW || 150;
+      var gl = tj && tj.largoMm ? tj.largoMm / 10 : (tdp <= 75 ? 17 : tdp <= 130 ? 21 : tdp <= 250 ? 27 : 31);
+      var gr = tj && tj.ranuras ? tj.ranuras : (tdp <= 75 ? 1.5 : tdp <= 130 ? 2 : tdp <= 250 ? 2.5 : 3.2);
+      var ga = Math.max(3, Math.min(tj && /low profile/i.test(tj.modelo) ? 6.9 : tdp > 250 ? 13.5 : tdp > 150 ? 12.5 : 11.5, W - zb - 0.6));
+      var vt = tj ? tj.ventiladores : null;
+      if (vt == null) vt = gl < 19 ? 1 : gl < 25 ? 2 : 3;
+      var largo = Math.min(gl, P - 1.2), grosor = gr * 2.03, gy1 = slotY + 0.5, gy0 = gy1 - grosor;
+      G = { x: 0.4, y: gy0, z: zb, w: largo, h: grosor, d: ga };
+      caja('grafica', 0.4, gy0, zb, largo, grosor - 0.25, ga, colorDe(tj, '#2a2c33'), { brillo: 'grafica' });
+      caja('grafica', 0.4, gy1 - 0.25, zb, largo, 0.25, ga, '#3b3e46', { metal: 0.5 });
+      caja('grafica', -0.3, gy0 - 0.4, zb - 0.2, 0.3, grosor + 0.9, Math.min(ga + 0.4, W - zb), '#a0a6ae', { metal: 0.7 });
+      var nVg = typeof vt === 'number' ? vt : (vt === 'turbina' || vt === 'hibrida' ? 1 : 0);
+      if (nVg) {
+        var dvg = vt === 'turbina' ? Math.min(6.5, ga - 1) : Math.max(3, Math.min(9.6, (largo - 1.5) / nVg - 0.4, ga - 1));
+        for (k = 0; k < nVg; k++) {
+          var xv = vt === 'turbina' ? largo - dvg / 2 - 0.6 : 0.4 + 0.75 + (largo - 1.5) * (k + 0.5) / nVg;
+          vent({ parte: 'grafica', x: xv, y: gy0 - 0.15, z: zb + ga / 2, diam: dvg, eje: 'y', flujo: [0, 1, 0], esp: 1.1 });
+        }
+      }
+    }
+
+    // disco
+    var tipoAlm = dc ? dc.tipo : S.almacenamiento;
+    var fmtDisco = dc ? dc.formato : (tipoAlm === 'hdd' ? '3.5' : tipoAlm === 'ssd-sata' ? '2.5' : 'm2-2280');
+    var oDisco = { brillo: 'disco', metal: 0.4 };
+    if (M2_CM[fmtDisco]) caja('disco', cpuX - 3.5, esItx ? Math.max(y0 + 0.6, cpuY - 8) : slotY + 2.2, zb, M2_CM[fmtDisco], 2.2, 0.35, '#26323d', oDisco);
+    else if (fmtDisco === '2.5') {
+      if (cubierta) caja('disco', P - 15, ySh + 0.4, W - 8, 10, 0.7, 7, '#5b6470', oDisco);
+      else if (horizontal) caja('disco', Math.max(0.6, F.x - 11), 0.6, 0.6, 10, 7, 0.7, '#5b6470', oDisco);
+      else caja('disco', P - 14.5, F.arriba ? 0.6 : F.y + F.h + 0.6, Math.max(0.5, W / 2 - 3.5), 10, 0.7, Math.min(7, W - 1), '#5b6470', oDisco);
+    } else {
+      if (horizontal) caja('disco', Math.max(0.6, F.x - 15.5), 0.6, 0.6, 14.7, Math.min(10.2, A - 1.2), Math.min(2.6, W - 1.2), '#8a9099', oDisco);
+      else caja('disco', Math.max(F.x + F.w + 0.5, P - 3.4 - 14.7), 0.6, Math.max(0.5, W / 2 - 5.1), 14.7, 2.6, Math.min(10.2, W - 1), '#8a9099', oDisco);
+    }
+    caja('fuente', F.x, F.y, F.z, F.w, F.h, F.d, colorDe(fu, '#2a2a30'), { metal: 0.3 });
+
+    // ventiladores del chasis: los elegidos, el radiador y los espacios libres
+    var mont = abierto ? null : M.ayudas.montajes(ch);  // ventiladores que caben, según el tipo de chasis
+    var porPos = { frente: [], atras: [], arriba: [], abajo: [] };
+    S.ventiladores.forEach(function (v, i) {
+      if (!v.id || !porPos[v.posicion]) return;
+      var p = M.pieza('ventiladores', v.id);
+      if (!p) return;
+      for (var q = 0; q < v.cantidad * (p.cantidad || 1); q++) porPos[v.posicion].push({ grupo: i, tam: (p.tamMm || 120) / 10, cfm: p.caudalCfm || 45, color: colorDe(p, '#232328') });
+    });
+    L.res.supuesto = !abierto && !S.ventiladores.some(function (v) { return v.id; });
+    if (L.res.supuesto) porPos.atras.push({ supuesto: true, tam: 12, cfm: 45 });
+    var rad = null;
+    if (tipoDis === 'liquida' && di) {
+      var rmm = di.radiadorMm || 240, rn = di.ventiladores || Math.max(1, Math.round(rmm / 120));
+      var rt = di.tamVentiladorMm ? di.tamVentiladorMm / 10 : (rmm % 140 === 0 ? 14 : 12);
+      var donde = M.ayudas.lugarRadiador(ch, di);  // el mismo lugar que usa el cálculo del calor
+      rad = { pos: donde, mm: rmm, n: rn };
+      var rv = [];
+      for (k = 0; k < rn; k++) rv.push({ radiador: true, tam: rt, cfm: 45 });
+      porPos[donde] = rv.concat(porPos[donde]);
+    }
+    function lugares(pos, d, cap) {
+      var out = [], zLado = Math.min(W - d / 2 - 0.3, Math.max(d / 2 + 0.3, W / 2 + (W > 16 ? 1.5 : 0)));
+      for (var i = 0; i < cap; i++) {
+        if (pos === 'frente') out.push({ x: P - 1.4, y: A / 2 + (cap - 1) * d / 2 - i * d, z: W / 2, eje: 'x', flujo: [-1, 0, 0] });
+        else if (pos === 'atras') out.push({ x: 1.4, y: Math.min(A - 1.2 - d / 2, cpuY + 0.5) - i * d, z: zLado, eje: 'x', flujo: [-1, 0, 0] });
+        else if (pos === 'arriba') out.push({ x: 3.5 + d * (i + 0.5), y: A - 1.4, z: zLado, eje: 'y', flujo: [0, 1, 0] });
+        else out.push({ x: F.x + F.w + 1.5 + d * (i + 0.5), y: 1.4, z: W / 2, eje: 'y', flujo: [0, 1, 0] });
+      }
+      return out;
+    }
+    function caben(pos, d) {
+      if (pos === 'frente') return Math.floor((A - 2) / d);
+      if (pos === 'arriba') return Math.floor((P - 5) / d);
+      if (pos === 'atras') return Math.max(1, Math.floor((Math.min(A - 1.2, cpuY + 0.5 + d / 2) - (fuenteAbajo ? F.y + F.h : 0)) / d));
+      return Math.max(0, Math.floor((P - F.x - F.w - 3) / d));
+    }
+    ['frente', 'atras', 'arriba', 'abajo'].forEach(function (pos) {
+      var lista = porPos[pos];
+      var d = Math.max(4, Math.min(lista.length ? lista[0].tam : 12, W - 0.6));
+      var base = mont ? (mont[pos] || 0) : 0;
+      var cap = base ? Math.max(1, Math.floor(base * 12 / d + 0.01)) : lista.length;
+      if (abierto) cap = rad && rad.pos === pos ? rad.n : 0;
+      cap = Math.min(cap, caben(pos, d));
+      var sitios = lugares(pos, d, cap), usados = 0;
+      lista.forEach(function (f, i) {
+        var sitio = sitios[i], adentro = false, j = i - cap;
+        if (!sitio && rad && rad.pos === pos && j < rad.n && sitios[j]) { sitio = sitios[j]; adentro = true; }  // del otro lado del radiador
+        if (!sitio) { L.res.noCaben[pos] = true; return; }
+        var p = { x: sitio.x, y: sitio.y, z: sitio.z };
+        if (adentro) { if (pos === 'frente') p.x -= 5.8; else if (pos === 'atras') p.x += 5.8; else if (pos === 'arriba') p.y -= 5.8; else p.y += 5.8; }
+        vent({ parte: f.radiador ? 'disipador' : 'ventilador', x: p.x, y: p.y, z: p.z, diam: d, eje: sitio.eje,
+          flujo: sitio.flujo, caja: true, entra: pos === 'frente' || pos === 'abajo',
+          cfm: f.cfm, supuesto: !!f.supuesto, color: f.color,
+          extra: { grupo: f.grupo != null ? f.grupo : null, posicion: pos, supuesto: !!f.supuesto, radiador: !!f.radiador } });
+        if (!adentro) usados++;
+      });
+      if (!abierto) for (var h = usados; h < sitios.length; h++) {
+        vent({ parte: 'ventilador', hueco: true, x: sitios[h].x, y: sitios[h].y, z: sitios[h].z, diam: d, eje: sitios[h].eje, extra: { hueco: true, posicion: pos } });
+      }
+      if (rad && rad.pos === pos && sitios.length) {
+        var nR = Math.min(rad.n, sitios.length), s0 = sitios[0], s1 = sitios[nR - 1], grueso = 2.7, anchoR = Math.min(12, W - 1), R2;
+        if (pos === 'frente') R2 = { x: P - 2.8 - grueso, y: Math.min(s0.y, s1.y) - d / 2, w: grueso, h: Math.abs(s0.y - s1.y) + d };
+        else if (pos === 'atras') R2 = { x: 2.8, y: Math.min(s0.y, s1.y) - d / 2, w: grueso, h: Math.abs(s0.y - s1.y) + d };
+        else R2 = { x: Math.min(s0.x, s1.x) - d / 2, y: A - 2.8 - grueso, w: Math.abs(s0.x - s1.x) + d, h: grueso };
+        R2.z = Math.max(0.3, s0.z - anchoR / 2);
+        R2.d = anchoR;
+        prim.push({ t: 'aletas', parte: 'disipador', x: R2.x, y: R2.y, z: R2.z, w: R2.w, h: R2.h, d: R2.d, eje: pos === 'arriba' ? 'x' : 'y', n: Math.round((pos === 'arriba' ? R2.w : R2.h) / 0.9), color: '#1e1e22' });
+        var bomba = [cpuX, cpuY, zb + 3.9];
+        var fin = pos === 'arriba' ? [R2.x + 2, R2.y, R2.z + R2.d / 2] : [pos === 'frente' ? R2.x : R2.x + R2.w, R2.y + R2.h - 2, R2.z + R2.d / 2];
+        [-1, 1].forEach(function (sg) {
+          var a = suma(bomba, [sg * 1.4, 0, 0]), b = suma(fin, pos === 'arriba' ? [sg * 1.4, 0, 0] : [0, sg * 1.4, 0]);
+          var m = mezcla(a, b, 0.5);
+          m[2] = Math.min(W - 1, Math.max(a[2], b[2]) + 2.5);
+          prim.push({ t: 'tubo', parte: 'disipador', pts: [a, m, b], r: 0.55, color: '#18181b' });
+        });
+      }
+    });
+
+    // el aire: de los que meten aire a los que lo sacan, pasando cerca de lo que calienta
+    var calientes = [{ id: 'procesador', p: centroCpu, w: C.wCpu || 60 }];
+    if (G) calientes.push({ id: 'grafica', p: [G.x + G.w / 2, G.y + G.h / 2, G.z + G.d / 2], w: C.wGpu || 0 });
+    function cerca(pt) {
+      var mejor = null, md = 1e9;
+      calientes.forEach(function (h) { var d = dist(pt, h.p); if (h.w > 0 && d < md) { md = d; mejor = h; } });
+      return mejor;
+    }
+    var ent = [], sal = [];
+    L.vents.forEach(function (v) {
+      if (!v.caja) return;
+      (v.entra ? ent : sal).push({ p: [v.x, v.y, v.z], dir: v.flujo, cfm: v.cfm, r: v.diam / 2 });
+      (v.entra ? L.res.entra : L.res.sale).push(v);
+    });
+    if (!abierto) {
+      var tE = ent.reduce(function (s2, e) { return s2 + e.cfm; }, 0), tS = sal.reduce(function (s2, e) { return s2 + e.cfm; }, 0);
+      if (!ent.length) [0.32, 0.66].forEach(function (f) { ent.push({ p: [P + 0.5, A * f, W / 2], dir: [-1, 0, 0], cfm: tS * (L.caja.malla ? 0.35 : 0.25), r: 3 }); });
+      if (!sal.length) {
+        sal.push({ p: [-0.5, Math.min(A - 4, cpuY), W / 2], dir: [-1, 0, 0], cfm: tE * 0.3, r: 3 });
+        sal.push({ p: [P * 0.35, A + 0.5, W / 2], dir: [0, 1, 0], cfm: tE * 0.3, r: 3 });
+      }
+      var tS2 = sal.reduce(function (s2, e) { return s2 + e.cfm; }, 0) || 1;
+      ent.forEach(function (e) {
+        sal.forEach(function (o) {
+          var w = e.cfm * o.cfm / tS2;
+          if (w < 0.5) return;
+          var a = suma(e.p, por(e.dir, -3)), b = suma(e.p, por(e.dir, 5));
+          var y1 = suma(o.p, por(o.dir, -5)), y2 = suma(o.p, por(o.dir, 4));
+          var m = mezcla(b, y1, 0.5), h = cerca(m);
+          if (h && dist(m, h.p) < 24) m = mezcla(m, h.p, 0.6);
+          L.rutas.push({ pts: curva([a, b, m, y1, y2], 36), peso: w, ancho: Math.max(2, e.r * 0.6), vel: Math.max(9, Math.min(40, 8 + w * 0.45)) });
+        });
+      });
+      if (fuenteAbajo) {  // la fuente toma aire por abajo y lo saca por atrás, aparte del resto
+        var fz = F.z + F.d / 2;
+        L.rutas.push({ fuente: true, pts: curva([[F.x + F.w * 0.6, -4, fz], [F.x + F.w * 0.5, F.y + F.h * 0.4, fz], [F.x + 2, F.y + F.h / 2, fz], [-4, F.y + F.h / 2, fz]], 20), peso: 6, ancho: 2, vel: 12 });
+      }
+    } else {
+      var sube = horizontal ? [0, 0, 1] : [0, 1, 0];
+      calientes.forEach(function (h) {
+        if (!(h.w > 0)) return;
+        [-1, 0, 1].forEach(function (k2) {
+          var lado = [k2 * 4, 0, 0];
+          L.rutas.push({ pts: curva([suma(suma(h.p, lado), por(sube, -7)), suma(h.p, lado), suma(suma(h.p, por(lado, 1.6)), por(sube, 26))], 28), peso: 4 + h.w / 8, ancho: 2.6, vel: 8 });
+        });
+      });
+    }
+    // color del aire: se calienta al pasar cerca del procesador y de la tarjeta
+    var sig = 2 * 6.5 * 6.5, maxAcc = 0;
+    L.rutas.forEach(function (r) {
+      var acc = 0;
+      r.acc = [0];
+      for (var i = 1; i < r.pts.length; i++) {
+        var ds = dist(r.pts[i], r.pts[i - 1]);
+        if (r.fuente) acc += ds;
+        else calientes.forEach(function (h) { var d2 = dist(r.pts[i], h.p); acc += h.w * Math.exp(-d2 * d2 / sig) * ds; });
+        r.acc.push(acc);
+      }
+      if (!r.fuente) maxAcc = Math.max(maxAcc, acc);
+    });
+    var techo = abierto ? 0.55 : [0.35, 0.6, 0.82, 1][C.nivelCaja || 0];
+    L.rutas.forEach(function (r) {
+      var fin = r.acc[r.acc.length - 1] || 1;
+      r.cols = r.acc.map(function (a) { return colorAire(r.fuente ? 0.3 * a / fin : maxAcc ? Math.min(1, a / maxAcc * techo) : 0); });
+      delete r.acc;
+    });
+    // zonas con poco aire: partes del chasis por donde casi no pasa ninguna corriente
+    if (!abierto) {
+      var yb = cubierta ? ySh + 0.4 : 0, cw = P / 3, rh = (A - yb) / 3, cubre = [0, 0, 0, 0, 0, 0, 0, 0, 0], total = 0;
+      L.rutas.forEach(function (r) {
+        if (r.fuente) return;
+        total += r.peso;
+        var vis = {};
+        r.pts.forEach(function (p) {
+          for (var dx = -1; dx <= 1; dx++) for (var dy = -1; dy <= 1; dy++) {
+            var x = p[0] + dx * 3.5, y = p[1] + dy * 3.5;
+            if (x < 0 || x >= P || y < yb || y >= A) continue;
+            vis[Math.floor((y - yb) / rh) * 3 + Math.floor(x / cw)] = 1;
+          }
+        });
+        for (var key in vis) cubre[key] += r.peso;
+      });
+      var filas = horizontal ? ['a un lado', 'en el medio', 'al otro lado'] : ['abajo', 'a media altura', 'arriba'], cols = ['atrás', 'en el centro', 'al frente'];
+      for (var fi = 0; fi < 3; fi++) for (var ci = 0; ci < 3; ci++) {
+        if (cubre[fi * 3 + ci] >= total * 0.08) continue;
+        var q = { x: ci * cw + 1, y: yb + fi * rh + 1, z: zb + 0.5, w: cw - 2, h: rh - 2, d: Math.max(1, W - zb - 1) };
+        var sx = Math.max(0, Math.min(q.x + q.w, F.x + F.w) - Math.max(q.x, F.x)), sy = Math.max(0, Math.min(q.y + q.h, F.y + F.h) - Math.max(q.y, F.y));
+        if (!cubierta && sx * sy > 0.4 * q.w * q.h) continue;  // ahí está la fuente
+        q.nombre = fi === 1 && ci === 1 ? 'en el centro' : filas[fi] + ' ' + cols[ci];
+        q.gpu = !!G && G.x + G.w / 2 >= q.x && G.x + G.w / 2 <= q.x + q.w && G.y + G.h / 2 >= q.y && G.y + G.h / 2 <= q.y + q.h;
+        q.cpu = cpuX >= q.x && cpuX <= q.x + q.w && cpuY >= q.y && cpuY <= q.y + q.h;
+        L.quietas.push(q);
+      }
+    }
+    L.firma = JSON.stringify([P, A, W, horizontal, abierto, L.caja, prim, L.vents.map(function (v) { return [v.x, v.y, v.z, v.diam, v.eje, !!v.hueco, !!v.supuesto, v.color || '', v.parte]; })]);
+    return L;
+  }
+
+  // nombre de cada pieza para el dibujo, el 3D y los botones
+  function nombreVista(parte, extra) {
+    var p;
+    if (parte === 'chasis') { p = pieza('chasis'); return 'Chasis: ' + (p ? nombreParte(p) : 'una media torre típica (no elegiste uno)'); }
+    if (parte === 'placa') { p = pieza('placa'); return 'Placa base: ' + (p ? nombreParte(p) : 'sin elegir'); }
+    if (parte === 'procesador') { p = cpu(); return 'Procesador: ' + (p ? p.nombre : 'sin elegir'); }
+    if (parte === 'disipador') {
+      p = pieza('disipador');
+      return 'Disipador: ' + (p ? nombreParte(p) : cpu() && cpu().disipadorIncluido ? 'el que trae el procesador' : 'falta, este procesador no trae uno');
+    }
+    if (parte === 'ram') return 'RAM: ' + textoRam();
+    if (parte === 'grafica') return 'Tarjeta gráfica: ' + textoGraficos();
+    if (parte === 'disco') return 'Disco: ' + textoDisco();
+    if (parte === 'fuente') { p = pieza('fuente'); return 'Fuente de poder: ' + (p ? nombreParte(p) + ' (' + p.vatios + ' W)' : 'sin elegir'); }
+    if (parte === 'ventiladores') {
+      var n = S.ventiladores.filter(function (v) { return v.id; }).length;
+      return 'Ventiladores del chasis: ' + (n ? n + (n > 1 ? ' grupos elegidos' : ' grupo elegido') : 'ninguno elegido');
+    }
+    if (parte === 'ventilador') {
+      if (extra && extra.hueco) return 'Espacio libre ' + DONDE[extra.posicion] + ': toca para agregar ventiladores';
+      if (extra && extra.supuesto) return 'Ventilador supuesto atrás (no elegiste ventiladores): toca para elegir uno';
+      var v = extra && extra.grupo != null ? S.ventiladores[extra.grupo] : null;
+      p = v && v.id ? M.pieza('ventiladores', v.id) : null;
+      return 'Ventilador ' + DONDE[(extra && extra.posicion) || 'frente'] + (p ? ': ' + nombreParte(p) : '');
+    }
+    return parte;
+  }
+
+  // el dibujo (SVG), visto por la tapa lateral
+  function n2(v) { return +v.toFixed(2); }
+  function flecha(px, py, dx, dy, color, tam) {
+    var l = Math.sqrt(dx * dx + dy * dy) || 1;
+    dx /= l; dy /= l;
+    var bx = px - dx * tam, by = py - dy * tam, nx = -dy * tam * 0.6, ny = dx * tam * 0.6;
+    return '<polygon points="' + [px, py, bx + nx, by + ny, bx - nx, by - ny].map(n2).join(' ') + '" fill="' + color + '"/>';
+  }
+  function pintar2D(L, C) {
+    var P = L.P, A = L.A, mg = 4.5, h = [], nombres = {};
+    function Y(y) { return A - y; }
+    function nom(p, x) { var k = p + (x ? JSON.stringify(x) : ''); return nombres[k] || (nombres[k] = esc(nombreVista(p, x))); }
+    function rect(x, y, w, hh, extra) { return '<rect x="' + n2(x) + '" y="' + n2(Y(y + hh)) + '" width="' + n2(Math.max(0.15, w)) + '" height="' + n2(Math.max(0.15, hh)) + '"' + extra + '/>'; }
+    var colCaja = L.caja.color, colSale = hex(colorAire([0.35, 0.6, 0.82, 1][C.nivelCaja || 0]));
+    h.push('<svg viewBox="' + n2(-mg) + ' ' + n2(-mg) + ' ' + n2(P + 2 * mg) + ' ' + n2(A + 2 * mg + 2) + '" role="img" aria-label="Dibujo del computador por dentro, visto por la tapa lateral' +
+      (L.horizontal ? ' desde arriba' : '') + '. Lo importante está escrito debajo del dibujo.">');
+    h.push('<defs><pattern id="vRayas" width="1.6" height="1.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width=".7" height="1.6" fill="#b86b5a" opacity=".5"/></pattern></defs>');
+    if (!L.abierto) {
+      h.push('<g class="pz" data-parte="chasis"><title>' + nom('chasis') + '</title><rect x="-1" y="-1" width="' + n2(P + 2.4) + '" height="' + n2(A + 2) +
+        '" rx="1.4" fill="' + colCaja + '" stroke="#2b1a09" stroke-width=".15"/><rect x="0" y="0" width="' + n2(P) + '" height="' + n2(A) + '" fill="' +
+        (esClaro(colCaja) ? '#efece6' : '#fbf6ec') + '"/></g>');
+    } else {
+      h.push('<g class="pz" data-parte="chasis"><title>' + nom('chasis') + '</title><rect x="-1" y="' + n2(A + 0.2) + '" width="' + n2(P + 2) + '" height="1.2" rx=".6" fill="' + colCaja + '"/></g>');
+    }
+    // piezas y ventiladores, de la pared del fondo hacia la tapa
+    var orden = L.prim.map(function (b, i) {
+      var z = b.t === 'cil' ? b.z + (b.eje === 'z' ? b.largo / 2 : b.r) : b.t === 'tubo' ? Math.max.apply(null, b.pts.map(function (p) { return p[2]; })) : b.z + b.d;
+      return { b: b, i: i, z: z };
+    });
+    L.vents.forEach(function (v, i) { orden.push({ v: v, vi: i, i: 1000 + i, z: v.z + (v.eje === 'z' ? 0.8 : v.diam / 2) }); });
+    orden.sort(function (a, b) { return a.z - b.z || a.i - b.i; });
+    orden.forEach(function (o) {
+      if (o.v) { h.push(vent2D(o.v, o.vi)); return; }
+      var b = o.b, s = '', borde = ' stroke="#2b1a09" stroke-opacity=".45" stroke-width=".14"';
+      if (b.t === 'caja' || b.t === 'aletas') {
+        s = rect(b.x, b.y, b.w, b.h, ' rx=".25" fill="' + b.color + '"' + borde);
+        if (b.t === 'aletas') {
+          var lineas = '', n = Math.min(24, Math.max(3, Math.round((b.eje === 'x' ? b.w : b.h) / 0.9)));
+          for (var i = 1; i < n; i++) {
+            if (b.eje === 'x') { var lx = b.x + b.w * i / n; lineas += 'M' + n2(lx) + ' ' + n2(Y(b.y)) + 'V' + n2(Y(b.y + b.h)); }
+            else { var ly = b.y + b.h * i / n; lineas += 'M' + n2(b.x) + ' ' + n2(Y(ly)) + 'H' + n2(b.x + b.w); }
+          }
+          s += '<path d="' + lineas + '" stroke="#2b1a09" stroke-opacity=".22" stroke-width=".1"/>';
+        }
+        var br = b.brillo && C[b.brillo];
+        if (br) s += rect(b.x, b.y, b.w, b.h, ' rx=".25" fill="' + br.color + '" opacity="' + (br.fuerza * 0.5).toFixed(2) + '"');
+      } else if (b.t === 'cil') {
+        if (b.eje === 'z') s = '<circle cx="' + n2(b.x) + '" cy="' + n2(Y(b.y)) + '" r="' + n2(b.r) + '" fill="' + b.color + '"' + borde + '/>';
+        else if (b.eje === 'x') s = rect(b.x - b.largo / 2, b.y - b.r, b.largo, 2 * b.r, ' fill="' + b.color + '"');
+        else s = rect(b.x - b.r, b.y - b.largo / 2, 2 * b.r, b.largo, ' fill="' + b.color + '"');
+        var bc = b.brillo && C[b.brillo];
+        if (bc && b.eje === 'z') s += '<circle cx="' + n2(b.x) + '" cy="' + n2(Y(b.y)) + '" r="' + n2(b.r) + '" fill="' + bc.color + '" opacity="' + (bc.fuerza * 0.5).toFixed(2) + '"/>';
+      } else if (b.t === 'tubo') {
+        s = '<polyline points="' + b.pts.map(function (p) { return n2(p[0]) + ',' + n2(Y(p[1])); }).join(' ') + '" fill="none" stroke="' + b.color + '" stroke-width="' + n2(b.r * 2) + '" stroke-linecap="round" stroke-linejoin="round"/>';
+      }
+      h.push('<g class="pz" data-parte="' + b.parte + '"><title>' + nom(b.parte) + '</title>' + s + '</g>');
+    });
+    function vent2D(v, vi) {
+      var d = v.diam, e = v.esp || Math.min(2.5, d * 0.22), s = '', cx = v.x, cy = Y(v.y), x, y, w, hh;
+      if (v.eje === 'x') { x = v.x - e / 2; y = v.y - d / 2; w = e; hh = d; }
+      else if (v.eje === 'y') { x = v.x - d / 2; y = v.y - e / 2; w = d; hh = e; }
+      if (v.hueco) {
+        var dentro = v.extra.posicion === 'frente' ? [-2.6, 0] : v.extra.posicion === 'atras' ? [2.6, 0] : v.extra.posicion === 'arriba' ? [0, 2.6] : [0, -2.6];
+        s = rect(x, y, w, hh, ' rx=".5" fill="#ffb81c" fill-opacity=".14" stroke="#a85f00" stroke-width=".22" stroke-dasharray=".8 .6"') +
+          '<text class="v-mas" x="' + n2(cx + dentro[0]) + '" y="' + n2(cy + dentro[1] + 0.75) + '">+</text>';
+      } else if (v.eje === 'z') {
+        s = '<circle cx="' + n2(cx) + '" cy="' + n2(cy) + '" r="' + n2(d / 2) + '" fill="' + (v.color || '#232328') + '" stroke="#2b1a09" stroke-opacity=".5" stroke-width=".14"/>' +
+          '<g class="v-rotor" style="transform-origin:' + n2(cx) + 'px ' + n2(cy) + 'px"><path d="' + [0, 1, 2, 3, 4].map(function (i) {
+            var a = i * Math.PI * 2 / 5, r1 = d * 0.12, r2 = d * 0.44;
+            return 'M' + n2(cx + Math.cos(a) * r1) + ' ' + n2(cy + Math.sin(a) * r1) + 'Q' + n2(cx + Math.cos(a + 0.5) * r2 * 0.8) + ' ' + n2(cy + Math.sin(a + 0.5) * r2 * 0.8) + ' ' +
+              n2(cx + Math.cos(a + 0.9) * r2) + ' ' + n2(cy + Math.sin(a + 0.9) * r2);
+          }).join('') + '" stroke="#8a8f98" stroke-width="' + n2(d * 0.07) + '" stroke-linecap="round" fill="none"/></g>';
+      } else {
+        s = rect(x, y, w, hh, ' rx=".5" fill="' + (v.color || '#232328') + '"' + (v.supuesto ? ' fill-opacity=".3" stroke="#2b1a09" stroke-width=".2" stroke-dasharray=".7 .5"' : ''));
+      }
+      if (v.caja && !v.hueco) {
+        var fx = v.flujo[0], fy = -v.flujo[1], off = e / 2 + 2.4;
+        s += flecha(cx + fx * off, cy + fy * off, fx, fy, v.entra ? '#3b8cff' : colSale, 1.5);
+      }
+      if (v.supuesto) s += '<text class="v-et" x="' + n2(cx + e / 2 + 0.6) + '" y="' + n2(cy + d / 2 + 2) + '">supuesto</text>';
+      return '<g class="pz" data-parte="' + v.parte + '" data-vi="' + vi + '"><title>' + nom(v.parte, v.extra) + '</title>' + s + '</g>';
+    }
+    // zonas con poco aire
+    L.quietas.forEach(function (q) {
+      h.push(rect(q.x, q.y, q.w, q.h, ' rx=".6" fill="url(#vRayas)" stroke="#b86b5a" stroke-width=".18" stroke-dasharray=".8 .6"'));
+      if (q.w >= 8 && q.h >= 5) h.push('<text class="v-et v-q" x="' + n2(q.x + q.w / 2) + '" y="' + n2(Y(q.y + q.h / 2) + 0.6) + '">poco aire</text>');
+    });
+    // corrientes de aire
+    L.rutas.forEach(function (r) {
+      var pts = r.pts.map(function (p) { return [p[0], Y(p[1])]; });
+      var ancho = Math.max(0.5, Math.min(1.5, 0.35 + r.peso * 0.012));
+      for (var i = 0; i < pts.length - 1; i += 4) {
+        var j = Math.min(pts.length - 1, i + 4);
+        h.push('<polyline points="' + pts.slice(i, j + 1).map(function (p) { return n2(p[0]) + ',' + n2(p[1]); }).join(' ') + '" fill="none" stroke="' +
+          hex(r.cols[Math.min(r.cols.length - 1, i + 2)]) + '" stroke-width="' + n2(ancho) + '" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>');
+      }
+      var u = pts[pts.length - 1], pu = pts[pts.length - 3];
+      h.push(flecha(u[0], u[1], u[0] - pu[0], u[1] - pu[1], hex(r.cols[r.cols.length - 1]), Math.max(1.6, ancho * 2)));
+      if (!Bee.reduce) h.push('<polyline class="v-flujo" points="' + pts.map(function (p) { return n2(p[0]) + ',' + n2(p[1]); }).join(' ') +
+        '" fill="none" stroke="#fff" stroke-width="' + n2(ancho * 0.4) + '" stroke-dasharray=".6 2.4" stroke-linecap="round" opacity=".85" style="animation-duration:' + (6 / r.vel).toFixed(2) + 's"/>');
+    });
+    if (L.res.sinDisipador) {
+      var cpuB = L.prim.filter(function (b) { return b.parte === 'procesador'; })[0];
+      if (cpuB) h.push('<text class="v-et v-alerta" x="' + n2(cpuB.x + 2) + '" y="' + n2(Y(cpuB.y + cpuB.h) - 1.2) + '">¡falta el disipador!</text>');
+    }
+    h.push('<text class="v-et" x="0" y="' + n2(A + 3.6) + '">atrás</text><text class="v-et" x="' + n2(P) + '" y="' + n2(A + 3.6) + '" text-anchor="end">frente</text>');
+    h.push('</svg>');
+    return h.join('');
+  }
+
+  // lo que muestra el dibujo, en palabras
+  function pintarAire(L, C) {
+    var li = [], r = L.res;
+    function grupos(lista) {
+      var g = {}, orden = [];
+      lista.forEach(function (v) {
+        var k = (v.extra.radiador ? 'r' : '') + v.extra.posicion;
+        if (!g[k]) { g[k] = { n: 0, cfm: 0, pos: v.extra.posicion, rad: v.extra.radiador }; orden.push(k); }
+        g[k].n++; g[k].cfm += v.cfm || 0;
+      });
+      return orden.map(function (k) { return g[k]; });
+    }
+    function frase(x) { return x.rad ? 'el radiador ' + DONDE[x.pos] + ' (' + x.n + ' ventilador' + (x.n > 1 ? 'es' : '') + ')' : x.n + ' ventilador' + (x.n > 1 ? 'es' : '') + ' ' + DONDE[x.pos]; }
+    function y(a) { return a.length <= 1 ? a.join('') : a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1]; }
+    if (C.nombre) li.push('Brillo y calor con ' + C.nombre + ', lo que elegiste en «Resultados».');
+    if (L.caja.generico) li.push('No elegiste chasis: dibujamos una media torre típica.');
+    if (L.horizontal && !L.abierto) li.push('Es un chasis horizontal: lo vemos desde arriba.');
+    if (L.abierto) li.push('Es un chasis abierto: el aire caliente sube solo y no hacen falta ventiladores de chasis.');
+    else {
+      var e = grupos(r.entra), s = grupos(r.sale);
+      li.push(e.length ? 'Entra aire fresco por ' + y(e.map(frase)) + ' (unos ' + Math.round(e.reduce(function (a, x) { return a + x.cfm; }, 0)) + ' CFM).' :
+        'Ningún ventilador mete aire: entra solo por las rendijas del frente.');
+      li.push(s.length ? 'Sale el aire caliente por ' + y(s.map(frase)) + '.' : 'Ningún ventilador saca el aire: sale solo por las rendijas de atrás y de arriba.');
+      if (r.supuesto) li.push('No elegiste ventiladores: dibujamos uno atrás, punteado, porque el cálculo lo supone.');
+      Object.keys(r.noCaben).forEach(function (p) { li.push('No caben todos los ventiladores que pusiste ' + DONDE[p] + ': dibujamos los que caben en este tipo de chasis.'); });
+      if (L.quietas.length) {
+        li.push('Zonas con poco aire: ' + y(L.quietas.map(function (q) { return q.nombre; })) + '.');
+        if (L.quietas.some(function (q) { return q.gpu; })) li.push('La tarjeta gráfica queda en una zona con poco aire: se calienta más.');
+        if (L.quietas.some(function (q) { return q.cpu; })) li.push('El procesador queda en una zona con poco aire.');
+      } else li.push('El aire pasa por casi todo el chasis.');
+      if (!L.caja.vidrio) li.push('Este chasis tiene la tapa lateral cerrada: en el dibujo la quitamos para ver adentro.');
+    }
+    if (r.sinDisipador) li.push('Falta el disipador: este procesador no trae uno en la caja.');
+    var c = C.calor;
+    if (c) {
+      var fem = function (t) { return t.toLowerCase().replace('fresco', 'fresca').replace('tibio', 'tibia'); };  // «la tarjeta», en femenino
+      var cal = ['procesador ' + c.niveles.procesador.toLowerCase()];
+      if (c.niveles.grafica) cal.push('tarjeta gráfica ' + fem(c.niveles.grafica));
+      if (!L.abierto) cal.push('chasis ' + c.niveles.chasis.toLowerCase());
+      li.push('Calor: ' + y(cal) + '.');
+    }
+    $('vAire').innerHTML = li.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+  }
+
+  // cambiar una pieza tocándola en el dibujo, en el 3D o en los botones
+  var V = { modo: '2d', v3: null, L: null };
+  var PARTES_VISTA = [['chasis', 'Chasis'], ['placa', 'Placa base'], ['procesador', 'Procesador'], ['disipador', 'Disipador'], ['ram', 'RAM'],
+    ['grafica', 'Tarjeta gráfica'], ['disco', 'Disco'], ['fuente', 'Fuente'], ['ventiladores', 'Ventiladores']];
+  var cajaPartes = $('vPartes'), caja2 = $('vista2d'), caja3 = $('vista3d'), b2 = $('vBtn2d'), b3 = $('vBtn3d');
+  cajaPartes.innerHTML = PARTES_VISTA.map(function (p) {
+    return '<button type="button" class="chip" data-vparte="' + p[0] + '"' + (p[0] === 'ventiladores' ? '' : ' aria-haspopup="dialog"') + '>' + p[1] + '</button>';
+  }).join('');
+  function chipDe(parte) { return cajaPartes.querySelector('[data-vparte="' + (parte === 'ventilador' ? 'ventiladores' : parte) + '"]'); }
+  function irAVentiladores() {
+    var d = $('torre');
+    d.open = true;
+    setTimeout(function () {
+      var b = $('addVent');
+      b.scrollIntoView({ block: 'center', behavior: Bee.reduce ? 'auto' : 'smooth' });
+      b.focus({ preventScroll: true });
+    }, 350);
+  }
+  function abrirParteVista(parte, extra, quien) {
+    quien = quien || chipDe(parte);
+    if (parte === 'procesador') return abrirCpu(quien);
+    if (parte === 'grafica') return abrirGpu(quien);
+    if (parte === 'ventiladores') return irAVentiladores();
+    if (parte === 'ventilador') {
+      if (extra && extra.grupo != null && S.ventiladores[extra.grupo]) return elegirVentilador(extra.grupo, quien, false);
+      S.ventiladores.push({ id: null, cantidad: 1, posicion: (extra && extra.posicion) || 'frente' });
+      pintarVentiladores();
+      return elegirVentilador(S.ventiladores.length - 1, quien, true);
+    }
+    var f = TORRE.filter(function (x) { return x.k === parte; })[0];
+    if (f) abrirPieza(f, quien);
+  }
+  cajaPartes.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-vparte]');
+    if (b) abrirParteVista(b.getAttribute('data-vparte'), null, b);
+  });
+  caja2.addEventListener('click', function (e) {
+    var g = e.target.closest('[data-parte]');
+    if (!g) return;
+    var vi = g.getAttribute('data-vi');
+    abrirParteVista(g.getAttribute('data-parte'), vi != null && V.L && V.L.vents[+vi] ? V.L.vents[+vi].extra : null);
+  });
+  Bee.watch(caja2, function (v) { caja2.classList.toggle('parado', !v); });
+
+  function estadoVista(t) { var e = $('vEstado'); e.textContent = t || ''; e.hidden = !t; }
+  function cargar3D() {
+    if (window.BeeSim3D) return Promise.resolve(window.BeeSim3D);
+    return new Promise(function (ok, mal) {
+      var s = document.createElement('script');
+      var tiempo = setTimeout(function () { mal(new Error('tiempo')); }, 25000);
+      s.type = 'module';
+      s.src = 'simulador-3d.js';
+      s.onload = function () { clearTimeout(tiempo); if (window.BeeSim3D) ok(window.BeeSim3D); else mal(new Error('3D')); };
+      s.onerror = function () { clearTimeout(tiempo); s.remove(); mal(new Error('carga')); };
+      document.head.appendChild(s);
+    });
+  }
+  function fallo3D(t) {
+    if (V.v3) { try { V.v3.destruir(); } catch (e) { /* ya no está */ } V.v3 = null; }
+    b3.disabled = true;
+    ponerVista('2d');
+    estadoVista(t);
+  }
+  function ponerVista(modo) {
+    V.modo = modo;
+    b2.setAttribute('aria-pressed', modo === '2d');
+    b3.setAttribute('aria-pressed', modo === '3d');
+    caja2.hidden = modo !== '2d';
+    caja3.hidden = modo !== '3d';
+    if (modo === '3d' && !V.v3) {
+      estadoVista('Cargando la vista 3D…');
+      cargar3D().then(function (mod) {
+        if (V.modo !== '3d') { estadoVista(''); return; }
+        V.v3 = mod.crear(caja3, {
+          lite: Bee.lite, reduce: Bee.reduce, loop: Bee.loop, nombre: nombreVista,
+          alTocar: function (p, x) { abrirParteVista(p, x); },
+          alFallar: function () { fallo3D('Se perdió la vista 3D. Volvimos al dibujo.'); }
+        });
+        if (!V.v3) { fallo3D('Tu navegador no puede mostrar 3D. Te dejamos el dibujo.'); return; }
+        estadoVista('');
+        pintarPorDentro();
+      }, function () { fallo3D('No se pudo cargar la vista 3D. Revisa tu conexión; mientras tanto, mira el dibujo.'); });
+      return;
+    }
+    pintarPorDentro();
+  }
+  b2.addEventListener('click', function () { ponerVista('2d'); });
+  b3.addEventListener('click', function () { ponerVista('3d'); });
+
+  function pintarPorDentro() {
+    var escritorio = S.tipo === 'escritorio';
+    $('vCaja').hidden = !escritorio;
+    $('vPortatil').hidden = escritorio;
+    if (!escritorio) return;
+    try {
+      var C = cargasVista(), L = disposicion(C);
+      V.L = L;
+      caja3.classList.toggle('plano', L.horizontal);  // un chasis acostado es más ancho que alto: recuadro más bajo
+      if (V.modo === '3d' && V.v3) V.v3.pintar(L, C);
+      else if (V.modo === '2d') caja2.innerHTML = pintar2D(L, C);
+      pintarAire(L, C);
+      Array.prototype.forEach.call(cajaPartes.children, function (b) { b.title = nombreVista(b.getAttribute('data-vparte')); });
+    } catch (err) {
+      if (window.console) console.error(err);
+    }
+  }
+
+  // ------------------------------------------------------------ WhatsApp
+  function textoGraficos() {
+    var g = gpuDedicada(), t = pieza('tarjeta');
+    if (g) return g.nombre + (t && S.tipo === 'escritorio' ? ' (versión ' + nombreParte(t) + ')' : '');
+    var i = gpuIntegrada();
+    return i ? 'gráficos integrados ' + i.nombre : 'sin gráficos';
+  }
+  function textoRam() {
+    var k = S.tipo === 'escritorio' ? pieza('ram') : null;
+    return k ? nombreParte(k) + ' (' + k.totalGB + ' GB en ' + k.modulos + ' módulo' + (k.modulos > 1 ? 's' : '') + ')' :
+      S.ramGB + ' GB en ' + S.modulos + ' módulo' + (S.modulos > 1 ? 's' : '');
+  }
+  function textoDisco() {
+    var d = S.tipo === 'escritorio' ? pieza('disco') : null;
+    return d ? nombreParte(d) + ' (' + TIPO_DISCO[d.tipo] + ')' : ALM[S.almacenamiento];
+  }
+  function mensaje() {
+    var c = cpu(), L = [];
+    L.push('Hola, usé el simulador de BeeSystems y quiero ayuda con mi equipo.');
+    L.push('');
+    L.push('Mi equipo (' + (S.tipo === 'portatil' ? 'portátil' : 'escritorio') + '):');
+    L.push('- Procesador: ' + (c ? c.nombre : '?'));
+    L.push('- Gráficos: ' + textoGraficos());
+    L.push('- RAM: ' + textoRam());
+    L.push('- Disco: ' + textoDisco());
+    L.push('- Pantalla: ' + S.pantalla + ' a ' + S.hz + ' Hz');
+    if (S.tipo === 'escritorio') {
+      [['placa', 'Placa'], ['chasis', 'Chasis'], ['fuente', 'Fuente'], ['disipador', 'Disipador']].forEach(function (x) {
+        var p = pieza(x[0]); if (p) L.push('- ' + x[1] + ': ' + nombreParte(p) + (x[0] === 'fuente' ? ' (' + p.vatios + ' W)' : ''));
+      });
+      var v = S.ventiladores.filter(function (x) { return x.id; }).map(function (x) {
+        var p = M.pieza('ventiladores', x.id);
+        return x.cantidad + ' × ' + nombreParte(p) + ' (' + POS[x.posicion].split(' (')[0].toLowerCase() + ')';
+      });
+      if (v.length) L.push('- Ventiladores: ' + v.join('; '));
+    }
+    if (sel.texto) {
+      L.push('');
+      L.push('Resultado: ' + sel.texto + '.');
+      if (sel.cuello) L.push('Lo que más frena: ' + sel.cuello);
+      if (sel.mejora) L.push('Mejora sugerida: ' + sel.mejora.texto + '.');
+    }
+    return L.join('\n');
+  }
+  function enlacesWhatsApp() {
+    var url = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(mensaje());
+    Array.prototype.forEach.call(document.querySelectorAll('[data-wa-sim]'), function (a) {
+      a.href = url; a.target = '_blank'; a.rel = 'noopener';
+    });
+  }
+
+  // ------------------------------------------------------------ todo junto
+  function resumenEquipo() {
+    var c = cpu();
+    return unir([S.tipo === 'portatil' ? 'Portátil' : 'Escritorio', c && c.nombre, textoGraficos().replace(/^gráficos/, 'Gráficos'),
+      'RAM: ' + textoRam(), 'disco: ' + textoDisco(), 'pantalla ' + S.pantalla + ' a ' + S.hz + ' Hz']);
+  }
+  function actualizar(soloResultados) {
+    var c = cpu();
+    if (!c || c.tipo !== S.tipo) { var l = listaCpus(); S.procesador = l.length ? l[0].id : null; c = cpu(); }
+    var g = gpuDedicada();
+    if (g && g.tipo !== S.tipo) { S.grafica = null; S.tarjeta = null; }
+    if (!soloResultados) {
+      Array.prototype.forEach.call(botonesTipo, function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-tipo') === S.tipo); });
+      Array.prototype.forEach.call(cajaEj.children, function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-ej') === S.ejemplo); });
+      var dc = DESCRIBE.procesador(c);
+      pintarElegir($('bCpu'), dc.nombre, dc.det);
+      var ig = gpuIntegrada();
+      g = gpuDedicada();
+      if (g) { var dg = DESCRIBE.grafica(g); pintarElegir($('bGpu'), g.nombre, dg.det); }
+      else pintarElegir($('bGpu'), ig ? 'Gráficos integrados: ' + ig.nombre : 'Sin tarjeta gráfica', ig ? 'Vienen con el procesador · toca para elegir una tarjeta' : 'Toca para elegir una', !ig);
+      $('sinGraficos').hidden = !!(g || ig);
+      var k = S.tipo === 'escritorio' ? pieza('ram') : null;
+      opcionesRam(k ? k.totalGB : null);
+      opciones(sMod, [['1', 'En 1 módulo'], ['2', 'En 2 módulos']].concat(k && k.modulos > 2 ? [[String(k.modulos), 'En ' + k.modulos + ' módulos']] : []));
+      sRam.value = String(k ? k.totalGB : S.ramGB); sMod.value = String(k ? k.modulos : S.modulos);
+      sRam.disabled = sMod.disabled = !!k;
+      $('notaRam').hidden = !k; $('notaRam').textContent = k ? 'Usamos la RAM exacta que elegiste en «Arma la torre».' : '';
+      var d = S.tipo === 'escritorio' ? pieza('disco') : null;
+      sAlm.value = d ? d.tipo : S.almacenamiento; sAlm.disabled = !!d;
+      $('notaAlm').hidden = !d; $('notaAlm').textContent = d ? 'Usamos el disco exacto que elegiste en «Arma la torre».' : '';
+      sRes.value = S.pantalla; sHz.value = String(S.hz);
+      $('torre').hidden = S.tipo !== 'escritorio';
+      if (S.tipo === 'escritorio') pintarTorre();
+    }
+    try {
+      var eq = equipo();
+      calcularJuegos(eq);
+      calcularProgramas(eq);
+      pintarJuegos();
+      pintarProgramas();
+      pintarRevision();
+      pintarSeleccion();
+      $('resumenEq').textContent = resumenEquipo() + '.';
+    } catch (err) {
+      $('resumenEq').textContent = 'No pudimos calcular con esta combinación. Prueba con otra pieza.';
+      if (window.console) console.error(err);
+    }
+  }
+
+  // ------------------------------------------------------------ detectar mi equipo
+  var PALABRAS_FUERA = { nvidia: 1, geforce: 1, amd: 1, ati: 1, radeon: 1, intel: 1, graphics: 1, gpu: 1, laptop: 1, portatil: 1, video: 1, card: 1, series: 1, 'with': 1, 'de': 1 };
+  function claves(s) {
+    return norm(s).replace(/\d+\s*gb/g, ' ').split(' ').filter(function (w) { return w && !PALABRAS_FUERA[w]; });
+  }
+  function leerRenderer() {
+    try {
+      var cv = document.createElement('canvas');
+      var gl = cv.getContext('webgl') || cv.getContext('experimental-webgl');
+      if (!gl) return null;
+      var ext = gl.getExtension('WEBGL_debug_renderer_info');
+      var s = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+      var lose = gl.getExtension('WEBGL_lose_context');
+      if (lose) lose.loseContext();
+      return s ? String(s) : null;
+    } catch (e) { return null; }
+  }
+  function limpiarRenderer(s) {
+    var m = s.match(/^ANGLE \((.*)\)$/);
+    if (m) { var partes = m[1].split(', '); s = partes.length > 1 ? partes[1] : partes[0]; }
+    return s.replace(/\(0x[0-9a-f]+\)/ig, ' ').replace(/Direct3D.*$/i, '').replace(/\/PCIe.*$/i, '').replace(/, or similar$/i, '')
+      .replace(/\(R\)|\(TM\)|®|™/g, '').replace(/\s+/g, ' ').trim();
+  }
+  function buscarGrafica(nombre) {
+    var portatil = /laptop|mobile|max-q/i.test(nombre);
+    var k = claves(nombre);
+    if (!k.length || !/\d|xe/.test(k.join(' '))) return null;
+    var mejor = null, extraMejor = 1e9;
+    M.lista('graficas').forEach(function (g) {
+      if (portatil ? g.tipo === 'escritorio' : g.tipo === 'portatil') return;
+      var kg = claves(g.nombre);
+      for (var i = 0; i < k.length; i++) if (kg.indexOf(k[i]) < 0) return;
+      var extra = kg.length - k.length;
+      var curada = D.graficas.some(function (x) { return x.id === g.id; });
+      if (extra < extraMejor || (extra === extraMejor && curada && mejor && !mejor.curada)) { mejor = { g: g, curada: curada }; extraMejor = extra; }
+    });
+    return mejor ? mejor.g : null;
+  }
+  $('btnDetectar').addEventListener('click', function () {
+    var caja = $('detecta'), si = [], no = [];
+    var hilos = navigator.hardwareConcurrency || null;
+    var mem = navigator.deviceMemory || null;
+    var crudo = leerRenderer();
+    var nombre = crudo ? limpiarRenderer(crudo) : null;
+    var g = nombre ? buscarGrafica(nombre) : null;
+    var pista = { hilos: hilos, integrada: null };
+    if (g) {
+      if (g.tipo === 'portatil' && S.tipo !== 'portatil') aplicarEjemplo(D.equiposEjemplo.filter(function (e) { return e.tipo === 'portatil'; })[0]);
+      if (g.tipo === 'integrada') {
+        S.grafica = null; S.tarjeta = null; pista.integrada = g.id;
+        si.push('Gráficos integrados <b>' + esc(g.nombre) + '</b>. Vienen con el procesador: elige tu procesador y te mostramos primero los que los traen.');
+      } else {
+        if (S.grafica !== g.id) S.tarjeta = null;
+        S.grafica = g.id;
+        si.push('Tarjeta gráfica <b>' + esc(g.nombre) + '</b> (ya la elegimos en la lista; si tu versión tiene otra memoria, cámbiala).');
+      }
+    } else if (nombre) {
+      no.push('El navegador dice que tu gráfica es «' + esc(nombre) + '», pero no la reconocimos con seguridad. Elígela en la lista.');
+    } else no.push('La tarjeta gráfica: tu navegador no la muestra.');
+    if (hilos) si.push('Procesador con <b>' + hilos + ' hilos</b>. El navegador no dice el modelo: elígelo en la lista (te mostramos primero los de ' + hilos + ' hilos).');
+    else no.push('Los hilos del procesador.');
+    if (mem) {
+      if (mem < 8 && D.ram.tamanosGB.indexOf(mem) >= 0) { S.ramGB = mem; si.push('Memoria RAM: unos <b>' + mem + ' GB</b>.'); }
+      else si.push('Memoria RAM: <b>' + (mem >= 8 ? '8 GB o más' : 'unos ' + num(mem) + ' GB') + '</b> (el navegador no dice la cifra exacta: ajústala si sabes cuánta tienes).');
+    } else no.push('La memoria RAM: tu navegador no la muestra.');
+    no.push('El modelo exacto del procesador, el disco y la pantalla.');
+    S.pista = (pista.hilos || pista.integrada) ? pista : null;
+    S.ejemplo = null;
+    actualizar();
+    caja.innerHTML = '<b>Esto detectamos en tu equipo:</b>' + (si.length ? '<ul>' + si.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : '<p>Nada.</p>') +
+      '<b>No se puede detectar:</b><ul>' + no.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
+      '<p class="nota">No enviamos nada: todo pasa dentro de tu navegador.</p>' +
+      '<button type="button" class="btn chico" id="btnElegirCpu">Elegir mi procesador</button>';
+    caja.hidden = false;
+    $('btnElegirCpu').addEventListener('click', function () { $('bCpu').click(); });
+  });
+
+  // ------------------------------------------------------------ barra fija en el celular
+  var fija = $('fija'), visRes = false, visPanel = false;
+  function mostrarFija() {
+    var v = visRes && !visPanel;
+    fija.classList.toggle('ver', v);
+    document.body.classList.add('con-fija');
+  }
+  if (window.IntersectionObserver) {
+    new IntersectionObserver(function (es) { visRes = es[0].isIntersecting; mostrarFija(); }, { rootMargin: '0px 0px -40% 0px' }).observe($('resultados'));
+    new IntersectionObserver(function (es) { visPanel = es[0].isIntersecting; mostrarFija(); }, { threshold: 0.15 }).observe($('panel'));
+  }
+  $('fijaVer').addEventListener('click', function (e) {
+    e.preventDefault();
+    var panel = $('panel');
+    panel.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    panel.focus({ preventScroll: true });
+  });
+
+  // ------------------------------------------------------------ fuentes con enlaces
+  $('listaFuentes').innerHTML = Object.keys(D.fuentes).map(function (k) {
+    var f = D.fuentes[k];
+    return '<li><a href="' + esc(f.url) + '" rel="noopener">' + esc(f.nombre) + '</a></li>';
+  }).join('');
+
+  // ------------------------------------------------------------ inicio
+  var ej = D.equiposEjemplo.filter(function (e) { return e.id === 'gamer-entrada'; })[0] || D.equiposEjemplo[0];
+  var param = new URLSearchParams(location.search).get('programa');
+  aplicarEjemplo(ej);
+  if (param && PROG[param]) {
+    S.selP = param;
+    ponerPestana('p');
+    var aviso = $('avisoProg');
+    aviso.textContent = 'Elegiste ' + PROG[param].nombre + ': arma tu equipo abajo y mira el resultado en «Programas de trabajo».';
+    aviso.hidden = false;
+  } else if (param) {
+    ponerPestana('p');
+  }
+})();
+</script>
+</body>
+</html>
